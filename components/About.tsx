@@ -1,12 +1,10 @@
 import Image from "next/image";
 import { site } from "@/data/site";
 import { Reveal } from "./Reveal";
+import { ToolsMarquee } from "./ToolsMarquee";
 import styles from "./About.module.css";
 
-const lists = [
-  { title: "Capabilities", items: site.services },
-  { title: "Tools", items: site.tools },
-];
+const lists = [{ title: "Capabilities", items: site.services }];
 
 /** Split the birth year around the avatar: "20" · face · "02". */
 const [yearStart, yearEnd] = [String(site.born).slice(0, 2), String(site.born).slice(2)];
@@ -68,6 +66,11 @@ export function About() {
             </ul>
           </Reveal>
         ))}
+
+        <Reveal delay={0.11} className={styles.tools}>
+          <h3 className={styles.label}>Tools</h3>
+          <ToolsMarquee tools={site.tools} />
+        </Reveal>
 
         <Reveal delay={0.16} className={styles.statementWrap}>
           <p className={styles.statement}>{site.statement}</p>
