@@ -28,64 +28,6 @@ export function Intro() {
   );
 }
 
-const PROCESS_STEPS = [
-  {
-    step: "Sketch",
-    caption: "A page of pencil ideas. The wave and the heart got the tick.",
-    image: { src: "/process/red-tsunami-sketch.jpg", width: 900, height: 1200, alt: "Sketchbook page of pencil logo ideas for Red Tsunami, marked with ticks and crosses" },
-    fit: "cover",
-  },
-  {
-    step: "Construction",
-    caption: "Rebuilt from circles on a grid, so every curve is deliberate.",
-    image: { src: "/process/red-tsunami-construction.jpg", width: 900, height: 900, alt: "The Red Tsunami mark constructed from circles and guide lines on a grid" },
-    fit: "contain",
-  },
-  {
-    step: "Final",
-    caption: "A grey lettermark that still feels warm, ready for uniforms.",
-    image: { src: "/process/red-tsunami-final.jpg", width: 900, height: 900, alt: "Final Red Tsunami Film Production logo: a red wave and heart in a square, with grey lettering" },
-    fit: "contain",
-  },
-] as const;
-
-/** One logo from pencil to final, to show the sketchbook really comes first. */
-export function Process() {
-  return (
-    <section className="section container" aria-labelledby="process-title">
-      <Reveal className={styles.header}>
-        <div>
-          <p className="eyebrow">Process</p>
-          <h2 id="process-title" className="h2">
-            No AI in the <span className="serif">sketchbook.</span>
-          </h2>
-        </div>
-        <p className={`muted ${styles.note}`}>
-          Red Tsunami, a practice brief: a lettermark for a studio that makes romantic films. Every logo starts as
-          pencil on paper.
-        </p>
-      </Reveal>
-
-      <ol className={styles.steps}>
-        {PROCESS_STEPS.map((item, i) => (
-          <Reveal as="li" key={item.step} delay={i * STAGGER_S} className={styles.step}>
-            <figure className={styles.figure}>
-              <span className={styles.frame} data-fit={item.fit}>
-                <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 760px) 90vw, 30vw" />
-              </span>
-              <figcaption className={styles.caption}>
-                <span className={styles.stepNumber}>{String(i + 1).padStart(2, "0")}</span>
-                <strong>{item.step}</strong>
-                <span className="muted">{item.caption}</span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 /** A few pieces from the playground, with the way in. */
 export function PlaygroundTeaser() {
   return (

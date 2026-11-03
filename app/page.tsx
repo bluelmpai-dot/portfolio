@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { BookingCta, Intro, PlaygroundTeaser, Process } from "@/components/HomeSections";
+import { BookingCta, Intro, PlaygroundTeaser } from "@/components/HomeSections";
 import { Recognition } from "@/components/Recognition";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { WorkIndex } from "@/components/WorkIndex";
@@ -12,7 +12,6 @@ export default function HomePage() {
       <Recognition />
       <WorkShowcase />
       <WorkIndex />
-      <Process />
       <PlaygroundTeaser />
       <BookingCta />
     </>

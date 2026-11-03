@@ -1,4 +1,4 @@
-/* Home page sections between the hero and the footer: intro, process, playground teaser and
+/* Home page sections between the hero and the footer: intro, playground teaser and
    the closing ask. They lean on the shared type (.eyebrow, .h2, .serif) and colour tokens. */
 
 /* ---------- Shared bits ---------- */
@@ -14,12 +14,6 @@
 .header .h2,
 .header :global(.h2) {
   margin-top: 0.75rem;
-}
-
-.note {
-  max-width: 26rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 .more {
@@ -59,55 +53,6 @@
 }
 
 .introText :global(.serif) {
-  color: var(--accent);
-}
-
-/* ---------- Process: sketch, construction, final ---------- */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.figure {
-  margin: 0;
-}
-
-.frame {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-
-.frame img {
-  object-fit: cover;
-}
-
-.frame[data-fit="contain"] img {
-  object-fit: contain;
-  padding: 6%;
-}
-
-.caption {
-  display: grid;
-  gap: 0.2rem;
-  margin-top: 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.stepNumber {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -214,14 +159,6 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .frame {
-    aspect-ratio: 1;
-  }
-
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
