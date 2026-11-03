@@ -19,6 +19,11 @@ const HEAD_SCALE = 1.55;
 const MIN_WIDTH_SCALE = 1.6;
 /** The drawing point (fractions) placed at the hero's centre: set low so the eyes sit above the text line. */
 const FACE_CENTRE = { x: 0.5, y: 0.61 };
+/** Taller than this (height / width), the hero is a phone: the face fits the width and sits up top, leaving paper below for the text. */
+const PORTRAIT_RATIO = 1.3;
+const PORTRAIT_WIDTH_SCALE = 2.2;
+/** Where FACE_CENTRE lands on phones, as a fraction of the hero height. */
+const PORTRAIT_CENTRE_Y = 0.38;
 /** How far the gaze follows the pointer each frame (0–1): lower glides more. */
 const FOLLOW = 0.1;
 /** Seconds of pointer stillness before the idle look-around takes over. */
@@ -211,9 +216,11 @@ export function DitherAvatar({ className }: { className?: string }) {
 
     const drawFace = (lookX: number, lookY: number, withEyes = true) => {
       if (!shape) return;
-      const size = Math.max(rows * HEAD_SCALE, cols * MIN_WIDTH_SCALE);
+      const portrait = rows > cols * PORTRAIT_RATIO;
+      const size = portrait ? cols * PORTRAIT_WIDTH_SCALE : Math.max(rows * HEAD_SCALE, cols * MIN_WIDTH_SCALE);
+      const centreY = portrait ? rows * PORTRAIT_CENTRE_Y : rows / 2;
       ctx.save();
-      ctx.translate(cols / 2 + lookX * cols * 0.015, rows / 2 + lookY * rows * 0.015);
+      ctx.translate(cols / 2 + lookX * cols * 0.015, centreY + lookY * rows * 0.015);
       ctx.transform(1, lookX * 0.03, -lookY * 0.03, 1, 0, 0);
       ctx.translate(-FACE_CENTRE.x * size, -FACE_CENTRE.y * size);
       ctx.drawImage(shape, 0, 0, size, size);

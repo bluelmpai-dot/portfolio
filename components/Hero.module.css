@@ -168,3 +168,12 @@
     display: none;
   }
 }
+
+/* Tall screens (the same 1.3 ratio DitherAvatar uses): the face sits up top, so the text moves
+   down onto the clear paper under the chin, just above the footer. */
+@media (max-aspect-ratio: 10 / 13) {
+  .line {
+    top: auto;
+    bottom: 4.5rem;
+  }
+}
