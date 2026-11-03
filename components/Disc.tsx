@@ -1,12 +1,8 @@
-import { Bricolage_Grotesque } from "next/font/google";
 import { useId } from "react";
 import { launchOf, type Project } from "@/data/projects";
 import { site } from "@/data/site";
 import { Cover } from "./Cover";
 import styles from "./Disc.module.css";
-
-// Tinto's own wordmark face, used only for its disc.
-const tintoFace = Bricolage_Grotesque({ subsets: ["latin"], weight: ["800"], display: "swap" });
 
 /** Tinto's stacked palette cards, back to front, in its brand colours. */
 const TINTO_CARDS = [
@@ -24,7 +20,7 @@ function TintoArt() {
           <rect key={card.fill} x={card.x} y={card.y} width="24" height="18" rx="1.8" fill={card.fill} stroke="#F5F5F7" strokeWidth=".8" />
         ))}
       </svg>
-      <span className={`${tintoFace.className} ${styles.tintoWord}`}>Tinto</span>
+      <span className={styles.tintoWord}>Tinto</span>
     </div>
   );
 }
