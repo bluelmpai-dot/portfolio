@@ -4,8 +4,9 @@ import { LocalTime } from "./LocalTime";
 import { Reveal } from "./Reveal";
 import styles from "./HomeSections.module.css";
 
-/** Copies of the skills in the moving track: two identical halves make the loop seamless. */
-const MARQUEE_COPIES = 2;
+/** Copies of the skills in the moving track. It slides by half its width, so the two halves
+    (two copies each) must match, and each half must be wider than the widest screen. */
+const MARQUEE_COPIES = 4;
 
 /** My skills in big type, drifting left to right in an endless loop, a rust sparkle between each. */
 export function SkillsMarquee() {
