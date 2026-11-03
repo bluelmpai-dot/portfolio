@@ -99,6 +99,17 @@ html {
   html::-webkit-scrollbar {
     display: none;
   }
+
+  /* The pixel hand everywhere, links and buttons included; its hotspot is the fingertip.
+     Text fields keep their I-beam. */
+  html,
+  a,
+  button,
+  label,
+  summary,
+  [role="button"] {
+    cursor: url("/cursor-hand.svg") 7 1, auto;
+  }
 }
 
 body {
