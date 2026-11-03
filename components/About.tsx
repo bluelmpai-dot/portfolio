@@ -35,14 +35,14 @@ export function About() {
       </div>
 
       <Reveal className={styles.year}>
-        <span className={styles.digits} aria-hidden="true">
+        <span className={`${styles.digits} ${styles.digitsStart}`} aria-hidden="true">
           {yearStart}
         </span>
         <div className={styles.face}>
           <p className={styles.bubble}>Mingalaba! This head has been doodling since</p>
           <Image src="/avatar.png" alt={`Ink portrait of ${site.name}`} width={600} height={600} className={styles.avatar} />
         </div>
-        <span className={styles.digits} aria-hidden="true">
+        <span className={`${styles.digits} ${styles.digitsEnd}`} aria-hidden="true">
           {yearEnd}
         </span>
         <span className="visually-hidden">{site.born}</span>

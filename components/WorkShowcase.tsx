@@ -22,6 +22,18 @@ function metaRows(project: Project) {
   ];
 }
 
+/** Three small colour squares from the project's palette, with ink between them. */
+function Swatches({ project }: { project: Project }) {
+  const [base, glow] = project.palette;
+  return (
+    <span className={styles.swatches} aria-hidden="true">
+      {[glow, "#1d1d1f", base].map((colour) => (
+        <span key={colour} style={{ background: colour }} />
+      ))}
+    </span>
+  );
+}
+
 function Heading({ id }: { id?: string }) {
   return (
     <h2 id={id} className={styles.heading}>
@@ -76,7 +88,7 @@ export function WorkShowcase() {
       <div className={styles.pin}>
         <div className={`container ${styles.grid}`}>
           <div className={styles.left}>
-            <div>
+            <div className={styles.intro}>
               <p className="eyebrow">Selected work</p>
               <Heading id="work-title" />
             </div>
@@ -128,6 +140,30 @@ export function WorkShowcase() {
             </AnimatePresence>
           </div>
 
+          {/* Phones: the active project's details, centred under the cover. */}
+          <div className={styles.info}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={active.slug}
+                className={styles.infoInner}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={spring.snappy}
+              >
+                <span className={styles.itemCategory}>{active.category}</span>
+                <Link href={`/work/${active.slug}`} className={styles.infoTitle}>
+                  {active.title}
+                </Link>
+                <span className={styles.itemDash} aria-hidden="true">
+                  —
+                </span>
+                <span className={styles.infoSummary}>{active.summary}</span>
+                <Swatches project={active} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
           <div ref={listWrapRef} className={styles.listWrap}>
             <motion.ol className={styles.list} animate={{ y: listOffset }} transition={spring.default}>
               {featuredProjects.map((project, i) => (
@@ -153,23 +189,6 @@ export function WorkShowcase() {
         </div>
       </div>
 
-      <div className={`container ${styles.mobile}`}>
-        <p className="eyebrow">Selected work</p>
-        <Heading />
-        <ol className={styles.mobileList}>
-          {featuredProjects.map((project, i) => (
-            <li key={project.slug}>
-              <Link href={`/work/${project.slug}`} className={styles.mobileCard}>
-                <Cover project={project} image={project.image} className={styles.mobileCover} sizes="90vw" />
-                <span className={styles.mobileNumber}>{pad(i + 1)}</span>
-                <span className={styles.itemCategory}>{project.category}</span>
-                <span className={styles.mobileTitle}>{project.title}</span>
-                <span className="muted">{project.summary}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   );
 }

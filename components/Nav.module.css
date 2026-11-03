@@ -92,8 +92,10 @@
   transform: scale(0.96);
 }
 
-@media (max-width: 380px) {
+/* Four links plus the logo and toggle must still fit a small phone. */
+@media (max-width: 440px) {
   .link {
-    padding-inline: 0.65rem;
+    padding-inline: 0.55rem;
+    font-size: 0.8125rem;
   }
 }

@@ -54,12 +54,12 @@
   user-select: none;
 }
 
-.digits:first-child {
+.digitsStart {
   justify-self: end;
   margin-right: -0.05em;
 }
 
-.digits:last-of-type {
+.digitsEnd {
   justify-self: start;
   margin-left: -0.02em;
 }
@@ -178,28 +178,42 @@
     grid-template-columns: 1fr;
   }
 
+  /* Phones stack the year vertically: "20" on top, the speech box and face overlapping it,
+     then "02" below. */
   .year {
-    margin-top: 6rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin-block: 2rem 1rem;
   }
 
   .digits {
-    font-size: 30vw;
+    font-size: 62vw;
+    line-height: 0.78;
   }
 
+  .digitsStart,
+  .digitsEnd {
+    justify-self: center;
+    margin: 0;
+  }
+
+  /* No z-index here: it would isolate the avatar and stop it blending into the background.
+     Being positioned already paints it above the numerals. */
   .face {
-    width: 34vw;
+    width: 58vw;
+    margin-block: -24vw -6vw;
   }
 
-  /* On phones the speech box sits above the face instead of beside it. */
   .bubble {
+    position: relative;
     right: auto;
-    left: 50%;
     top: auto;
-    bottom: 100%;
-    translate: -50% -14px;
-    max-width: 70vw;
-    font-size: 0.95rem;
-    text-align: center;
+    left: 50%;
+    translate: -50% 0;
+    max-width: 78vw;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.15rem, 5.4vw, 1.5rem);
+    text-align: left;
   }
 
   .bubble::after {

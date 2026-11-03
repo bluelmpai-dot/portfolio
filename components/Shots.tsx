@@ -7,15 +7,15 @@ import styles from "./Shots.module.css";
 const SHOT_SIZES = "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw";
 const STAGGER_S = 0.05;
 
-/** Masonry grid of smaller pieces, each opening its shot on Dribbble. */
+/** Playground: a masonry grid of smaller pieces from Dribbble, each opening its shot there. */
 export function Shots() {
   return (
-    <section id="shots" className="section container" aria-labelledby="shots-title">
+    <section id="playground" className="section container" aria-labelledby="playground-title">
       <Reveal className={styles.header}>
         <div>
-          <p className="eyebrow">Shots &amp; experiments</p>
-          <h2 id="shots-title" className="h2">
-            Little things, <span className="serif">lots</span> of love
+          <p className="eyebrow">Playground</p>
+          <h2 id="playground-title" className="h2">
+            Posters, icons <span className="serif">&amp;</span> experiments
             <Sparkle className={styles.sparkle} />
           </h2>
         </div>
