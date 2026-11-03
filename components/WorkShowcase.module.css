@@ -5,15 +5,19 @@
   height: calc(var(--count) * var(--scroll-per-project) + 100vh);
 }
 
+/* The pin paints its own background so the counter's blend has something to invert against. */
 .pin {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  background: var(--bg);
 }
 
+/* Positioned (without z-index) so the text columns paint above the image stream. */
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.7fr) minmax(16rem, 0.9fr);
   gap: clamp(1.5rem, 3vw, 3rem);
@@ -70,58 +74,82 @@
   white-space: pre-line;
 }
 
+/* The counter inverts over whatever is behind it: dark on the page, light across an image. */
 .counter {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.4rem;
   margin: 0;
   font-size: 0.9375rem;
+  color: #fff;
+  mix-blend-mode: difference;
 }
 
 .number {
-  font-size: clamp(5rem, 9vw, 9rem);
+  font-size: clamp(5.5rem, 11vw, 11rem);
   font-weight: 650;
-  line-height: 0.85;
+  line-height: 0.8;
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Centre: the tilted cover ---------- */
+.total {
+  padding-top: 0.4rem;
+}
+
+/* ---------- The image stream ---------- */
 .stage {
-  position: relative;
-  display: grid;
-  place-items: center;
   min-height: 0;
-  perspective: 1600px;
 }
 
-.card {
-  width: 100%;
-  max-width: 44rem;
-  transform-style: preserve-3d;
+/* z-index 0 keeps the cards' own stacking order inside this layer, so the text columns
+   (painted after it) always sit on top of the stream. */
+.flow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
+/* Every card rests at the centre. --d (its distance in projects, set from scroll by FlowCard)
+   moves it along the path: upcoming cards wait lower-left, past ones drift upper-right.
+   --fx / --fy are the offsets per project of distance, --rot the extra tilt. */
+.flowCard {
+  --fx: 36vw;
+  --fy: 58vh;
+  --rot: 7deg;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(18rem, 36vw, 42rem);
+  translate: -50% -50%;
+  transform: translate(calc(var(--d, 0) * var(--fx)), calc(var(--d, 0) * var(--fy) * -1))
+    rotate(calc(1deg - var(--d, 0) * var(--rot)));
+  will-change: transform, opacity;
+  pointer-events: auto;
+}
+
+/* Flat, sharp-edged images with a slight perspective skew. */
 .cardLink {
   display: block;
-  transform: rotateY(-12deg) rotateX(5deg) rotateZ(-1.5deg);
-  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: perspective(1400px) rotateY(-9deg);
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (hover: hover) {
   .cardLink:hover {
-    transform: rotateY(-4deg) rotateX(2deg) rotateZ(0deg) scale(1.02);
+    transform: perspective(1400px) rotateY(-3deg) scale(1.015);
   }
 }
 
 .cardLink:active {
-  transform: rotateY(-4deg) rotateX(2deg) scale(0.99);
+  transform: perspective(1400px) rotateY(-3deg) scale(0.99);
   transition-duration: 120ms;
 }
 
 .cover {
   aspect-ratio: 16 / 10;
-  border-radius: 0.75rem;
-  box-shadow: var(--shadow-lg);
+  border-radius: 0;
 }
 
 /* ---------- Right: project titles ---------- */
@@ -245,20 +273,17 @@
     display: none;
   }
 
-  .counter {
-    align-items: flex-start;
-  }
-
   .number {
     font-size: clamp(5.5rem, 28vw, 8rem);
   }
 
-  .counter .muted {
-    padding-top: 0.6rem;
-  }
-
-  .card {
-    max-width: min(80vw, 30rem);
+  /* On phones the stream runs mostly sideways, so it never passes behind the details below. */
+  .flowCard {
+    --fx: 78vw;
+    --fy: 18vh;
+    --rot: 5deg;
+    top: 42%;
+    width: min(80vw, 30rem);
   }
 
   .info {
@@ -266,7 +291,14 @@
   }
 }
 
+/* Reduced motion: cards stay at the centre and simply cross-fade. */
 @media (prefers-reduced-motion: reduce) {
+  .flowCard {
+    --fx: 0px;
+    --fy: 0px;
+    --rot: 0deg;
+  }
+
   .cardLink,
   .cardLink:hover {
     transform: none;

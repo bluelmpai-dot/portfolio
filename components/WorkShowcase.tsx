@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
 import { clamp, spring } from "@/lib/motion";
@@ -10,8 +18,9 @@ import { Pencil } from "./Doodles";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const CARD_TRAVEL_PX = 80;
-const CARD_TILT_DEG = 16;
+
+/** Cards fade out once they are this many projects away from centre. */
+const FLOW_FADE_AT = 2.2;
 
 function metaRows(project: Project) {
   return [
@@ -46,16 +55,55 @@ function Heading({ id }: { id?: string }) {
   );
 }
 
+type FlowCardProps = {
+  project: Project;
+  index: number;
+  count: number;
+  progress: MotionValue<number>;
+  reduceMotion: boolean;
+};
+
 /**
- * Pinned "Selected work": as the page scrolls, the section stays put and steps through projects.
- * Left: details of the active project and a large counter. Centre: its cover, tilted in 3D.
- * Right: every project title, the active one in full ink and centred. Phones get a stacked list.
+ * One project in the stream. Its place is read straight from scroll progress, so the stream
+ * moves exactly with the page and reverses when scrolling back: upcoming cards wait in a fan
+ * at the lower left, the current one rests at centre, and past ones drift off to the upper right.
+ */
+function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardProps) {
+  // Distance from centre, in projects: negative is upcoming, positive is past. CSS turns it into
+  // movement (see .flowCard), so each breakpoint can choose its own path.
+  const distance = useTransform(progress, (p) => p * count - (index + 0.5));
+  const opacity = useTransform(distance, (d) =>
+    reduceMotion ? clamp(1.5 - Math.abs(d) * 2, 0, 1) : clamp(FLOW_FADE_AT - Math.abs(d), 0, 1),
+  );
+
+  return (
+    <motion.div
+      className={styles.flowCard}
+      style={{ "--d": distance, opacity, zIndex: count - index } as unknown as CSSProperties}
+    >
+      <Link href={`/work/${project.slug}`} className={styles.cardLink} aria-label={`Open ${project.title}`}>
+        <Cover
+          project={project}
+          image={project.image}
+          className={styles.cover}
+          sizes="(max-width: 1023px) 80vw, 36vw"
+          priority={index === 0}
+        />
+      </Link>
+    </motion.div>
+  );
+}
+
+/**
+ * Pinned "Selected work": as the page scrolls, the section stays put while a stream of project
+ * images flows through it. Left: details of the current project and a large counter that inverts
+ * over the images. Right: every project title, the current one in full ink and centred.
  */
 export function WorkShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const listWrapRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
   const [listOffset, setListOffset] = useState(0);
   const count = featuredProjects.length;
@@ -74,9 +122,6 @@ export function WorkShowcase() {
     setListOffset(wrap.clientHeight / 2 - (item.offsetTop + item.offsetHeight / 2));
   }, [index]);
 
-  const travel = reduceMotion ? 0 : CARD_TRAVEL_PX;
-  const tilt = reduceMotion ? 0 : CARD_TILT_DEG;
-
   return (
     <section
       id="work"
@@ -86,6 +131,19 @@ export function WorkShowcase() {
       aria-labelledby="work-title"
     >
       <div className={styles.pin}>
+        <div className={styles.flow}>
+          {featuredProjects.map((project, i) => (
+            <FlowCard
+              key={project.slug}
+              project={project}
+              index={i}
+              count={count}
+              progress={scrollYProgress}
+              reduceMotion={reduceMotion}
+            />
+          ))}
+        </div>
+
         <div className={`container ${styles.grid}`}>
           <div className={styles.left}>
             <div className={styles.intro}>
@@ -113,34 +171,14 @@ export function WorkShowcase() {
 
             <p className={styles.counter} aria-live="polite">
               <span className={styles.number}>{pad(index + 1)}</span>
-              <span className="muted">/{pad(count)}</span>
+              <span className={styles.total}>/{pad(count)}</span>
             </p>
           </div>
 
-          <div className={styles.stage}>
-            <AnimatePresence initial={false} mode="popLayout">
-              <motion.div
-                key={active.slug}
-                className={styles.card}
-                initial={{ opacity: 0, y: travel, rotateX: -tilt }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                exit={{ opacity: 0, y: -travel, rotateX: tilt }}
-                transition={spring.default}
-              >
-                <Link href={`/work/${active.slug}`} className={styles.cardLink} aria-label={`Open ${active.title}`}>
-                  <Cover
-                    project={active}
-                    image={active.image}
-                    className={styles.cover}
-                    sizes="(max-width: 1440px) 45vw, 42rem"
-                    priority={index === 0}
-                  />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          {/* The centre column stays open for the image stream behind it. */}
+          <div className={styles.stage} aria-hidden="true" />
 
-          {/* Phones: the active project's details, centred under the cover. */}
+          {/* Phones: the active project's details, centred under the stream. */}
           <div className={styles.info}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -188,7 +226,6 @@ export function WorkShowcase() {
           </div>
         </div>
       </div>
-
     </section>
   );
 }
