@@ -39,7 +39,8 @@ export function Footer() {
         <AsciiTotem className={styles.totem} />
       </div>
 
-      <div className={`container ${styles.columns}`}>
+      {/* The "contact" links in the nav and hero land here. */}
+      <div id="contact" className={`container ${styles.columns}`}>
         <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
           <Image src="/avatar.png" alt="" width={96} height={96} className={styles.logoImage} />
         </Link>

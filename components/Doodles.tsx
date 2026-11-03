@@ -67,24 +67,6 @@ export function Pencil({ className }: DoodleProps) {
   );
 }
 
-/** A paper plane with a dotted flight trail. */
-export function PaperPlane({ className }: DoodleProps) {
-  const lowerWing = "M148 62 192 12 166 90Z";
-  return (
-    <Ink viewBox="0 0 200 100" className={className}>
-      {({ dots }) => (
-        <>
-          <path d="M8 88c26-22 46 8 70-6s30-26 46-22" strokeDasharray="1 9" />
-          <path d="M118 54 192 12 148 62Z" className={styles.paper} />
-          <path d={lowerWing} className={styles.paper} stroke="none" />
-          <path d={lowerWing} fill={`url(#${dots})`} />
-          <path d="M148 62 151 82" />
-        </>
-      )}
-    </Ink>
-  );
-}
-
 const RING_X = [30, 44, 58, 72, 86, 100];
 
 /** A spiral sketchbook with colour swatches and a squiggle. */

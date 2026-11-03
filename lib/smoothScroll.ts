@@ -8,9 +8,14 @@ export function setSmoothScroll(lenis: Lenis | null) {
   instance = lenis;
 }
 
-/** Scrolls the page to `top` (px), through Lenis when it is running. */
+/**
+ * Scrolls the page to `top` (px), through Lenis when it is running. Lenis caches the page
+ * height, so it re-measures first: right after a page change the cached height is the old
+ * page's, which would stop a jump to the new page's footer short.
+ */
 export function scrollPageTo(top: number, { immediate = false }: { immediate?: boolean } = {}) {
   if (instance) {
+    instance.resize();
     instance.scrollTo(top, { immediate });
     return;
   }
