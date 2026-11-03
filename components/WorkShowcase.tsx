@@ -10,48 +10,44 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
 import { clamp, spring } from "@/lib/motion";
-import { Cover } from "./Cover";
-import { Pencil } from "./Doodles";
+import { Folder } from "./Folder";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Cards fade out once they are this many projects away from centre. */
+/** Folders fade out once they are this many projects away from centre. */
 const FLOW_FADE_AT = 2.2;
+/** Numbers shown under the stream, like the press quotes under a film. */
+const HIGHLIGHT_COUNT = 2;
 
 function metaRows(project: Project) {
   return [
-    { label: "Team", value: project.team },
+    { label: "Category", value: project.category },
     { label: "Role", value: project.role },
+    { label: "Team", value: project.team },
     { label: "Launch", value: launchOf(project) },
     ...(project.awards.length > 0 ? [{ label: "Recognition", value: project.awards.join("\n") }] : []),
+    { label: "Tools", value: project.tools.join("\n") },
   ];
 }
 
-/** Three small colour squares from the project's palette, with ink between them. */
-function Swatches({ project }: { project: Project }) {
-  const [base, glow] = project.palette;
+/** The project's headline numbers, or its summary when it has none. */
+function Highlights({ project }: { project: Project }) {
+  if (project.metrics.length === 0) {
+    return <p className={styles.summary}>&ldquo;{project.summary}&rdquo;</p>;
+  }
   return (
-    <span className={styles.swatches} aria-hidden="true">
-      {[glow, "#1d1d1f", base].map((colour) => (
-        <span key={colour} style={{ background: colour }} />
+    <ul className={styles.highlights}>
+      {project.metrics.slice(0, HIGHLIGHT_COUNT).map((metric) => (
+        <li key={metric.label}>
+          <span className={styles.highlightValue}>{metric.value}</span>
+          <span className={styles.highlightLabel}>{metric.label}</span>
+        </li>
       ))}
-    </span>
-  );
-}
-
-function Heading({ id }: { id?: string }) {
-  return (
-    <h2 id={id} className={styles.heading}>
-      Things I&apos;m <span className="serif">proud</span>{" "}
-      <span className={styles.nowrap}>
-        of
-        <Pencil className={styles.pencil} />
-      </span>
-    </h2>
+    </ul>
   );
 }
 
@@ -64,9 +60,9 @@ type FlowCardProps = {
 };
 
 /**
- * One project in the stream. Its place is read straight from scroll progress, so the stream
- * moves exactly with the page and reverses when scrolling back: upcoming cards wait in a fan
- * at the lower left, the current one rests at centre, and past ones drift off to the upper right.
+ * One project's folder in the stream. Its place is read straight from scroll progress, so the
+ * stream moves exactly with the page and reverses when scrolling back: upcoming folders wait at
+ * the lower left, the current one rests at centre, and past ones drift off to the upper right.
  */
 function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardProps) {
   // Distance from centre, in projects: negative is upcoming, positive is past. CSS turns it into
@@ -83,46 +79,29 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
       style={{ "--d": distance, opacity, zIndex: count - index } as unknown as CSSProperties}
     >
       <Link href={`/work/${project.slug}`} className={styles.cardLink} aria-label={`Open ${project.title}`}>
-        <Cover
-          project={project}
-          image={project.image}
-          className={styles.cover}
-          sizes="(max-width: 1023px) 80vw, 36vw"
-          priority={index === 0}
-        />
+        <Folder project={project} index={index} sizes="(max-width: 1023px) 80vw, 34vw" priority={index === 0} />
       </Link>
     </motion.div>
   );
 }
 
 /**
- * Pinned "Selected work": as the page scrolls, the section stays put while a stream of project
- * images flows through it. Left: details of the current project and a large counter that inverts
- * over the images. Right: every project title, the current one in full ink and centred.
+ * Pinned "Selected work", laid out like a film catalogue: as the page scrolls, the section
+ * stays put while a stream of project folders drifts through it on a diagonal. Top left, the
+ * current project's title over a ruled table of details; below the stream, its headline numbers.
  */
 export function WorkShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
-  const listWrapRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const reduceMotion = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
-  const [listOffset, setListOffset] = useState(0);
   const count = featuredProjects.length;
   const active = featuredProjects[index];
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    // Same timing as the stream: whichever card is nearest the centre is the current project.
+    // Same timing as the stream: whichever folder is nearest the centre is the current project.
     setIndex(clamp(Math.round(progress * (count - 1)), 0, count - 1));
   });
-
-  // Keep the active title centred in the right-hand column.
-  useLayoutEffect(() => {
-    const wrap = listWrapRef.current;
-    const item = itemRefs.current[index];
-    if (!wrap || !item) return;
-    setListOffset(wrap.clientHeight / 2 - (item.offsetTop + item.offsetHeight / 2));
-  }, [index]);
 
   return (
     <section
@@ -146,86 +125,49 @@ export function WorkShowcase() {
           ))}
         </div>
 
-        <div className={`container ${styles.grid}`}>
-          <div className={styles.left}>
-            <div className={styles.intro}>
-              <p className="eyebrow">Selected work</p>
-              <Heading id="work-title" />
-            </div>
-
+        <div className={`container ${styles.overlay}`}>
+          <div className={styles.details}>
+            <h2 id="work-title" className={styles.eyebrow}>
+              Selected work
+              <span aria-live="polite">
+                {pad(index + 1)} / {pad(count)}
+              </span>
+            </h2>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.dl
+              <motion.div
                 key={active.slug}
-                className={styles.meta}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={spring.snappy}
               >
-                {metaRows(active).map((row) => (
-                  <div key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{row.value}</dd>
-                  </div>
-                ))}
-              </motion.dl>
-            </AnimatePresence>
-
-            <p className={styles.counter} aria-live="polite">
-              <span className={styles.number}>{pad(index + 1)}</span>
-              <span className={styles.total}>/{pad(count)}</span>
-            </p>
-          </div>
-
-          {/* The centre column stays open for the image stream behind it. */}
-          <div className={styles.stage} aria-hidden="true" />
-
-          {/* Phones: the active project's details, centred under the stream. */}
-          <div className={styles.info}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active.slug}
-                className={styles.infoInner}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={spring.snappy}
-              >
-                <span className={styles.itemCategory}>{active.category}</span>
-                <Link href={`/work/${active.slug}`} className={styles.infoTitle}>
+                <Link href={`/work/${active.slug}`} className={styles.title}>
                   {active.title}
                 </Link>
-                <span className={styles.itemDash} aria-hidden="true">
-                  —
-                </span>
-                <span className={styles.infoSummary}>{active.summary}</span>
-                <Swatches project={active} />
+                <dl className={styles.meta}>
+                  {metaRows(active).map((row) => (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          <div ref={listWrapRef} className={styles.listWrap}>
-            <motion.ol className={styles.list} animate={{ y: listOffset }} transition={spring.default}>
-              {featuredProjects.map((project, i) => (
-                <li
-                  key={project.slug}
-                  ref={(el) => {
-                    itemRefs.current[i] = el;
-                  }}
-                  data-active={i === index}
-                >
-                  <Link href={`/work/${project.slug}`} className={styles.item}>
-                    <span className={styles.itemCategory}>{project.category}</span>
-                    <span className={styles.itemTitle}>{project.title}</span>
-                    <span className={styles.itemDash} aria-hidden="true">
-                      —
-                    </span>
-                    <span className={styles.itemSummary}>{project.summary}</span>
-                  </Link>
-                </li>
-              ))}
-            </motion.ol>
-          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active.slug}
+              className={styles.bottom}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={spring.snappy}
+            >
+              <Highlights project={active} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

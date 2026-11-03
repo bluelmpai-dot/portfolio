@@ -5,7 +5,6 @@
   height: calc(var(--count) * var(--scroll-per-project) + 100vh);
 }
 
-/* The pin paints its own background so the counter's blend has something to invert against. */
 .pin {
   position: sticky;
   top: 0;
@@ -15,105 +14,141 @@
   background: var(--bg);
 }
 
-/* Positioned (without z-index) so the text columns paint above the image stream. */
-/* The grid spans the whole stage, so it lets clicks fall through to the images underneath;
-   only its own text and links take clicks. */
-.grid {
+/* Spans the whole stage, so it lets clicks fall through to the folders underneath; only its
+   own text and links take clicks. */
+.overlay {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.7fr) minmax(16rem, 0.9fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-rows: auto 1fr auto;
   height: 100%;
-  padding-block: 6.5rem 2.5rem;
+  padding-block: 5.5rem 2.5rem;
   pointer-events: none;
 }
 
-.grid a,
-.grid dl,
-.grid h2,
-.infoInner {
+.overlay a,
+.overlay dl,
+.overlay h2 {
   pointer-events: auto;
 }
 
-/* ---------- Left: heading, details, counter ---------- */
-.left {
+/* ---------- Top left: title over a ruled table, like a film's credits ---------- */
+.details {
+  width: min(100%, 25rem);
+}
+
+.eyebrow {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
-  min-height: 0;
-}
-
-.heading {
-  margin-top: 0.75rem;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  margin-bottom: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  line-height: 1.05;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--fg);
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  font-weight: 400;
+  line-height: 0.95;
   letter-spacing: -0.03em;
+  text-transform: uppercase;
+  transition: color 150ms ease;
 }
 
-.nowrap {
-  white-space: nowrap;
+.title:hover {
+  color: var(--accent);
 }
 
-.pencil {
-  width: 1.9em;
-  margin-left: 0.25em;
-  vertical-align: -0.05em;
+.title:active {
+  opacity: 0.7;
 }
 
 .meta {
-  display: grid;
-  gap: 1rem;
   margin: 0;
-  font-size: 0.9375rem;
 }
 
 .meta div {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
   gap: 1rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .meta dt {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--fg-2);
 }
 
 .meta dd {
   margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: right;
   white-space: pre-line;
 }
 
-/* The counter inverts over whatever is behind it: dark on the page, light across an image. */
-.counter {
+/* ---------- Bottom centre: the project's headline numbers ---------- */
+.bottom {
+  justify-self: center;
+  grid-row: 3;
+}
+
+.highlights {
   display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
+  gap: clamp(3rem, 9vw, 8rem);
   margin: 0;
-  font-size: 0.9375rem;
-  color: #fff;
-  mix-blend-mode: difference;
+  padding: 0;
+  list-style: none;
 }
 
-.number {
-  font-size: clamp(5.5rem, 11vw, 11rem);
-  font-weight: 650;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
+.highlights li {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
 }
 
-.total {
-  padding-top: 0.4rem;
+.highlightValue {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
 }
 
-/* ---------- The image stream ---------- */
-.stage {
-  min-height: 0;
+.highlightLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-2);
 }
 
-/* z-index 0 keeps the cards' own stacking order inside this layer, so the text columns
-   (painted after it) always sit on top of the stream. */
+.summary {
+  max-width: 32rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ---------- The folder stream ---------- */
+/* z-index 0 keeps the folders' own stacking order inside this layer, so the text (painted
+   after it) always sits on top of the stream. */
 .flow {
   position: absolute;
   inset: 0;
@@ -121,187 +156,85 @@
   pointer-events: none;
 }
 
-/* Every card rests at the centre. --d (its distance in projects, set from scroll by FlowCard)
-   moves it along the path: upcoming cards wait lower-left, past ones drift upper-right.
+/* Every folder rests at the centre. --d (its distance in projects, set from scroll by FlowCard)
+   moves it along the path: upcoming folders wait lower-left, past ones drift upper-right.
    --fx / --fy are the offsets per project of distance, --rot the extra tilt. */
 .flowCard {
-  --fx: 36vw;
-  --fy: 58vh;
-  --rot: 7deg;
+  --fx: 34vw;
+  --fy: 30vh;
+  --rot: 6deg;
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(18rem, 36vw, 42rem);
+  left: 52%;
+  top: 48%;
+  width: clamp(18rem, 34vw, 40rem);
   translate: -50% -50%;
   transform: translate(calc(var(--d, 0) * var(--fx)), calc(var(--d, 0) * var(--fy) * -1))
-    rotate(calc(1deg - var(--d, 0) * var(--rot)));
+    rotate(calc(-4deg - var(--d, 0) * var(--rot)));
   will-change: transform, opacity;
   pointer-events: auto;
 }
 
-/* Flat, sharp-edged images with a slight perspective skew. */
+/* Folders lie tilted back, as if on a desk seen from the side. */
 .cardLink {
   display: block;
-  transform: perspective(1400px) rotateY(-9deg);
+  transform: perspective(1600px) rotateX(24deg) rotateY(-14deg);
   transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (hover: hover) {
   .cardLink:hover {
-    transform: perspective(1400px) rotateY(-3deg) scale(1.015);
+    transform: perspective(1600px) rotateX(12deg) rotateY(-6deg) translateY(-0.5rem);
   }
 }
 
 .cardLink:active {
-  transform: perspective(1400px) rotateY(-3deg) scale(0.99);
+  transform: perspective(1600px) rotateX(12deg) rotateY(-6deg) scale(0.99);
   transition-duration: 120ms;
 }
 
-.cover {
-  aspect-ratio: 16 / 10;
-  border-radius: 0;
-}
-
-/* ---------- Right: project titles ---------- */
-.listWrap {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 2.75rem;
-  text-align: center;
-}
-
-.item {
-  display: grid;
-  justify-items: center;
-  gap: 0.45rem;
-  opacity: 0.22;
-  transition: opacity 300ms ease;
-}
-
-.list [data-active="true"] .item,
-.item:hover,
-.item:focus-visible {
-  opacity: 1;
-}
-
-.itemCategory {
-  font-size: 0.8125rem;
-  color: var(--fg-2);
-}
-
-.itemTitle {
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-.itemDash {
-  color: var(--fg-2);
-}
-
-.itemSummary {
-  max-width: 22rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--fg-2);
-}
-
-/* ---------- Centred details under the cover (phones only) ---------- */
-.info {
-  display: none;
-}
-
-.infoInner {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  text-align: center;
-}
-
-.infoTitle {
-  font-size: clamp(1.9rem, 8vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
-.infoTitle:active {
-  opacity: 0.7;
-}
-
-.infoSummary {
-  max-width: 30ch;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-.swatches {
-  display: flex;
-  gap: 0.3rem;
-  margin-top: 1rem;
-}
-
-.swatches span {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-/* ---------- Phones and small tablets: same pinned scroll, stacked ----------
-   Counter at the top, the tilted cover in the middle, details centred below. */
+/* ---------- Phones and small tablets: same pinned scroll, stacked ---------- */
 @media (max-width: 1023px) {
   .section {
     --scroll-per-project: 90svh;
   }
 
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 1rem;
+  .overlay {
     padding-block: 5rem 2.5rem;
   }
 
-  .left {
-    justify-content: flex-start;
+  .details {
+    width: 100%;
   }
 
-  .intro,
-  .meta,
-  .listWrap {
+  .title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  /* Only the essentials fit above the stream on a phone. */
+  .meta div:nth-child(n + 4) {
     display: none;
   }
 
-  .number {
-    font-size: clamp(5.5rem, 28vw, 8rem);
-  }
-
-  /* On phones the stream runs mostly sideways, so it never passes behind the details below. */
+  /* On phones the stream runs mostly sideways, so it never passes behind the text. */
   .flowCard {
-    --fx: 78vw;
-    --fy: 18vh;
-    --rot: 5deg;
-    top: 42%;
-    width: min(80vw, 30rem);
+    --fx: 80vw;
+    --fy: 14vh;
+    --rot: 4deg;
+    left: 50%;
+    top: 58%;
+    width: min(78vw, 28rem);
   }
 
-  .info {
-    display: block;
+  .highlightValue {
+    font-size: 2.25rem;
+  }
+
+  .summary {
+    font-size: 1.05rem;
   }
 }
 
-/* Reduced motion: cards stay at the centre and simply cross-fade. */
+/* Reduced motion: folders stay at the centre and simply cross-fade. */
 @media (prefers-reduced-motion: reduce) {
   .flowCard {
     --fx: 0px;
