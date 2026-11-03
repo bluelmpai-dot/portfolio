@@ -28,7 +28,10 @@ export const site = {
   socials: [
     {
       caption: "Branding & illustration",
-      links: [{ label: "Behance", href: "https://www.behance.net/lwinminpaing1" }],
+      links: [
+        { label: "Behance", href: "https://www.behance.net/lwinminpaing1" },
+        { label: "Dribbble", href: "https://dribbble.com/bluelmpai" },
+      ],
     },
     {
       caption: "Live projects",
