@@ -71,11 +71,6 @@
   transform: rotate(-18deg);
 }
 
-.avatar {
-  --sticker-size: clamp(9rem, 17vw, 15rem);
-  translate: -50% 0;
-}
-
 /* ---------- The single line ---------- */
 .line {
   position: absolute;

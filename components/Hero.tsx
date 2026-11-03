@@ -11,7 +11,6 @@ import {
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
 import { site } from "@/data/site";
 import { followSpring, spring } from "@/lib/motion";
-import { AvatarSticker } from "./AvatarSticker";
 import { PaperPlane, Pencil, Sketchbook, Sparkle } from "./Doodles";
 import { LocalTime } from "./LocalTime";
 import styles from "./Hero.module.css";
@@ -138,9 +137,6 @@ export function Hero() {
           className={styles.hideSmall}
         >
           <Sparkle />
-        </Floater>
-        <Floater {...floater} order={8} depth={0.45} drift={28} style={{ left: "50%", top: "13%" }} className={styles.avatar}>
-          <AvatarSticker name={site.name} greeting="Mingalaba!" sizes="(max-width: 640px) 9rem, 15rem" priority />
         </Floater>
       </div>
 
