@@ -37,7 +37,7 @@ export function SkillsMarquee() {
 const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto");
 
 /**
- * The closing ask, just above the footer: a huge greeting with a rust full stop, an
+ * The closing ask, just above the footer: a greeting with a rust full stop, an
  * invitation on the left, and the email set large on the right with the socials under it.
  */
 export function SayHello() {

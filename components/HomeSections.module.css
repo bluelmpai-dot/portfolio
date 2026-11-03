@@ -55,31 +55,29 @@
   }
 }
 
-/* The home page's closing ask: a huge "Say Hello" with a rust full stop, an invitation on the
-   left, the email large on the right, and the local time in the corner. */
+/* The home page's closing ask: a "Say Hello" heading with a rust full stop, an invitation on
+   the left, the email large on the right, and the local time in the corner. */
 .hello {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: clamp(2rem, 6vw, 5rem);
-  min-height: min(100svh, 52rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   padding-block: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 
+/* Sized like the other section headings (see .h2). */
 .title {
   margin: 0;
-  font-size: clamp(4.5rem, 17vw, 16rem);
-  font-weight: 500;
-  line-height: 0.85;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 /* A square full stop in rust, sitting on the baseline. */
 .stop {
   display: inline-block;
-  width: 0.14em;
-  height: 0.14em;
-  margin-left: 0.03em;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.04em;
   background: var(--accent);
 }
 
@@ -160,10 +158,6 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  .hello {
-    min-height: auto;
-  }
-
   .bottom {
     grid-template-columns: minmax(0, 1fr);
   }
