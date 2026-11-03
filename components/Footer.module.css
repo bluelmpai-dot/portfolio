@@ -9,13 +9,13 @@
 .stage {
   display: grid;
   justify-items: center;
-  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .totem {
   display: block;
   width: min(100%, 44rem);
-  height: clamp(24rem, 62vh, 40rem);
+  height: clamp(18rem, 44vh, 28rem);
 }
 
 /* ---------- Menu and contact, at the right ---------- */
@@ -24,7 +24,7 @@
   grid-template-columns: repeat(2, minmax(10rem, 14rem));
   justify-content: end;
   gap: 2rem clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 5rem) 3rem;
+  padding-block: clamp(2rem, 4vw, 3rem) 2rem;
 }
 
 .caption {
@@ -80,7 +80,7 @@
 
 /* ---------- The name, huge and cropped by the page edge ---------- */
 .wordmark {
-  margin: clamp(1.5rem, 4vw, 3rem) 0 -0.24em;
+  margin: clamp(1rem, 2.5vw, 2rem) 0 -0.24em;
   font-size: 15.2vw;
   font-weight: 700;
   line-height: 0.9;
@@ -98,6 +98,6 @@
   }
 
   .totem {
-    height: 20rem;
+    height: 16rem;
   }
 }

@@ -8,7 +8,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem 3rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .header .h2,
@@ -38,8 +38,41 @@
 }
 
 /* ---------- Intro ---------- */
+/* The line on the left, two short lists filling the right. */
 .intro {
-  padding-block: clamp(5rem, 11vw, 9rem) clamp(1rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.introLists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.listTitle {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .introText {
@@ -159,6 +192,10 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

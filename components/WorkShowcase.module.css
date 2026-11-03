@@ -1,6 +1,6 @@
 /* Tall scroll track; the inner .pin sticks to the viewport while the page scrolls through it. */
 .section {
-  --scroll-per-project: 80vh;
+  --scroll-per-project: 60vh;
   position: relative;
   height: calc(var(--count) * var(--scroll-per-project) + 100vh);
 }
@@ -201,7 +201,7 @@
 /* ---------- Phones and small tablets: same pinned scroll, stacked ---------- */
 @media (max-width: 1023px) {
   .section {
-    --scroll-per-project: 90svh;
+    --scroll-per-project: 70svh;
   }
 
   .overlay {

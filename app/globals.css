@@ -132,7 +132,7 @@ img {
 }
 
 .section {
-  padding-block: clamp(5rem, 12vw, 10rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .eyebrow {

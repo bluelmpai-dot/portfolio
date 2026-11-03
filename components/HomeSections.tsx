@@ -8,7 +8,12 @@ import styles from "./HomeSections.module.css";
 const TEASER_SHOT_COUNT = 4;
 const STAGGER_S = 0.06;
 
-/** Who's behind the work, in one line, right after the hero. */
+const INTRO_LISTS = [
+  { title: "What I do", items: site.services },
+  { title: "Currently", items: site.now },
+];
+
+/** Who's behind the work, right after the hero: one line, with what I do and what I'm up to beside it. */
 export function Intro() {
   return (
     <section className={`container ${styles.intro}`} aria-labelledby="intro-title">
@@ -24,6 +29,19 @@ export function Intro() {
           More about me <span aria-hidden="true">→</span>
         </Link>
       </Reveal>
+
+      <div className={styles.introLists}>
+        {INTRO_LISTS.map((list, i) => (
+          <Reveal key={list.title} delay={0.08 + i * STAGGER_S}>
+            <h3 className={styles.listTitle}>{list.title}</h3>
+            <ul className={styles.list}>
+              {list.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
