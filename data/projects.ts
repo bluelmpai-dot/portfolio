@@ -33,6 +33,8 @@ export type Project = {
   image?: ProjectImage;
   gallery?: ProjectImage[];
   screens?: AppScreen[];
+  /** Line shown beside the "App screens" heading, saying where the screens came from. */
+  screensCaption?: string;
   /** Names of the app's flows, listed on the card that closes the screens row. */
   flows?: string[];
   link?: { label: string; href: string };
@@ -76,6 +78,7 @@ export const projects: Project[] = [
       { src: "/work/offwego/photos.jpg", label: "Photos", alt: "A shared little album of trip photos" },
       { src: "/work/offwego/chat.jpg", label: "Group chat", alt: "Penang Weekend group chat with messages from friends" },
     ],
+    screensCaption: "Captured from the working iOS prototype.",
     flows: ["Onboarding", "Groups", "Trip planning", "Shared photos", "Group chat", "Invitations", "Profile & settings"],
     challenge:
       "Planning a trip with friends usually means a group chat full of links, screenshots and prices that get buried within a day.",
@@ -116,6 +119,15 @@ export const projects: Project[] = [
     gallery: [
       { src: "/work/tinto-story.png", width: 787, height: 1400, alt: "Tinto social story graphic", fit: "contain" },
     ],
+    screens: [
+      { src: "/work/tinto/welcome.jpg", label: "Welcome", alt: "Tinto welcome page with a stack of palette cards and the headline Every photo has a palette" },
+      { src: "/work/tinto/maker.jpg", label: "Palette maker", alt: "Pull a palette from any photo: upload area and the first extracted colour, Salmon #FF8A7A" },
+      { src: "/work/tinto/preview.jpg", label: "In action", alt: "See it in action: the palette applied to a sample website" },
+      { src: "/work/tinto/gradient.jpg", label: "Gradient", alt: "Gradient maker blending the palette from salmon to lavender" },
+      { src: "/work/tinto/contrast.jpg", label: "Contrast", alt: "Contrast check: pick text and background colours and test readability" },
+    ],
+    screensCaption: "Captured from the live site at iPhone size.",
+    flows: ["Pull a palette", "Lock & shuffle", "Matches & ideas", "See it in action", "Gradients", "Contrast check", "Export & share"],
     link: { label: "Visit the live site", href: "https://tintocolors.netlify.app" },
     challenge:
       "Palette tools stop at a row of swatches. Designers still have to guess how those colours hold up in sunlight, at night, in print, or for people who see colour differently.",

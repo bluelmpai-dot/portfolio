@@ -71,7 +71,9 @@ export default async function ProjectPage({ params }: Params) {
         />
       </Reveal>
 
-      {project.screens && project.screens.length > 0 && <AppScreens screens={project.screens} flows={project.flows} />}
+      {project.screens && project.screens.length > 0 && (
+        <AppScreens screens={project.screens} flows={project.flows} caption={project.screensCaption} />
+      )}
 
       <div className={`container ${styles.body}`}>
         <Reveal className={styles.block}>

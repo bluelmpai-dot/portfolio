@@ -9,6 +9,7 @@ import styles from "./AppScreens.module.css";
 type AppScreensProps = {
   screens: AppScreen[];
   flows?: string[];
+  caption?: string;
 };
 
 const PHONE_SIZES = "(max-width: 720px) 62vw, 18rem";
@@ -16,7 +17,7 @@ const MINI_SIZES = "8rem";
 /** Screens shown small on the closing flows card. */
 const MINI_SCREEN_COUNT = 2;
 
-export function AppScreens({ screens, flows }: AppScreensProps) {
+export function AppScreens({ screens, flows, caption }: AppScreensProps) {
   const drag = useDragScroll(useReducedMotion() ?? false);
   const minis = screens.slice(2, 2 + MINI_SCREEN_COUNT);
 
@@ -26,7 +27,7 @@ export function AppScreens({ screens, flows }: AppScreensProps) {
         <h2 id="screens-title" className="eyebrow">
           App screens
         </h2>
-        <p className="muted">Captured from the working iOS prototype.</p>
+        {caption && <p className="muted">{caption}</p>}
       </div>
 
       <ul className={`scroller ${styles.track}`} aria-label="App screens" {...drag}>
