@@ -27,7 +27,7 @@
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: var(--bg);
+  color: var(--emboss);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }

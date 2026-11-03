@@ -1,5 +1,7 @@
 .about {
   --paper: var(--bg-sunk);
+  --bubble-bg: #1d1d1f;
+  --bubble-fg: #ffffff;
   overflow: hidden;
   padding-block: clamp(5rem, 10vw, 8rem);
   background: var(--bg-sunk);
@@ -50,7 +52,7 @@
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: var(--bg);
+  color: var(--emboss);
   user-select: none;
 }
 
@@ -85,8 +87,8 @@
   width: max-content;
   max-width: clamp(11rem, 20vw, 17rem);
   padding: 0.9rem 1.1rem;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--bubble-bg);
+  color: var(--bubble-fg);
   font-size: clamp(1rem, 1.7vw, 1.6rem);
   font-weight: 600;
   line-height: 1.12;
@@ -111,7 +113,7 @@
   right: -12px;
   translate: 0 -50%;
   border-block: 10px solid transparent;
-  border-left: 12px solid var(--fg);
+  border-left: 12px solid var(--bubble-bg);
 }
 
 /* ---------- Bottom: bio, lists, statement ---------- */
@@ -158,17 +160,32 @@
   color: var(--accent);
 }
 
-/* ...and in dark mode the ink flips to white and screens onto the dark section. */
+/* ...while in dark mode the drawing keeps its own ink-on-white, on a round sticker
+   (like the nav icon), and the speech box becomes a raised dark card. */
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .about {
+    --bubble-bg: #26262a;
+    --bubble-fg: var(--fg);
+  }
+
   :root:not([data-theme="light"]) .avatar {
-    filter: invert(1);
-    mix-blend-mode: screen;
+    mix-blend-mode: normal;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
   }
 }
 
+:root[data-theme="dark"] .about {
+  --bubble-bg: #26262a;
+  --bubble-fg: var(--fg);
+}
+
 :root[data-theme="dark"] .avatar {
-  filter: invert(1);
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- Smaller screens ---------- */
@@ -233,7 +250,7 @@
     translate: -50% 0;
     border-inline: 10px solid transparent;
     border-block: 0;
-    border-top: 12px solid var(--fg);
+    border-top: 12px solid var(--bubble-bg);
   }
 
   .bottom {

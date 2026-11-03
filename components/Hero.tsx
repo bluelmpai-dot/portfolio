@@ -51,7 +51,12 @@ export function Hero() {
         <ul className={styles.links}>
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href}>{link.label}</Link>
+              {/* In-page anchors stay plain <a> so the smooth scroller glides to them; pages use Link. */}
+              {link.href.startsWith("#") ? (
+                <a href={link.href}>{link.label}</a>
+              ) : (
+                <Link href={link.href}>{link.label}</Link>
+              )}
             </li>
           ))}
         </ul>
