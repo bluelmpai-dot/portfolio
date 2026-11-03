@@ -165,34 +165,6 @@
   color: var(--accent);
 }
 
-/* Dark theme: the drawing keeps its own ink-on-white on a round sticker (like the nav icon),
-   and the speech box becomes a raised warm card. */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .about {
-    --bubble-bg: #2b2924;
-    --bubble-fg: var(--fg);
-  }
-
-  :global(:root:not([data-theme="light"])) .avatar {
-    mix-blend-mode: normal;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
-  }
-}
-
-:global(:root[data-theme="dark"]) .about {
-  --bubble-bg: #2b2924;
-  --bubble-fg: var(--fg);
-}
-
-:global(:root[data-theme="dark"]) .avatar {
-  mix-blend-mode: normal;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
-}
-
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1100px) {
   .bottom {

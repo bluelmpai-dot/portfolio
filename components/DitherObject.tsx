@@ -3,16 +3,15 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import type { WorkObject } from "@/data/projects";
-import { dither, parseHexColour, type Rgb } from "@/lib/dither";
-import { watchTheme } from "@/lib/theme";
+import { dither, type Rgb } from "@/lib/dither";
 import { WORK_OBJECTS } from "./workObjects";
 
 /** Dither grid size: coarse enough that the dots read as big as the hero avatar's. */
 const GRID = 120;
 /** Drawings are made on a 100-unit square. */
 const UNITS = 100;
-/** Fallbacks for the page's ink (--fg) and paper (--bg), used if the variables can't be read. */
-const INK: Rgb = [29, 29, 31];
+/** Same paper and ink as the hero. */
+const INK: Rgb = [20, 20, 20];
 const PAPER: Rgb = [233, 230, 220];
 const SOLID_INK = 0.16;
 /** How far the light follows the pointer each frame (0–1): lower glides more. */
@@ -47,14 +46,6 @@ export function DitherObject({ object, className }: { object: WorkObject; classN
     const target = { x: 0, y: 0 };
     let frame = 0;
     let visible = false;
-    // The page's own ink and paper, so the dots flip to light-on-dark in the dark theme.
-    let ink = INK;
-    let paper = PAPER;
-    const readColours = () => {
-      const style = getComputedStyle(canvas);
-      ink = parseHexColour(style.getPropertyValue("--fg"), INK);
-      paper = parseHexColour(style.getPropertyValue("--bg"), PAPER);
-    };
 
     const drawShape = () => {
       shapeCtx.clearRect(0, 0, GRID, GRID);
@@ -89,8 +80,8 @@ export function DitherObject({ object, className }: { object: WorkObject; classN
 
       const image = out.createImageData(GRID, GRID);
       dither(ctx.getImageData(0, 0, GRID, GRID).data, image.data, GRID, {
-        ink,
-        paper,
+        ink: INK,
+        paper: PAPER,
         solidInk: SOLID_INK,
         keepTransparent: true,
       });
@@ -117,12 +108,7 @@ export function DitherObject({ object, className }: { object: WorkObject; classN
       if (visible && !frame) frame = requestAnimationFrame(loop);
     };
 
-    readColours();
     render();
-    const stopWatchingTheme = watchTheme(() => {
-      readColours();
-      render();
-    });
 
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -134,7 +120,6 @@ export function DitherObject({ object, className }: { object: WorkObject; classN
     return () => {
       cancelAnimationFrame(frame);
       visibility.disconnect();
-      stopWatchingTheme();
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, [object, reduceMotion]);

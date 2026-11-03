@@ -13,21 +13,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e9e6dc" },
-    { media: "(prefers-color-scheme: dark)", color: "#161512" },
-  ],
+  themeColor: "#e9e6dc",
+  colorScheme: "light",
 };
-
-// Applies a saved theme before first paint so there is no light/dark flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en">
       <body>
         <a className="skip-link" href="#main">
           Skip to content
