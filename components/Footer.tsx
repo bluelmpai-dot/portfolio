@@ -1,12 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Caveat } from "next/font/google";
 import { site } from "@/data/site";
 import { AsciiTotem } from "./AsciiTotem";
 import { LocalTime } from "./LocalTime";
 import styles from "./Footer.module.css";
-
-const handwriting = Caveat({ subsets: ["latin"], weight: ["500"], display: "swap" });
 
 const menu = [
   { href: "/", label: "Home" },
@@ -21,21 +18,13 @@ const contact = [
 ];
 
 /**
- * Closing scene: a handwritten quote over the Inception totem spinning in text characters,
- * then the menu and contact columns, a credit line, and the name set huge and cropped.
+ * Closing scene: the Inception totem spinning in text characters, then the menu and contact
+ * columns, a credit line, and the name set huge and cropped.
  */
 export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.stage}>
-        <blockquote className={`${handwriting.className} ${styles.quote}`}>
-          <p>
-            &ldquo;Design is not just what it looks like and feels like.
-            <br />
-            Design is how it works.&rdquo;
-          </p>
-          <cite>— Steve Jobs</cite>
-        </blockquote>
         <AsciiTotem className={styles.totem} />
       </div>
 

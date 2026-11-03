@@ -1,4 +1,4 @@
-/* The closing scene: quote and spinning totem, the link columns, then the name cropped huge. */
+/* The closing scene: the spinning totem, the link columns, then the name cropped huge. */
 .footer {
   position: relative;
   overflow: hidden;
@@ -6,38 +6,17 @@
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Quote over the totem ---------- */
+/* ---------- The totem ---------- */
 .stage {
   display: grid;
   justify-items: center;
-  padding-top: clamp(4rem, 9vw, 7rem);
-}
-
-.quote {
-  margin: 0;
-  max-width: 34rem;
-  padding-inline: var(--gutter);
-  text-align: center;
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  line-height: 1.25;
-}
-
-.quote p {
-  margin: 0;
-}
-
-.quote cite {
-  display: block;
-  margin-top: 1rem;
-  font-style: normal;
-  color: var(--accent);
+  padding-top: clamp(3rem, 7vw, 5rem);
 }
 
 .totem {
   display: block;
   width: min(100%, 44rem);
   height: clamp(24rem, 62vh, 40rem);
-  margin-top: 1rem;
 }
 
 /* ---------- Menu and contact ---------- */
