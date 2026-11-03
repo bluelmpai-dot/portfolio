@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { NavReveal } from "./NavReveal";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -27,6 +28,7 @@ export function Nav() {
             </li>
           ))}
         </ul>
+        <ThemeToggle />
       </nav>
     </NavReveal>
   );

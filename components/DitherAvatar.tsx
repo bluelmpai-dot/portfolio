@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { dither, type Rgb } from "@/lib/dither";
+import { dither, parseHexColour, type Rgb } from "@/lib/dither";
 
 /** Target on-screen size (CSS px) of one dither cell, so pixels stay chunky at any width. */
 const CELL_PX = 6;
@@ -40,13 +40,6 @@ const FALLBACK_EYES: Eye[] = [
 
 /** An eye in drawing fractions: centre and size of the original lid-and-pupil mark. */
 type Eye = { cx: number; cy: number; w: number; h: number };
-
-function parseColour(value: string, fallback: Rgb): Rgb {
-  const hex = value.trim().match(/^#([0-9a-f]{6})$/i);
-  if (!hex) return fallback;
-  const n = parseInt(hex[1], 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
 
 /** The two eye marks: mid-sized dark blobs in the band where the glasses sit. */
 function findEyes(px: Uint8ClampedArray, size: number): Eye[] {
@@ -194,8 +187,8 @@ export function DitherAvatar({ className }: { className?: string }) {
 
     const readColours = () => {
       const style = getComputedStyle(canvas);
-      ink = parseColour(style.getPropertyValue("--ink"), ink);
-      paper = parseColour(style.getPropertyValue("--paper"), paper);
+      ink = parseHexColour(style.getPropertyValue("--ink"), ink);
+      paper = parseHexColour(style.getPropertyValue("--paper"), paper);
     };
 
     // Size the dither grid to the element so each cell is about CELL_PX on screen.

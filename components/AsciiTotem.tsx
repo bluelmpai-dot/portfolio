@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { watchTheme } from "@/lib/theme";
 
 /** Characters from light to dense: on paper, denser glyphs read as darker metal. */
 const RAMP = " .,:;irsXA253hMHGS#9B&@";
@@ -179,6 +180,12 @@ export function AsciiTotem({ className }: { className?: string }) {
     });
     resizeObserver.observe(canvas);
 
+    // Pick up the new ink colour when the theme changes.
+    const stopWatchingTheme = watchTheme(() => {
+      ink = getComputedStyle(canvas).getPropertyValue("--fg").trim() || ink;
+      draw(performance.now() / 1000);
+    });
+
     // Only spin while on screen; reduced motion keeps a still frame.
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -190,6 +197,7 @@ export function AsciiTotem({ className }: { className?: string }) {
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       visibility.disconnect();
+      stopWatchingTheme();
     };
   }, [reduceMotion]);
 

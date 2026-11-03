@@ -28,6 +28,47 @@
   --radius-lg: 1.75rem;
 }
 
+/* Dark theme: warm charcoal with paper-coloured type, so it stays the same family as the light
+   paper. The rust is lifted a little to hold its contrast. Applied when the system is dark
+   (unless the visitor picked light) or when they picked dark with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161512;
+    --bg-elev: #211f1b;
+    --bg-sunk: #1d1b18;
+    --emboss: #25231f;
+    --fg: #ece8dd;
+    --fg-2: #a8a397;
+    --fg-3: #7f7a6f;
+    --line: rgba(236, 232, 221, 0.12);
+    --accent: #e0693e;
+    --accent-contrast: #161512;
+    --glass: rgba(26, 25, 22, 0.72);
+    --glass-edge: rgba(236, 232, 221, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161512;
+  --bg-elev: #211f1b;
+  --bg-sunk: #1d1b18;
+  --emboss: #25231f;
+  --fg: #ece8dd;
+  --fg-2: #a8a397;
+  --fg-3: #7f7a6f;
+  --line: rgba(236, 232, 221, 0.12);
+  --accent: #e0693e;
+  --accent-contrast: #161512;
+  --glass: rgba(26, 25, 22, 0.72);
+  --glass-edge: rgba(236, 232, 221, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
 @media (prefers-contrast: more) {
   :root {
     --fg-2: var(--fg);
