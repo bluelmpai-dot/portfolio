@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { FooterTotem } from "./FooterTotem";
@@ -19,7 +18,7 @@ const contact = [
 
 /**
  * Closing scene: on the home page, the Inception totem spinning in text characters; then the
- * menu and contact columns, a credit line, and the name set huge and cropped.
+ * menu and contact columns, local time with a way back up, and the name set huge and cropped.
  */
 export function Footer() {
   return (
@@ -28,10 +27,6 @@ export function Footer() {
 
       {/* The "contact" links in the nav and hero land here. */}
       <div id="contact" className={`container ${styles.columns}`}>
-        <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
-          <Image src="/avatar.png" alt="" width={96} height={96} className={styles.logoImage} />
-        </Link>
-
         <nav className={styles.group} aria-labelledby="footer-menu">
           <h2 id="footer-menu" className={styles.caption}>
             Menu
@@ -68,8 +63,6 @@ export function Footer() {
       </div>
 
       <p className={`container ${styles.credit}`}>
-        <span>Designed and built by {site.name}</span>
-        <span aria-hidden="true">·</span>
         <span>
           {site.location} <LocalTime timeZone={site.timeZone} />
         </span>
