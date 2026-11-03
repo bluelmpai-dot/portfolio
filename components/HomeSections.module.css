@@ -1,6 +1,6 @@
 /* ---------- Skills, looping left to right between ruled lines ---------- */
 .marquee {
-  overflow: hidden;
+  overflow: clip;
   padding-block: clamp(0.85rem, 1.8vw, 1.5rem);
   border-block: 1px solid var(--line);
 }
@@ -165,5 +165,72 @@
   .email {
     font-size: clamp(1.35rem, 7vw, 2rem);
     word-break: break-all;
+  }
+}
+
+/* ---------- Scroll-linked touches ---------- */
+/* Each greeting word sits in a mask it rises out of; the rust stop pops in after them. */
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: bottom;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Scrolling nudges the whole loop sideways, on top of its own steady drift. */
+    .set {
+      animation: marquee-nudge linear both;
+      animation-timeline: view();
+    }
+
+    .wordInner {
+      animation: word-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+
+    .word + .word .wordInner {
+      animation-range: entry 40% cover 48%;
+    }
+
+    .stop {
+      animation: stop-pop linear both;
+      animation-timeline: view();
+      animation-range: cover 38% cover 48%;
+    }
+  }
+}
+
+@keyframes marquee-nudge {
+  from {
+    transform: translateX(-12vw);
+  }
+  to {
+    transform: translateX(12vw);
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes stop-pop {
+  from {
+    transform: scale(0);
+  }
+  80% {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
   }
 }

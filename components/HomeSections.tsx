@@ -45,7 +45,14 @@ export function SayHello() {
     <section className={`container ${styles.hello}`} aria-labelledby="hello-title">
       <Reveal>
         <h2 id="hello-title" className={styles.title}>
-          Say Hello<span className={styles.stop} aria-hidden="true" />
+          <span className={styles.word}>
+            <span className={styles.wordInner}>Say</span>
+          </span>{" "}
+          <span className={styles.word}>
+            <span className={styles.wordInner}>
+              Hello<span className={styles.stop} aria-hidden="true" />
+            </span>
+          </span>
         </h2>
       </Reveal>
 

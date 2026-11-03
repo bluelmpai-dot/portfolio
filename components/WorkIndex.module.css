@@ -122,3 +122,21 @@
     display: none;
   }
 }
+
+/* ---------- Rows slide up as they scroll into view ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .list li {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes row-in {
+  from {
+    transform: translateY(2.5rem);
+    opacity: 0;
+  }
+}

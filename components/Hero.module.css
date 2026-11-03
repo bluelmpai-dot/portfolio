@@ -9,7 +9,9 @@
   isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make the hero a scroll container and freeze the
+     scroll-linked animations inside it. */
+  overflow: clip;
   color: var(--ink);
   background: var(--paper);
 }
@@ -175,5 +177,37 @@
   .line {
     top: auto;
     bottom: 4.5rem;
+  }
+}
+
+/* ---------- Scrolling away ----------
+   As the hero leaves the screen, the face sinks and grows a touch (parallax) and the text line
+   lifts and fades, tied to the scroll position. Browsers without scroll timelines skip it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .art {
+      animation: face-away linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .line {
+      animation: line-away linear both;
+      animation-timeline: view();
+      animation-range: cover 50% cover 85%;
+    }
+  }
+}
+
+@keyframes face-away {
+  to {
+    transform: translateY(22%) scale(1.08);
+  }
+}
+
+@keyframes line-away {
+  to {
+    transform: translateY(-3rem);
+    opacity: 0;
   }
 }
