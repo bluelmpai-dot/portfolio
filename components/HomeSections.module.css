@@ -1,139 +1,118 @@
-/* Home page sections between the hero and the footer: intro and the closing
-   ask. They lean on the shared type (.eyebrow, .h2, .serif) and colour tokens. */
+/* The home page's closing ask: a huge "Say Hello" with a rust full stop, an invitation on the
+   left, the email large on the right, and the local time in the corner. */
+.hello {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(2rem, 6vw, 5rem);
+  min-height: min(100svh, 52rem);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
 
-/* ---------- Shared bits ---------- */
-.more {
-  display: inline-flex;
-  gap: 0.4em;
+.title {
+  margin: 0;
+  font-size: clamp(4.5rem, 17vw, 16rem);
   font-weight: 500;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-position: 0 100%;
-  background-size: 0 1.5px;
-  background-repeat: no-repeat;
-  transition: background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms ease;
+  line-height: 0.85;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
 }
 
-.more:hover,
-.more:focus-visible {
+/* A square full stop in rust, sitting on the baseline. */
+.stop {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin-left: 0.03em;
+  background: var(--accent);
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem 4rem;
+}
+
+.invite {
+  max-width: 18em;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.email {
+  font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 150ms ease;
+}
+
+.email:hover,
+.email:focus-visible {
   color: var(--accent);
-  background-size: 100% 1.5px;
 }
 
-.more:active {
+.email:active {
   opacity: 0.7;
 }
 
-/* ---------- Intro ---------- */
-/* The line on the left, two short lists filling the right. */
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 1.5rem);
-}
-
-.introLists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  padding-bottom: 0.25rem;
-}
-
-.listTitle {
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--fg);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-}
-
-.list {
-  display: grid;
-  gap: 0.35rem;
+.socials {
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-}
-
-.introText {
-  max-width: 21em;
-  margin: 1rem 0 1.75rem;
-  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.introText :global(.serif) {
-  color: var(--accent);
-}
-
-/* ---------- The closing ask ---------- */
-.cta {
-  text-align: center;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.875rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--fg-2);
 }
 
-.dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(196, 78, 37, 0.2);
+/* Pipes between the links, like a line of credits. */
+.socials li + li::before {
+  content: "|";
+  padding-inline: 0.75em;
+  color: var(--fg-3);
 }
 
-.ctaTitle {
-  max-width: 15em;
-  margin: 1.25rem auto 2.25rem;
-  font-size: clamp(2.25rem, 6vw, 5rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+.socials a {
+  transition: color 150ms ease;
 }
 
-.ctaButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-  color: var(--bg);
-  background: var(--fg);
-  transition: background-color 200ms ease, transform 100ms ease-out;
+.socials a:hover,
+.socials a:focus-visible {
+  color: var(--accent);
 }
 
-.ctaButton:hover,
-.ctaButton:focus-visible {
-  background: var(--accent);
-}
-
-.ctaButton:active {
-  transform: scale(0.97);
+.place {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  .intro {
+  .hello {
+    min-height: auto;
+  }
+
+  .bottom {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ctaButton {
-    font-size: 0.9375rem;
+  .email {
+    font-size: clamp(1.35rem, 7vw, 2rem);
+    word-break: break-all;
   }
 }

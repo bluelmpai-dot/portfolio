@@ -1,64 +1,50 @@
-import Link from "next/link";
 import { site } from "@/data/site";
+import { LocalTime } from "./LocalTime";
 import { Reveal } from "./Reveal";
 import styles from "./HomeSections.module.css";
 
-const STAGGER_S = 0.06;
+/** Socials to list under the email, in the order they appear. */
+const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto");
 
-const INTRO_LISTS = [
-  { title: "What I do", items: site.services },
-  { title: "Currently", items: site.now },
-];
-
-/** Who's behind the work, right after the hero: one line, with what I do and what I'm up to beside it. */
-export function Intro() {
+/**
+ * The closing ask, just above the footer: a huge greeting with a rust full stop, an
+ * invitation on the left, and the email set large on the right with the socials under it.
+ */
+export function SayHello() {
   return (
-    <section className={`container ${styles.intro}`} aria-labelledby="intro-title">
+    <section className={`container ${styles.hello}`} aria-labelledby="hello-title">
       <Reveal>
-        <h2 id="intro-title" className="eyebrow">
-          Hello
+        <h2 id="hello-title" className={styles.title}>
+          Say Hello<span className={styles.stop} aria-hidden="true" />
         </h2>
-        <p className={styles.introText}>
-          I design brand identities and interfaces that carry a little of{" "}
-          <span className="serif">Myanmar&rsquo;s warmth</span> — calm, clear and made with care.
-        </p>
-        <Link href="/about" className={styles.more}>
-          More about me <span aria-hidden="true">→</span>
-        </Link>
       </Reveal>
 
-      <div className={styles.introLists}>
-        {INTRO_LISTS.map((list, i) => (
-          <Reveal key={list.title} delay={0.08 + i * STAGGER_S}>
-            <h3 className={styles.listTitle}>{list.title}</h3>
-            <ul className={styles.list}>
-              {list.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
+      <div className={styles.bottom}>
+        <Reveal delay={0.08}>
+          <p className={styles.invite}>
+            Have a project in mind? Feel free to reach out — I&rsquo;d be glad to help bring your idea to life.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.14} className={styles.contact}>
+          <a href={`mailto:${site.email}`} className={styles.email}>
+            {site.email}
+          </a>
+          <ul className={styles.socials}>
+            {SOCIALS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
-    </section>
-  );
-}
 
-/** The closing ask, just above the footer. */
-export function BookingCta() {
-  return (
-    <section className={`section container ${styles.cta}`} aria-labelledby="cta-title">
-      <Reveal>
-        <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          {site.availability}
-        </p>
-        <h2 id="cta-title" className={styles.ctaTitle}>
-          Booking freelance &amp; internships. Let&rsquo;s make something <span className="serif">good.</span>
-        </h2>
-        <a href={`mailto:${site.email}`} className={styles.ctaButton}>
-          Say hi at {site.email} <span aria-hidden="true">↗</span>
-        </a>
-      </Reveal>
+      <p className={styles.place}>
+        {site.location} · <LocalTime timeZone={site.timeZone} />
+      </p>
     </section>
   );
 }
