@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppScreens } from "@/components/AppScreens";
 import { Cover } from "@/components/Cover";
 import { Reveal } from "@/components/Reveal";
 import { findProject, nextProject, projects } from "@/data/projects";
@@ -69,6 +70,8 @@ export default async function ProjectPage({ params }: Params) {
           priority
         />
       </Reveal>
+
+      {project.screens && project.screens.length > 0 && <AppScreens screens={project.screens} flows={project.flows} />}
 
       <div className={`container ${styles.body}`}>
         <Reveal className={styles.block}>

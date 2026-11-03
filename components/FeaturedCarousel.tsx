@@ -2,22 +2,14 @@
 
 import Link from "next/link";
 import { useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { featuredProjects } from "@/data/projects";
-import { clamp, projectMomentum } from "@/lib/motion";
+import { clamp } from "@/lib/motion";
+import { useDragScroll } from "@/lib/useDragScroll";
 import { Cover } from "./Cover";
 import styles from "./FeaturedCarousel.module.css";
 
-const DRAG_THRESHOLD_PX = 10;
-const VELOCITY_WINDOW_MS = 100;
 const pad = (n: number) => String(n).padStart(2, "0");
-
-type DragState = {
-  startX: number;
-  startScroll: number;
-  moved: boolean;
-  samples: { x: number; t: number }[];
-};
 
 /** Distance between snap points: one card plus the gap. */
 function measureStep(scroller: HTMLElement): number {
@@ -26,19 +18,10 @@ function measureStep(scroller: HTMLElement): number {
   return card.offsetWidth + (parseFloat(getComputedStyle(scroller).columnGap) || 0);
 }
 
-/** Pointer velocity in px/s over the last few moves. */
-function releaseVelocity(samples: DragState["samples"]): number {
-  const first = samples[0];
-  const last = samples[samples.length - 1];
-  const seconds = (last.t - first.t) / 1000;
-  return seconds > 0 ? (last.x - first.x) / seconds : 0;
-}
-
 export function FeaturedCarousel() {
   const scrollerRef = useRef<HTMLUListElement>(null);
-  const dragRef = useRef<DragState | null>(null);
-  const suppressClickRef = useRef(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() ?? false;
+  const drag = useDragScroll(reduceMotion);
   const [index, setIndex] = useState(0);
   const lastIndex = featuredProjects.length - 1;
 
@@ -52,7 +35,7 @@ export function FeaturedCarousel() {
     [lastIndex, reduceMotion],
   );
 
-  // Keep the counter and arrows in sync with native scrolling (trackpad, touch, keyboard).
+  // Keep the counter and arrows in sync with native scrolling (trackpad, touch, keyboard, drag).
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -73,55 +56,6 @@ export function FeaturedCarousel() {
       cancelAnimationFrame(frame);
     };
   }, [lastIndex]);
-
-  // Mouse drag-to-scroll; touch and trackpads already scroll natively.
-  const handlePointerDown = (event: PointerEvent<HTMLUListElement>) => {
-    suppressClickRef.current = false;
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    dragRef.current = {
-      startX: event.clientX,
-      startScroll: event.currentTarget.scrollLeft,
-      moved: false,
-      samples: [{ x: event.clientX, t: event.timeStamp }],
-    };
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLUListElement>) => {
-    const drag = dragRef.current;
-    if (!drag) return;
-    const dx = event.clientX - drag.startX;
-    if (!drag.moved) {
-      if (Math.abs(dx) < DRAG_THRESHOLD_PX) return;
-      drag.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      event.currentTarget.dataset.dragging = "true";
-    }
-    event.currentTarget.scrollLeft = drag.startScroll - dx;
-    drag.samples = [...drag.samples, { x: event.clientX, t: event.timeStamp }].filter(
-      (sample) => event.timeStamp - sample.t <= VELOCITY_WINDOW_MS,
-    );
-  };
-
-  const handlePointerEnd = (event: PointerEvent<HTMLUListElement>) => {
-    const drag = dragRef.current;
-    dragRef.current = null;
-    if (!drag?.moved) return;
-    const scroller = event.currentTarget;
-    delete scroller.dataset.dragging;
-    suppressClickRef.current = true;
-    // Project the flick forward, then settle on the card nearest where it would stop.
-    const projected = scroller.scrollLeft + projectMomentum(-releaseVelocity(drag.samples));
-    const step = measureStep(scroller);
-    if (step) goTo(Math.round(projected / step));
-  };
-
-  // A drag that ends over a card must not also open it.
-  const swallowClickAfterDrag = (event: MouseEvent) => {
-    if (!suppressClickRef.current) return;
-    event.preventDefault();
-    event.stopPropagation();
-    suppressClickRef.current = false;
-  };
 
   return (
     <section id="work" className={`section ${styles.section}`} aria-labelledby="featured-title">
@@ -147,14 +81,10 @@ export function FeaturedCarousel() {
 
       <ul
         ref={scrollerRef}
-        className={styles.track}
+        className={`scroller ${styles.track}`}
         aria-roledescription="carousel"
         aria-label="Selected work"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
-        onClickCapture={swallowClickAfterDrag}
+        {...drag}
       >
         {featuredProjects.map((project, i) => (
           <li

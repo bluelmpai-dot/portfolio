@@ -10,6 +10,13 @@ export type ProjectImage = {
   fit: "cover" | "contain";
 };
 
+/** A full-height phone screenshot (1170×2532 portrait), shown in the App screens row. */
+export type AppScreen = {
+  src: string;
+  label: string;
+  alt: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -25,6 +32,9 @@ export type Project = {
   awards: string[];
   image?: ProjectImage;
   gallery?: ProjectImage[];
+  screens?: AppScreen[];
+  /** Names of the app's flows, listed on the card that closes the screens row. */
+  flows?: string[];
   link?: { label: string; href: string };
   challenge: string;
   approach: string[];
@@ -57,6 +67,16 @@ export const projects: Project[] = [
       { src: "/work/offwego-icon-light.png", width: 900, height: 900, alt: "Offwego app icon, light", fit: "contain" },
       { src: "/work/offwego-icon-dark.png", width: 900, height: 900, alt: "Offwego app icon, dark", fit: "contain" },
     ],
+    screens: [
+      { src: "/work/offwego/welcome.jpg", label: "Welcome", alt: "Offwego welcome screen: Good trips start with your people, with log in and sign up buttons" },
+      { src: "/work/offwego/profile.jpg", label: "Onboarding", alt: "Meet your travel crew: choose an avatar colour and enter your name" },
+      { src: "/work/offwego/groups.jpg", label: "Groups", alt: "Groups home greeting the traveller, with a date strip and Penang Weekend and Kyoto Spring trips" },
+      { src: "/work/offwego/group-home.jpg", label: "Trip home", alt: "Penang Weekend trip with Stays, Food, Photos and Activities tiles and a group chat button" },
+      { src: "/work/offwego/stays.jpg", label: "Stays", alt: "Somewhere to stay: shared accommodation ideas with nightly prices and who added them" },
+      { src: "/work/offwego/photos.jpg", label: "Photos", alt: "A shared little album of trip photos" },
+      { src: "/work/offwego/chat.jpg", label: "Group chat", alt: "Penang Weekend group chat with messages from friends" },
+    ],
+    flows: ["Onboarding", "Groups", "Trip planning", "Shared photos", "Group chat", "Invitations", "Profile & settings"],
     challenge:
       "Planning a trip with friends usually means a group chat full of links, screenshots and prices that get buried within a day.",
     approach: [

@@ -178,6 +178,32 @@ img {
   white-space: nowrap;
 }
 
+/* Native horizontal scroller: trackpad, touch, shift+wheel and keyboard all work.
+   The inset lines the first item up with .container; items bleed off the right edge. */
+.scroller {
+  --inset: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding-inline: var(--inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Set by useDragScroll while a mouse drag is tracking 1:1. */
+.scroller[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
