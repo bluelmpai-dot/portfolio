@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { FooterGate } from "@/components/FooterGate";
 import { ScrollPencil } from "@/components/ScrollPencil";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/site";
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <Nav />
         <main id="main">{children}</main>
-        <Footer />
+        <FooterGate>
+          <Footer />
+        </FooterGate>
         <SmoothScroll />
         <ScrollPencil />
       </body>
