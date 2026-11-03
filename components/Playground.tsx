@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { DRIBBBLE_PROFILE, shots } from "@/data/shots";
-import { T } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 import styles from "./Playground.module.css";
 
@@ -19,20 +18,18 @@ export function Playground() {
       <aside className={styles.side}>
         <div className={styles.sticky}>
           <h1 id="playground-title" className="visually-hidden">
-            <T en="Playground" my="ကစားကွင်း" />
+            Playground
           </h1>
           <p className={styles.count} aria-hidden="true">
             {count}
           </p>
           <div className={styles.intro}>
             <p>
-              <T
-                en="My playground: posters, icons and small experiments made for the joy of it. Some grow into real projects, most simply teach me something — all of them are part of how I work."
-                my="ကျွန်တော့် ကစားကွင်းလေးပါ — ပျော်လို့ ဖန်တီးခဲ့တဲ့ ပိုစတာ၊ icon နဲ့ စမ်းသပ်မှုလေးတွေ။ တချို့က ပရောဂျက်အစစ်တွေ ဖြစ်လာပြီး အများစုက တစ်ခုခုကို သင်ပေးပါတယ် — အားလုံးဟာ ကျွန်တော် အလုပ်လုပ်ပုံရဲ့ အစိတ်အပိုင်းတွေပါ။"
-              />
+              My playground: posters, icons and small experiments made for the joy of it. Some grow into real
+              projects, most simply teach me something — all of them are part of how I work.
             </p>
             <a href={DRIBBBLE_PROFILE} target="_blank" rel="noreferrer" className={styles.more}>
-              <T en="More on Dribbble" my="Dribbble တွင် ထပ်ကြည့်ရန်" /> <span aria-hidden="true">↗</span>
+              More on Dribbble <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -46,7 +43,7 @@ export function Playground() {
                 <Image src={shot.image.src} alt={shot.image.alt} fill sizes={SHOT_SIZES} className={styles.image} />
               </span>
               <span className={styles.label}>
-                <strong>{shot.title}</strong> · <T {...shot.category} />
+                <strong>{shot.title}</strong> · {shot.category}
               </span>
             </a>
           </Reveal>

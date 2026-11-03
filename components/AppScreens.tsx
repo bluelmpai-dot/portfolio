@@ -3,14 +3,13 @@
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import type { AppScreen } from "@/data/projects";
-import { T, type Localized } from "@/lib/i18n";
 import { useDragScroll } from "@/lib/useDragScroll";
 import styles from "./AppScreens.module.css";
 
 type AppScreensProps = {
   screens: AppScreen[];
-  flows?: Localized[];
-  caption?: Localized;
+  flows?: string[];
+  caption?: string;
 };
 
 const PHONE_SIZES = "(max-width: 720px) 62vw, 18rem";
@@ -26,13 +25,9 @@ export function AppScreens({ screens, flows, caption }: AppScreensProps) {
     <section className={styles.section} aria-labelledby="screens-title">
       <div className={`container ${styles.header}`}>
         <h2 id="screens-title" className="eyebrow">
-          <T en="App screens" my="App screen များ" />
+          App screens
         </h2>
-        {caption && (
-          <p className="muted">
-            <T {...caption} />
-          </p>
-        )}
+        {caption && <p className="muted">{caption}</p>}
       </div>
 
       <ul className={`scroller ${styles.track}`} aria-label="App screens" {...drag}>
@@ -40,9 +35,7 @@ export function AppScreens({ screens, flows, caption }: AppScreensProps) {
           <li key={screen.src} className={styles.item}>
             <figure className={styles.phone}>
               <Image src={screen.src} alt={screen.alt} fill sizes={PHONE_SIZES} className={styles.shot} draggable={false} />
-              <figcaption className={styles.tag}>
-                <T {...screen.label} />
-              </figcaption>
+              <figcaption className={styles.tag}>{screen.label}</figcaption>
             </figure>
           </li>
         ))}
@@ -57,13 +50,11 @@ export function AppScreens({ screens, flows, caption }: AppScreensProps) {
                   </div>
                 ))}
               </div>
-              <h3 className="visually-hidden">
-                <T en="Flows" my="Flow များ" />
-              </h3>
+              <h3 className="visually-hidden">Flows</h3>
               <ul className={styles.flowList}>
                 {flows.map((flow, i) => (
-                  <li key={flow.en} data-first={i === 0}>
-                    <T {...flow} />
+                  <li key={flow} data-first={i === 0}>
+                    {flow}
                   </li>
                 ))}
               </ul>

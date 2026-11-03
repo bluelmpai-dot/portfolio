@@ -5,7 +5,6 @@ import { AppScreens } from "@/components/AppScreens";
 import { CaseShowcase } from "@/components/CaseShowcase";
 import { Reveal } from "@/components/Reveal";
 import { findProject, nextProject, projects } from "@/data/projects";
-import { T } from "@/lib/i18n";
 import styles from "./page.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -16,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? { title: project.title, description: project.summary.en } : {};
+  return project ? { title: project.title, description: project.summary } : {};
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -35,45 +34,31 @@ export default async function ProjectPage({ params }: Params) {
 
       <div className={`container ${styles.body}`}>
         <Reveal className={styles.block}>
-          <h2 className="eyebrow">
-            <T en="The challenge" my="စိန်ခေါ်မှု" />
-          </h2>
-          <p className={styles.lead}>
-            <T {...project.challenge} />
-          </p>
+          <h2 className="eyebrow">The challenge</h2>
+          <p className={styles.lead}>{project.challenge}</p>
         </Reveal>
 
         <Reveal className={styles.block}>
-          <h2 className="eyebrow">
-            <T en="Approach" my="ချဉ်းကပ်ပုံ" />
-          </h2>
+          <h2 className="eyebrow">Approach</h2>
           <ol className={styles.steps}>
             {project.approach.map((step) => (
-              <li key={step.en}>
-                <T {...step} />
-              </li>
+              <li key={step}>{step}</li>
             ))}
           </ol>
         </Reveal>
 
         <Reveal className={styles.block}>
-          <h2 className="eyebrow">
-            <T en="Outcome" my="ရလဒ်" />
-          </h2>
-          <p className={styles.lead}>
-            <T {...project.outcome} />
-          </p>
+          <h2 className="eyebrow">Outcome</h2>
+          <p className={styles.lead}>{project.outcome}</p>
         </Reveal>
 
         {project.metrics.length > 0 && (
           <Reveal>
             <ul className={styles.metrics}>
               {project.metrics.map((metric) => (
-                <li key={metric.label.en}>
+                <li key={metric.label}>
                   <span className={styles.metricValue}>{metric.value}</span>
-                  <span className="muted">
-                    <T {...metric.label} />
-                  </span>
+                  <span className="muted">{metric.label}</span>
                 </li>
               ))}
             </ul>
@@ -82,9 +67,7 @@ export default async function ProjectPage({ params }: Params) {
       </div>
 
       <Link href={`/work/${next.slug}`} className={`container ${styles.next}`}>
-        <span className="eyebrow">
-          <T en="Next project" my="နောက်ပရောဂျက်" />
-        </span>
+        <span className="eyebrow">Next project</span>
         <span className={styles.nextTitle}>
           {next.title} <span aria-hidden="true">→</span>
         </span>

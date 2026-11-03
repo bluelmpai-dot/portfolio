@@ -17,20 +17,3 @@
 .toggle:active {
   transform: scale(0.92);
 }
-
-/* The language switch shares the toggle's look, sized to its word. */
-.lang {
-  width: auto;
-  padding-inline: 0.7rem;
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: inherit;
-  white-space: nowrap;
-}
-
-@media (max-width: 440px) {
-  .lang {
-    padding-inline: 0.4rem;
-  }
-}

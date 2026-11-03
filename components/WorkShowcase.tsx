@@ -12,8 +12,6 @@ import {
 } from "motion/react";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
-import { T, type Localized } from "@/lib/i18n";
-import { useLocale } from "@/lib/locale";
 import { clamp, spring } from "@/lib/motion";
 import { Cover } from "./Cover";
 import { Pencil } from "./Doodles";
@@ -24,13 +22,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Cards fade out once they are this many projects away from centre. */
 const FLOW_FADE_AT = 2.2;
 
-function metaRows(project: Project): { label: Localized; value: Localized }[] {
-  const awards = project.awards.join("\n");
+function metaRows(project: Project) {
   return [
-    { label: { en: "Team", my: "အဖွဲ့" }, value: project.team },
-    { label: { en: "Role", my: "တာဝန်" }, value: project.role },
-    { label: { en: "Launch", my: "ထုတ်ဝေချိန်" }, value: launchOf(project) },
-    ...(project.awards.length > 0 ? [{ label: { en: "Recognition", my: "ဆုများ" }, value: { en: awards, my: awards } }] : []),
+    { label: "Team", value: project.team },
+    { label: "Role", value: project.role },
+    { label: "Launch", value: launchOf(project) },
+    ...(project.awards.length > 0 ? [{ label: "Recognition", value: project.awards.join("\n") }] : []),
   ];
 }
 
@@ -49,15 +46,9 @@ function Swatches({ project }: { project: Project }) {
 function Heading({ id }: { id?: string }) {
   return (
     <h2 id={id} className={styles.heading}>
-      <span data-l="en">
-        Things I&apos;m <span className="serif">proud</span>{" "}
-        <span className={styles.nowrap}>
-          of
-          <Pencil className={styles.pencil} />
-        </span>
-      </span>
-      <span data-l="my" lang="my">
-        ဂုဏ်ယူမိတဲ့ လက်ရာများ
+      Things I&apos;m <span className="serif">proud</span>{" "}
+      <span className={styles.nowrap}>
+        of
         <Pencil className={styles.pencil} />
       </span>
     </h2>
@@ -116,7 +107,6 @@ export function WorkShowcase() {
   const reduceMotion = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
   const [listOffset, setListOffset] = useState(0);
-  const locale = useLocale();
   const count = featuredProjects.length;
   const active = featuredProjects[index];
 
@@ -126,13 +116,13 @@ export function WorkShowcase() {
     setIndex(clamp(Math.round(progress * (count - 1)), 0, count - 1));
   });
 
-  // Keep the active title centred in the right-hand column (titles change height with the language).
+  // Keep the active title centred in the right-hand column.
   useLayoutEffect(() => {
     const wrap = listWrapRef.current;
     const item = itemRefs.current[index];
     if (!wrap || !item) return;
     setListOffset(wrap.clientHeight / 2 - (item.offsetTop + item.offsetHeight / 2));
-  }, [index, locale]);
+  }, [index]);
 
   return (
     <section
@@ -159,9 +149,7 @@ export function WorkShowcase() {
         <div className={`container ${styles.grid}`}>
           <div className={styles.left}>
             <div className={styles.intro}>
-              <p className="eyebrow">
-                <T en="Selected work" my="ရွေးချယ်ထားသော လက်ရာများ" />
-              </p>
+              <p className="eyebrow">Selected work</p>
               <Heading id="work-title" />
             </div>
 
@@ -175,13 +163,9 @@ export function WorkShowcase() {
                 transition={spring.snappy}
               >
                 {metaRows(active).map((row) => (
-                  <div key={row.label.en}>
-                    <dt>
-                      <T {...row.label} />
-                    </dt>
-                    <dd>
-                      <T {...row.value} />
-                    </dd>
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
                   </div>
                 ))}
               </motion.dl>
@@ -207,18 +191,14 @@ export function WorkShowcase() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring.snappy}
               >
-                <span className={styles.itemCategory}>
-                  <T {...active.category} />
-                </span>
+                <span className={styles.itemCategory}>{active.category}</span>
                 <Link href={`/work/${active.slug}`} className={styles.infoTitle}>
                   {active.title}
                 </Link>
                 <span className={styles.itemDash} aria-hidden="true">
                   —
                 </span>
-                <span className={styles.infoSummary}>
-                  <T {...active.summary} />
-                </span>
+                <span className={styles.infoSummary}>{active.summary}</span>
                 <Swatches project={active} />
               </motion.div>
             </AnimatePresence>
@@ -235,16 +215,12 @@ export function WorkShowcase() {
                   data-active={i === index}
                 >
                   <Link href={`/work/${project.slug}`} className={styles.item}>
-                    <span className={styles.itemCategory}>
-                      <T {...project.category} />
-                    </span>
+                    <span className={styles.itemCategory}>{project.category}</span>
                     <span className={styles.itemTitle}>{project.title}</span>
                     <span className={styles.itemDash} aria-hidden="true">
                       —
                     </span>
-                    <span className={styles.itemSummary}>
-                      <T {...project.summary} />
-                    </span>
+                    <span className={styles.itemSummary}>{project.summary}</span>
                   </Link>
                 </li>
               ))}

@@ -92,21 +92,10 @@
   transform: scale(0.96);
 }
 
-/* Four links plus the logo and toggles must still fit a small phone. */
+/* Four links plus the logo and toggle must still fit a small phone. */
 @media (max-width: 440px) {
-  .bar {
-    gap: 0.1rem;
-  }
-
   .link {
-    padding-inline: 0.35rem;
+    padding-inline: 0.55rem;
     font-size: 0.8125rem;
-    white-space: nowrap;
-  }
-
-  /* Burmese labels run wider: a step smaller with tighter padding, so the bar still fits. */
-  :global(html[data-lang="my"]) .link {
-    padding-inline: 0.3rem;
-    font-size: 0.75rem;
   }
 }

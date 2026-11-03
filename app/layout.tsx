@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Myanmar } from "next/font/google";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -8,17 +7,9 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Burmese text uses Noto Sans Myanmar on every device; Latin stays on the system font.
-const myanmarFont = Noto_Sans_Myanmar({
-  subsets: ["myanmar"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-my",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: { default: `${site.name} — ${site.title.en}`, template: `%s — ${site.name}` },
-  description: `${site.name} — ${site.title.en} based in ${site.location.en}. ${site.intro.en}`,
+  title: { default: `${site.name} — ${site.title}`, template: `%s — ${site.name}` },
+  description: `${site.name} — ${site.title} based in ${site.location}. ${site.intro}`,
 };
 
 export const viewport: Viewport = {
@@ -28,15 +19,14 @@ export const viewport: Viewport = {
   ],
 };
 
-// Applies the saved theme and language before first paint, so neither flashes. Without a saved
-// language, a browser set to Burmese starts in Burmese.
-const preferencesScript = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t;var l=localStorage.getItem("lang");if(l!=="en"&&l!=="my")l=/^my\\b/i.test(navigator.language)?"my":"en";d.dataset.lang=l;d.lang=l}catch(e){}`;
+// Applies a saved theme before first paint so there is no light/dark flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-lang="en" className={myanmarFont.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a className="skip-link" href="#main">

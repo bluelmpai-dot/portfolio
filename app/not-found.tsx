@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { AvatarSticker } from "@/components/AvatarSticker";
 import { site } from "@/data/site";
-import { T } from "@/lib/i18n";
 
 export default function NotFound() {
   return (
@@ -14,16 +13,11 @@ export default function NotFound() {
         404
       </p>
       <h1 className="h2" style={{ marginTop: "0.75rem" }}>
-        <span data-l="en">
-          This page wandered <span className="serif">off.</span>
-        </span>
-        <span data-l="my" lang="my">
-          ဒီစာမျက်နှာ လမ်းပျောက်သွားပါပြီ။
-        </span>
+        This page wandered <span className="serif">off.</span>
       </h1>
       <p className="muted" style={{ marginTop: "1rem" }}>
         <Link href="/" style={{ color: "var(--accent)" }}>
-          <T en="Head back home" my="ပင်မစာမျက်နှာသို့ ပြန်သွားရန်" /> →
+          Head back home →
         </Link>
       </p>
     </section>
