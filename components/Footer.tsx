@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
-import { AsciiTotem } from "./AsciiTotem";
+import { FooterTotem } from "./FooterTotem";
 import { LocalTime } from "./LocalTime";
 import styles from "./Footer.module.css";
 
@@ -18,15 +18,13 @@ const contact = [
 ];
 
 /**
- * Closing scene: the Inception totem spinning in text characters, then the menu and contact
- * columns, a credit line, and the name set huge and cropped.
+ * Closing scene: on the home page, the Inception totem spinning in text characters; then the
+ * menu and contact columns, a credit line, and the name set huge and cropped.
  */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.stage}>
-        <AsciiTotem className={styles.totem} />
-      </div>
+      <FooterTotem />
 
       {/* The "contact" links in the nav and hero land here. */}
       <div id="contact" className={`container ${styles.columns}`}>
