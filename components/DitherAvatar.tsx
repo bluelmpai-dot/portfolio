@@ -3,20 +3,34 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
-/** Cells across the low-resolution drawing; each becomes one chunky screen pixel. */
-const GRID = 160;
-/** Mask resolution used to find the white around the drawing. */
-const MASK_SIZE = 320;
+/** Target on-screen size (CSS px) of one dither cell, so pixels stay chunky at any width. */
+const CELL_PX = 6;
+const MIN_COLS = 80;
+const MAX_COLS = 260;
+/** Mask resolution used to find the white around the drawing and the eyes. */
+const MASK_SIZE = 600;
 /** Pixels darker than this count as ink when finding the outline. */
 const INK_LEVEL = 200;
-/** How far the turned head follows the pointer each frame (0–1): lower glides more. */
-const FOLLOW = 0.09;
+/** Pixels darker than this count as an eye mark. */
+const EYE_LEVEL = 110;
+/** Drawing size relative to the hero height: the face fills it top to bottom. */
+const HEAD_SCALE = 1.55;
+/** On very wide screens the drawing is at least this wide relative to the hero, so the face spans it edge to edge. */
+const MIN_WIDTH_SCALE = 1.6;
+/** The drawing point (fractions) placed at the hero's centre: set low so the eyes sit above the text line. */
+const FACE_CENTRE = { x: 0.5, y: 0.61 };
+/** How far the gaze follows the pointer each frame (0–1): lower glides more. */
+const FOLLOW = 0.1;
 /** Seconds of pointer stillness before the idle look-around takes over. */
 const IDLE_AFTER_S = 3;
-/** Drawing size relative to the canvas (the source art has wide margins). */
-const HEAD_SCALE = 1.3;
 /** Tones darker than this print as solid ink, so the hair and lines stay bold. */
 const SOLID_INK = 0.16;
+
+/** Measured eye marks (lid + pupil) in the source drawing, used if detection misses. */
+const FALLBACK_EYES: Eye[] = [
+  { cx: 0.4086, cy: 0.5541, w: 0.067, h: 0.032 },
+  { cx: 0.5512, cy: 0.5527, w: 0.067, h: 0.032 },
+];
 
 const BAYER_8 = [
   0, 48, 12, 60, 3, 51, 15, 63, 32, 16, 44, 28, 35, 19, 47, 31, 8, 56, 4, 52, 11, 59, 7, 55, 40, 24, 36, 20, 43, 27,
@@ -25,6 +39,8 @@ const BAYER_8 = [
 ].map((v) => (v + 0.5) / 64);
 
 type Rgb = [number, number, number];
+/** An eye in drawing fractions: centre and size of the original lid-and-pupil mark. */
+type Eye = { cx: number; cy: number; w: number; h: number };
 
 function parseColour(value: string, fallback: Rgb): Rgb {
   const hex = value.trim().match(/^#([0-9a-f]{6})$/i);
@@ -33,28 +49,72 @@ function parseColour(value: string, fallback: Rgb): Rgb {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+/** The two eye marks: mid-sized dark blobs in the band where the glasses sit. */
+function findEyes(px: Uint8ClampedArray, size: number): Eye[] {
+  const seen = new Uint8Array(size * size);
+  const found: Eye[] = [];
+  const minArea = 15 * (size / 600) ** 2;
+  const maxArea = 600 * (size / 600) ** 2;
+  for (let y = Math.floor(size * 0.4); y < size * 0.68; y++) {
+    for (let x = Math.floor(size * 0.25); x < size * 0.75; x++) {
+      const start = y * size + x;
+      if (seen[start] || px[start * 4] >= EYE_LEVEL) continue;
+      const stack = [start];
+      seen[start] = 1;
+      let n = 0;
+      let minX = x;
+      let maxX = x;
+      let minY = y;
+      let maxY = y;
+      while (stack.length > 0) {
+        const k = stack.pop() as number;
+        const kx = k % size;
+        const ky = (k - kx) / size;
+        n++;
+        minX = Math.min(minX, kx);
+        maxX = Math.max(maxX, kx);
+        minY = Math.min(minY, ky);
+        maxY = Math.max(maxY, ky);
+        for (const nb of [k - 1, k + 1, k - size, k + size]) {
+          if (nb >= 0 && nb < size * size && !seen[nb] && px[nb * 4] < EYE_LEVEL) {
+            seen[nb] = 1;
+            stack.push(nb);
+          }
+        }
+      }
+      if (n > minArea && n < maxArea) {
+        found.push({
+          cx: (minX + maxX + 1) / 2 / size,
+          cy: (minY + maxY + 1) / 2 / size,
+          w: (maxX - minX + 1) / size,
+          h: (maxY - minY + 1) / size,
+        });
+      }
+    }
+  }
+  return found.length === 2 ? found.sort((a, b) => a.cx - b.cx) : FALLBACK_EYES;
+}
+
 /**
- * The avatar drawing with the white around it made transparent, found by flooding in from the
- * edges over light pixels (with the ink slightly thickened so small gaps in the outline hold).
+ * The avatar drawing prepared for animation: the white around it made transparent (flooded
+ * in from the edges, with the ink thickened so small outline gaps hold) and the original eye
+ * marks erased so live ones can be drawn in their place.
  */
-function cutOut(image: HTMLImageElement): HTMLCanvasElement {
+function prepare(image: HTMLImageElement): { shape: HTMLCanvasElement; eyes: Eye[] } {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = MASK_SIZE;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return canvas;
+  if (!ctx) return { shape: canvas, eyes: FALLBACK_EYES };
   ctx.drawImage(image, 0, 0, MASK_SIZE, MASK_SIZE);
   const data = ctx.getImageData(0, 0, MASK_SIZE, MASK_SIZE);
   const px = data.data;
   const size = MASK_SIZE;
+  const eyes = findEyes(px, size);
 
-  const ink = new Uint8Array(size * size);
-  for (let i = 0; i < size * size; i++) {
-    if (px[i * 4] < INK_LEVEL) ink[i] = 1;
-  }
   const thick = new Uint8Array(size * size);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      if (!ink[y * size + x]) continue;
+      if (px[(y * size + x) * 4] >= INK_LEVEL) continue;
       for (let dy = -2; dy <= 2; dy++) {
         for (let dx = -2; dx <= 2; dx++) {
           const nx = x + dx;
@@ -67,9 +127,7 @@ function cutOut(image: HTMLImageElement): HTMLCanvasElement {
 
   const outside = new Uint8Array(size * size);
   const queue: number[] = [];
-  for (let i = 0; i < size; i++) {
-    queue.push(i, (size - 1) * size + i, i * size, i * size + size - 1);
-  }
+  for (let i = 0; i < size; i++) queue.push(i, (size - 1) * size + i, i * size, i * size + size - 1);
   while (queue.length > 0) {
     const i = queue.pop() as number;
     if (outside[i] || thick[i]) continue;
@@ -84,14 +142,33 @@ function cutOut(image: HTMLImageElement): HTMLCanvasElement {
   for (let i = 0; i < size * size; i++) {
     if (outside[i]) px[i * 4 + 3] = 0;
   }
+
+  // Erase the original eyes (and their soft edges) to plain face.
+  const pad = 4;
+  for (const eye of eyes) {
+    const x0 = Math.max(0, Math.floor((eye.cx - eye.w / 2) * size) - pad);
+    const x1 = Math.min(size - 1, Math.ceil((eye.cx + eye.w / 2) * size) + pad);
+    const y0 = Math.max(0, Math.floor((eye.cy - eye.h / 2) * size) - pad);
+    const y1 = Math.min(size - 1, Math.ceil((eye.cy + eye.h / 2) * size) + pad);
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const i = (y * size + x) * 4;
+        if (px[i] < 240) {
+          px[i] = px[i + 1] = px[i + 2] = 255;
+        }
+      }
+    }
+  }
+
   ctx.putImageData(data, 0, 0);
-  return canvas;
+  return { shape: canvas, eyes };
 }
 
 /**
- * The avatar as a 1-bit dithered illustration that turns to look toward the pointer.
- * Each frame: draw the cut-out small and turned, shade it with light from the pointer's side,
- * then order-dither it to ink and paper (colours from --ink / --paper) and scale up crisply.
+ * The avatar as a 1-bit dithered illustration filling its container, with live eyes that
+ * look toward the pointer (the head turns a little too). Each frame: draw the face and its
+ * eyes, shade with light from the pointer's side, then order-dither to ink and paper
+ * (colours from --ink / --paper) and scale up crisply.
  */
 export function DitherAvatar({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -101,17 +178,18 @@ export function DitherAvatar({ className }: { className?: string }) {
     const canvas = canvasRef.current;
     const out = canvas?.getContext("2d");
     if (!canvas || !out) return;
-    canvas.width = canvas.height = GRID;
 
     const work = document.createElement("canvas");
-    work.width = work.height = GRID;
     const ctx = work.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
     const pointer = { x: 0, y: 0, cx: 0, cy: 0, lastMove: -Infinity };
     let shape: HTMLCanvasElement | null = null;
+    let eyes: Eye[] = FALLBACK_EYES;
     let ink: Rgb = [20, 20, 20];
     let paper: Rgb = [233, 230, 220];
+    let cols = MIN_COLS;
+    let rows = MIN_COLS;
     let frame = 0;
     let visible = true;
     let tick = 0;
@@ -122,42 +200,85 @@ export function DitherAvatar({ className }: { className?: string }) {
       paper = parseColour(style.getPropertyValue("--paper"), paper);
     };
 
-    const drawHead = (turnX: number, turnY: number, size: number) => {
+    // Size the dither grid to the element so each cell is about CELL_PX on screen.
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      cols = Math.round(Math.min(MAX_COLS, Math.max(MIN_COLS, rect.width / CELL_PX)));
+      rows = Math.max(1, Math.round((cols * rect.height) / rect.width));
+      canvas.width = work.width = cols;
+      canvas.height = work.height = rows;
+    };
+
+    const drawFace = (lookX: number, lookY: number, withEyes = true) => {
+      if (!shape) return;
+      const size = Math.max(rows * HEAD_SCALE, cols * MIN_WIDTH_SCALE);
       ctx.save();
-      ctx.translate(GRID / 2 + turnX * GRID * 0.06, GRID / 2 + turnY * GRID * 0.05);
-      ctx.transform(Math.cos(turnX * 0.5), Math.sin(turnX) * 0.16, -Math.sin(turnY) * 0.14, Math.cos(turnY * 0.4), 0, 0);
-      if (shape) ctx.drawImage(shape, -size / 2, -size / 2, size, size);
+      ctx.translate(cols / 2 + lookX * cols * 0.015, rows / 2 + lookY * rows * 0.015);
+      ctx.transform(1, lookX * 0.03, -lookY * 0.03, 1, 0, 0);
+      ctx.translate(-FACE_CENTRE.x * size, -FACE_CENTRE.y * size);
+      ctx.drawImage(shape, 0, 0, size, size);
+      if (!withEyes) {
+        ctx.restore();
+        return;
+      }
+
+      // Live eyes: the heavy lid, with a pupil tucked under it that looks toward the pointer.
+      ctx.fillStyle = "#000";
+      ctx.strokeStyle = "#000";
+      ctx.lineCap = "round";
+      for (const eye of eyes) {
+        const cx = eye.cx * size;
+        const w = eye.w * size;
+        const h = eye.h * size;
+        const lid = eye.cy * size - h * 0.22;
+        ctx.lineWidth = Math.max(1, h * 0.32);
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.5, lid + h * 0.06);
+        ctx.quadraticCurveTo(cx, lid - h * 0.14, cx + w * 0.5, lid + h * 0.06);
+        ctx.stroke();
+
+        const r = h * 0.4;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx - w, lid, w * 2, h * 2);
+        ctx.clip();
+        ctx.beginPath();
+        ctx.arc(cx + lookX * w * 0.3, lid + r * 0.75 + Math.max(0, lookY) * h * 0.35, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
       ctx.restore();
     };
 
     const render = () => {
-      const tx = pointer.cx;
-      const ty = pointer.cy;
-      const size = GRID * HEAD_SCALE;
+      const lx = pointer.cx;
+      const ly = pointer.cy;
 
-      // 1. The turned head, then light from the pointer's side, kept to the head's silhouette.
+      // 1. The face, then light from the pointer's side, kept to the face's silhouette. The mask
+      // pass skips the eyes: under destination-in each stroke would erase everything outside it.
       ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, GRID, GRID);
-      drawHead(tx, ty, size);
+      ctx.clearRect(0, 0, cols, rows);
+      drawFace(lx, ly);
       ctx.globalCompositeOperation = "multiply";
-      const lx = GRID / 2 + tx * GRID * 0.3;
-      const ly = GRID * 0.42 + ty * GRID * 0.3;
-      const light = ctx.createRadialGradient(lx, ly, GRID * 0.04, GRID / 2, GRID / 2, GRID * 0.55);
+      const gx = cols / 2 + lx * cols * 0.35;
+      const gy = rows * 0.4 + ly * rows * 0.35;
+      const light = ctx.createRadialGradient(gx, gy, rows * 0.05, cols / 2, rows / 2, rows * 0.85);
       light.addColorStop(0, "#ffffff");
       light.addColorStop(0.45, "#c4c4c4");
       light.addColorStop(1, "#4a4a4a");
       ctx.fillStyle = light;
-      ctx.fillRect(0, 0, GRID, GRID);
+      ctx.fillRect(0, 0, cols, rows);
       ctx.globalCompositeOperation = "destination-in";
-      drawHead(tx, ty, size);
+      drawFace(lx, ly, false);
 
       // 2. Ordered dither to two colours.
-      const src = ctx.getImageData(0, 0, GRID, GRID).data;
-      const image = out.createImageData(GRID, GRID);
+      const src = ctx.getImageData(0, 0, cols, rows).data;
+      const image = out.createImageData(cols, rows);
       const dst = image.data;
-      for (let y = 0; y < GRID; y++) {
-        for (let x = 0; x < GRID; x++) {
-          const i = (y * GRID + x) * 4;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
           const alpha = src[i + 3] / 255;
           const lum = alpha === 0 ? 1 : 1 - alpha + alpha * ((0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2]) / 255);
           const colour = lum < SOLID_INK || lum < BAYER_8[(y % 8) * 8 + (x % 8)] ? ink : paper;
@@ -175,8 +296,8 @@ export function DitherAvatar({ className }: { className?: string }) {
       if (!visible) return;
       const seconds = time / 1000;
       const idle = seconds - pointer.lastMove > IDLE_AFTER_S;
-      const targetX = idle ? Math.sin(seconds * 0.6) * 0.45 : pointer.x;
-      const targetY = idle ? Math.cos(seconds * 0.45) * 0.25 : pointer.y;
+      const targetX = idle ? Math.sin(seconds * 0.6) * 0.7 : pointer.x;
+      const targetY = idle ? Math.cos(seconds * 0.45) * 0.4 : pointer.y;
       pointer.cx += (targetX - pointer.cx) * FOLLOW;
       pointer.cy += (targetY - pointer.cy) * FOLLOW;
       if (++tick % 30 === 0) readColours();
@@ -188,7 +309,7 @@ export function DitherAvatar({ className }: { className?: string }) {
       if (!frame && visible && !reduceMotion) frame = requestAnimationFrame(loop);
     };
 
-    // Pointer anywhere on the page steers the gaze, relative to the drawing's centre.
+    // The pointer anywhere on the page steers the gaze, relative to the face's centre.
     const onPointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       const halfW = Math.max(window.innerWidth / 2, 1);
@@ -198,9 +319,18 @@ export function DitherAvatar({ className }: { className?: string }) {
       pointer.lastMove = performance.now() / 1000;
     };
 
+    resize();
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (shape) render();
+    });
+    resizeObserver.observe(canvas);
+
     const image = new Image();
     image.onload = () => {
-      shape = cutOut(image);
+      const prepared = prepare(image);
+      shape = prepared.shape;
+      eyes = prepared.eyes;
       readColours();
       render();
       start();
@@ -208,11 +338,11 @@ export function DitherAvatar({ className }: { className?: string }) {
     image.onerror = () => console.error("DitherAvatar: could not load /avatar.png");
     image.src = "/avatar.png";
 
-    const observer = new IntersectionObserver(([entry]) => {
+    const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
     });
-    observer.observe(canvas);
+    visibility.observe(canvas);
 
     // Re-read colours right away when the theme changes.
     const themeObserver = new MutationObserver(() => {
@@ -220,20 +350,14 @@ export function DitherAvatar({ className }: { className?: string }) {
       if (shape) render();
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const onScheme = () => {
-      readColours();
-      if (shape) render();
-    };
-    scheme.addEventListener("change", onScheme);
 
     if (!reduceMotion) window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
+      resizeObserver.disconnect();
+      visibility.disconnect();
       themeObserver.disconnect();
-      scheme.removeEventListener("change", onScheme);
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, [reduceMotion]);
