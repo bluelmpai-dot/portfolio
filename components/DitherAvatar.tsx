@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { dither, type Rgb } from "@/lib/dither";
 
 /** Target on-screen size (CSS px) of one dither cell, so pixels stay chunky at any width. */
 const CELL_PX = 6;
@@ -37,13 +38,6 @@ const FALLBACK_EYES: Eye[] = [
   { cx: 0.5512, cy: 0.5527, w: 0.067, h: 0.032 },
 ];
 
-const BAYER_8 = [
-  0, 48, 12, 60, 3, 51, 15, 63, 32, 16, 44, 28, 35, 19, 47, 31, 8, 56, 4, 52, 11, 59, 7, 55, 40, 24, 36, 20, 43, 27,
-  39, 23, 2, 50, 14, 62, 1, 49, 13, 61, 34, 18, 46, 30, 33, 17, 45, 29, 10, 58, 6, 54, 9, 57, 5, 53, 42, 26, 38, 22,
-  41, 25, 37, 21,
-].map((v) => (v + 0.5) / 64);
-
-type Rgb = [number, number, number];
 /** An eye in drawing fractions: centre and size of the original lid-and-pupil mark. */
 type Eye = { cx: number; cy: number; w: number; h: number };
 
@@ -279,21 +273,8 @@ export function DitherAvatar({ className }: { className?: string }) {
       drawFace(lx, ly, false);
 
       // 2. Ordered dither to two colours.
-      const src = ctx.getImageData(0, 0, cols, rows).data;
       const image = out.createImageData(cols, rows);
-      const dst = image.data;
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4;
-          const alpha = src[i + 3] / 255;
-          const lum = alpha === 0 ? 1 : 1 - alpha + alpha * ((0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2]) / 255);
-          const colour = lum < SOLID_INK || lum < BAYER_8[(y % 8) * 8 + (x % 8)] ? ink : paper;
-          dst[i] = colour[0];
-          dst[i + 1] = colour[1];
-          dst[i + 2] = colour[2];
-          dst[i + 3] = 255;
-        }
-      }
+      dither(ctx.getImageData(0, 0, cols, rows).data, image.data, cols, { ink, paper, solidInk: SOLID_INK });
       out.putImageData(image, 0, 0);
     };
 

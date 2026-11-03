@@ -22,6 +22,9 @@ export type ShowcaseSlide =
   | { kind: "image"; image: ProjectImage }
   | { kind: "phones"; screens: AppScreen[]; label: string };
 
+/** Objects drawn for the work stream (see components/workObjects.ts). */
+export type WorkObject = "suitcase" | "palette" | "owl" | "parasol";
+
 export type Project = {
   slug: string;
   title: string;
@@ -38,9 +41,8 @@ export type Project = {
   featured: boolean;
   awards: string[];
   image?: ProjectImage;
-  /** Art printed on the project's disc in the work stream; defaults to the cover image.
-      "tinto-logo" draws the Tinto logo in its brand colours. */
-  disc?: ProjectImage | "tinto-logo";
+  /** The dithered object that stands for the project in the work stream. */
+  object: WorkObject;
   gallery?: ProjectImage[];
   /** Frames for the case study showcase; defaults to the cover image plus the gallery. */
   showcase?: ShowcaseSlide[];
@@ -99,6 +101,7 @@ export const projects: Project[] = [
     featured: true,
     awards: [],
     image: offwegoCover,
+    object: "suitcase",
     gallery: offwegoIcons,
     showcase: [
       { kind: "image", image: offwegoCover },
@@ -145,7 +148,7 @@ export const projects: Project[] = [
       alt: "Tinto home page: Every photo has a palette, beside a stack of palette cards",
       fit: "cover",
     },
-    disc: "tinto-logo",
+    object: "palette",
     gallery: [
       { src: "/work/tinto-story.png", width: 787, height: 1400, alt: "Tinto social story graphic", fit: "contain" },
     ],
@@ -202,13 +205,7 @@ export const projects: Project[] = [
       alt: "Green Mya Thida signage cube with the Myanmar-script logo mounted on a concrete wall",
       fit: "cover",
     },
-    disc: {
-      src: "/work/mya-thida-disc.jpg",
-      width: 1200,
-      height: 1200,
-      alt: "The Mya Thida owl mark as a pattern in two greens",
-      fit: "cover",
-    },
+    object: "owl",
     gallery: [
       { src: "/work/mya-thida-logos.jpg", width: 1800, height: 958, alt: "Mya Thida primary logo in Myanmar script and the owl icon mark", fit: "cover" },
       { src: "/work/mya-thida-cards.jpg", width: 1600, height: 1200, alt: "Mya Thida business cards on a green cutting mat", fit: "cover" },
@@ -253,6 +250,7 @@ export const projects: Project[] = [
       alt: "Four flat illustrations: Burmese parasols, a white temple, a red patterned scene and fishing boats on blue water",
       fit: "cover",
     },
+    object: "parasol",
     link: { label: "View on Behance", href: "https://www.behance.net/gallery/250055843/Elements-Of-Burma" },
     challenge: "Share the richness of Myanmar's culture with the world in a way that feels both simple and alive.",
     approach: [
