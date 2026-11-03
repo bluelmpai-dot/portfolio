@@ -1,13 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
 import { site } from "@/data/site";
+import { DitherAvatar } from "./DitherAvatar";
 import { LocalTime } from "./LocalTime";
 import styles from "./Hero.module.css";
-
-const VIDEO_SRC = "/video.mp4";
-const POSTER_SRC = "/video-poster.jpg";
 
 const links = [
   { href: "#work", label: "work" },
@@ -16,33 +13,13 @@ const links = [
 ];
 
 /**
- * Full-screen opening: a looping film behind a single line of navigation.
- * The poster frame shows while it loads, and is all that shows with reduced motion.
+ * Full-screen opening on paper: the avatar as a 1-bit dithered illustration that turns to
+ * follow the cursor, above a single line of navigation.
  */
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.media} aria-hidden="true">
-        {reduceMotion ? (
-          // eslint-disable-next-line @next/next/no-img-element -- full-bleed still, same file as the video poster
-          <img src={POSTER_SRC} alt="" className={styles.video} />
-        ) : (
-          <video
-            className={styles.video}
-            src={VIDEO_SRC}
-            poster={POSTER_SRC}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-          />
-        )}
-        <span className={styles.scrim} />
-      </div>
+      <DitherAvatar className={styles.art} />
 
       <nav className={styles.line} aria-label="Introduction">
         <h1 id="hero-title" className={styles.name}>

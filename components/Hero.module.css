@@ -1,39 +1,30 @@
-/* Full-screen film with light type on top. Local tokens keep text light in both themes. */
+/* Paper and ink, like a 1-bit print, in both themes: inverting the drawing would turn the
+   hair into a light blob. --ink / --paper also colour the dithered avatar (hex only: the
+   canvas reads them). */
 .hero {
-  --bg: #0b0b0c;
-  --fg: #f5f5f7;
-  --fg-2: rgba(245, 245, 247, 0.75);
+  --paper: #e9e6dc;
+  --ink: #141414;
+  --fg: var(--ink);
+  --fg-2: rgba(20, 20, 20, 0.62);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  color: var(--fg);
-  background: var(--bg);
+  color: var(--ink);
+  background: var(--paper);
 }
 
-/* ---------- Background film ---------- */
-.media {
+/* ---------- The dithered avatar ---------- */
+.art {
   position: absolute;
-  inset: 0;
   z-index: 0;
-}
-
-.video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* The film is light and pastel, so a soft scrim keeps the white type readable:
-   an even tint overall, deeper behind the navigation line and the bottom bar. */
-.scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0.1) 72%, rgba(0, 0, 0, 0.55) 100%),
-    rgba(0, 0, 0, 0.22);
+  left: 50%;
+  top: 5vh;
+  height: 52vh;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  image-rendering: pixelated;
 }
 
 /* ---------- The single line ---------- */
@@ -52,7 +43,6 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
 }
 
 .name {
@@ -132,6 +122,12 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
+  .art {
+    top: 11svh;
+    width: 84vw;
+    height: auto;
+  }
+
   .line {
     top: 54%;
     grid-template-columns: 1fr auto;
