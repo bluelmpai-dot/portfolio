@@ -14,7 +14,7 @@
   background: var(--bg);
 }
 
-/* Spans the whole stage, so it lets clicks fall through to the folders underneath; only its
+/* Spans the whole stage, so it lets clicks fall through to the discs underneath; only its
    own text and links take clicks. */
 .overlay {
   position: relative;
@@ -146,8 +146,8 @@
   text-wrap: balance;
 }
 
-/* ---------- The folder stream ---------- */
-/* z-index 0 keeps the folders' own stacking order inside this layer, so the text (painted
+/* ---------- The disc stream ---------- */
+/* z-index 0 keeps the discs' own stacking order inside this layer, so the text (painted
    after it) always sits on top of the stream. */
 .flow {
   position: absolute;
@@ -156,39 +156,41 @@
   pointer-events: none;
 }
 
-/* Every folder rests at the centre. --d (its distance in projects, set from scroll by FlowCard)
-   moves it along the path: upcoming folders wait lower-left, past ones drift upper-right.
-   --fx / --fy are the offsets per project of distance, --rot the extra tilt. */
+/* Every disc rests at the centre. --d (its distance in projects, set from scroll by FlowCard)
+   moves it along the path: upcoming discs wait lower-left, past ones drift upper-right, each
+   overlapping the next like a fanned stack. --fx / --fy are the offsets per project of
+   distance, --rot the spin each disc picks up along the way. */
 .flowCard {
-  --fx: 34vw;
-  --fy: 30vh;
-  --rot: 6deg;
+  --fx: 30vw;
+  --fy: 24vh;
+  --rot: 14deg;
   position: absolute;
-  left: 52%;
-  top: 48%;
-  width: clamp(18rem, 34vw, 40rem);
+  left: 50%;
+  top: 52%;
+  width: clamp(20rem, 36vw, 44rem);
   translate: -50% -50%;
   transform: translate(calc(var(--d, 0) * var(--fx)), calc(var(--d, 0) * var(--fy) * -1))
-    rotate(calc(-4deg - var(--d, 0) * var(--rot)));
+    rotate(calc(var(--d, 0) * var(--rot)));
   will-change: transform, opacity;
   pointer-events: auto;
 }
 
-/* Folders lie tilted back, as if on a desk seen from the side. */
+/* Discs lean back and turn toward the viewer, so each reads as a tilted ellipse. */
 .cardLink {
   display: block;
-  transform: perspective(1600px) rotateX(24deg) rotateY(-14deg);
+  border-radius: 50%;
+  transform: perspective(1800px) rotateX(32deg) rotateY(-30deg);
   transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (hover: hover) {
   .cardLink:hover {
-    transform: perspective(1600px) rotateX(12deg) rotateY(-6deg) translateY(-0.5rem);
+    transform: perspective(1800px) rotateX(18deg) rotateY(-16deg) translateY(-0.5rem);
   }
 }
 
 .cardLink:active {
-  transform: perspective(1600px) rotateX(12deg) rotateY(-6deg) scale(0.99);
+  transform: perspective(1800px) rotateX(18deg) rotateY(-16deg) scale(0.99);
   transition-duration: 120ms;
 }
 
@@ -217,12 +219,12 @@
 
   /* On phones the stream runs mostly sideways, so it never passes behind the text. */
   .flowCard {
-    --fx: 80vw;
-    --fy: 14vh;
-    --rot: 4deg;
+    --fx: 82vw;
+    --fy: 12vh;
+    --rot: 12deg;
     left: 50%;
-    top: 58%;
-    width: min(78vw, 28rem);
+    top: 56%;
+    width: min(80vw, 26rem);
   }
 
   .highlightValue {
@@ -234,7 +236,7 @@
   }
 }
 
-/* Reduced motion: folders stay at the centre and simply cross-fade. */
+/* Reduced motion: discs stay at the centre and simply cross-fade. */
 @media (prefers-reduced-motion: reduce) {
   .flowCard {
     --fx: 0px;

@@ -13,12 +13,12 @@ import {
 import { useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
 import { clamp, spring } from "@/lib/motion";
-import { Folder } from "./Folder";
+import { Disc } from "./Disc";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Folders fade out once they are this many projects away from centre. */
+/** Discs fade out once they are this many projects away from centre. */
 const FLOW_FADE_AT = 2.2;
 /** Numbers shown under the stream, like the press quotes under a film. */
 const HIGHLIGHT_COUNT = 2;
@@ -60,8 +60,8 @@ type FlowCardProps = {
 };
 
 /**
- * One project's folder in the stream. Its place is read straight from scroll progress, so the
- * stream moves exactly with the page and reverses when scrolling back: upcoming folders wait at
+ * One project's disc in the stream. Its place is read straight from scroll progress, so the
+ * stream moves exactly with the page and reverses when scrolling back: upcoming discs wait at
  * the lower left, the current one rests at centre, and past ones drift off to the upper right.
  */
 function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardProps) {
@@ -72,14 +72,16 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
   const opacity = useTransform(distance, (d) =>
     reduceMotion ? clamp(1.5 - Math.abs(d) * 2, 0, 1) : clamp(FLOW_FADE_AT - Math.abs(d), 0, 1),
   );
+  // The disc nearest the centre sits on top, overlapping its neighbours on both sides.
+  const zIndex = useTransform(distance, (d) => Math.round(count * 10 - Math.abs(d) * 10));
 
   return (
     <motion.div
       className={styles.flowCard}
-      style={{ "--d": distance, opacity, zIndex: count - index } as unknown as CSSProperties}
+      style={{ "--d": distance, opacity, zIndex } as unknown as CSSProperties}
     >
       <Link href={`/work/${project.slug}`} className={styles.cardLink} aria-label={`Open ${project.title}`}>
-        <Folder project={project} index={index} sizes="(max-width: 1023px) 80vw, 34vw" priority={index === 0} />
+        <Disc project={project} sizes="(max-width: 1023px) 80vw, 36vw" priority={index === 0} />
       </Link>
     </motion.div>
   );
@@ -87,7 +89,7 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
 
 /**
  * Pinned "Selected work", laid out like a film catalogue: as the page scrolls, the section
- * stays put while a stream of project folders drifts through it on a diagonal. Top left, the
+ * stays put while a stream of project discs drifts through it on a diagonal. Top left, the
  * current project's title over a ruled table of details; below the stream, its headline numbers.
  */
 export function WorkShowcase() {
@@ -99,7 +101,7 @@ export function WorkShowcase() {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    // Same timing as the stream: whichever folder is nearest the centre is the current project.
+    // Same timing as the stream: whichever disc is nearest the centre is the current project.
     setIndex(clamp(Math.round(progress * (count - 1)), 0, count - 1));
   });
 

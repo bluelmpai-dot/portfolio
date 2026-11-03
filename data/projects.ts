@@ -38,6 +38,9 @@ export type Project = {
   featured: boolean;
   awards: string[];
   image?: ProjectImage;
+  /** Art printed on the project's disc in the work stream; defaults to the cover image.
+      "tinto-logo" draws the Tinto logo in its brand colours. */
+  disc?: ProjectImage | "tinto-logo";
   gallery?: ProjectImage[];
   /** Frames for the case study showcase; defaults to the cover image plus the gallery. */
   showcase?: ShowcaseSlide[];
@@ -142,6 +145,7 @@ export const projects: Project[] = [
       alt: "Tinto home page: Every photo has a palette, beside a stack of palette cards",
       fit: "cover",
     },
+    disc: "tinto-logo",
     gallery: [
       { src: "/work/tinto-story.png", width: 787, height: 1400, alt: "Tinto social story graphic", fit: "contain" },
     ],
@@ -196,6 +200,13 @@ export const projects: Project[] = [
       width: 2000,
       height: 1500,
       alt: "Green Mya Thida signage cube with the Myanmar-script logo mounted on a concrete wall",
+      fit: "cover",
+    },
+    disc: {
+      src: "/work/mya-thida-disc.jpg",
+      width: 1200,
+      height: 1200,
+      alt: "The Mya Thida owl mark as a pattern in two greens",
       fit: "cover",
     },
     gallery: [
