@@ -37,5 +37,9 @@ export const site = {
       caption: "Live projects",
       links: [{ label: "Tinto", href: "https://tintocolors.netlify.app" }],
     },
+    {
+      caption: "Life & design updates",
+      links: [{ label: "Instagram", href: "https://www.instagram.com/bluelmpai/" }],
+    },
   ] satisfies SocialGroup[],
 } as const;
