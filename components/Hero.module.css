@@ -1,161 +1,39 @@
-/* A dark, cinematic stage in both themes. Local tokens flip the ink doodles to white. */
+/* Full-screen film with light type on top. Local tokens keep text light in both themes. */
 .hero {
   --bg: #0b0b0c;
-  --paper: #0b0b0c;
   --fg: #f5f5f7;
-  --fg-2: rgba(245, 245, 247, 0.6);
+  --fg-2: rgba(245, 245, 247, 0.75);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
   color: var(--fg);
-  background:
-    radial-gradient(70% 60% at 50% 35%, #1b1b1f 0%, transparent 70%),
-    radial-gradient(40% 40% at 85% 85%, rgba(255, 122, 61, 0.08) 0%, transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 
-/* Soft vignette so the edges fall into darkness. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-/* ---------- Floating doodles ---------- */
-.stage {
+/* ---------- Background film ---------- */
+.media {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.floater {
-  position: absolute;
-  will-change: transform;
-}
-
-/* ---------- Idle motion: each doodle has its own character ---------- */
-
-/* A wandering loop over tens of seconds. */
-.drift {
-  animation: drift var(--period) ease-in-out var(--delay) infinite;
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  25% {
-    transform: translate3d(16px, -20px, 0) rotate(3deg);
-  }
-  50% {
-    transform: translate3d(-6px, -32px, 0) rotate(-2deg);
-  }
-  75% {
-    transform: translate3d(-16px, -12px, 0) rotate(2deg);
-  }
-}
-
-/* Rocking gently on the water, like the Inle boat. */
-.bob {
-  animation: bob var(--period) ease-in-out var(--delay) infinite;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-3deg);
-  }
-  50% {
-    transform: translateY(9px) rotate(3deg);
-  }
-}
-
-/* Pivoting from the base, like a parasol or a lotus in a breeze. */
-.sway {
-  transform-origin: 50% 100%;
-  animation: sway var(--period) ease-in-out var(--delay) infinite;
-}
-
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-7deg);
-  }
-  50% {
-    transform: rotate(7deg);
-  }
-}
-
-/* A star's pulse. */
-.twinkle {
-  animation: twinkle var(--period) ease-in-out var(--delay) infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    transform: scale(0.75) rotate(0deg);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scale(1.1) rotate(20deg);
-    opacity: 1;
-  }
-}
-
-/* Myanmar script, set in the platform's Myanmar typeface. */
-.script {
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  font-family: "Myanmar Sangam MN", "Myanmar MN", "Myanmar Text", "Noto Sans Myanmar", Padauk, serif;
-  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
-  line-height: 1.7;
-  white-space: nowrap;
-  opacity: 0.9;
 }
 
-.scriptSmall {
-  font-size: clamp(1.2rem, 1.6vw, 1.6rem);
-  opacity: 0.55;
-}
-
-/* Acheik, the interlocking wave of Burmese textiles, flowing along the bottom. */
-.acheik {
+/* The film is light and pastel, so a soft scrim keeps the white type readable:
+   an even tint overall, deeper behind the navigation line and the bottom bar. */
+.scrim {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3.6rem;
-  height: 26px;
-  opacity: 0.28;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='26' viewBox='0 0 72 26'%3E%3Cg fill='none' stroke='%23f5f5f7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 1h72M0 25h72'/%3E%3Cpath d='M0 8c9 0 9 10 18 10s9-10 18-10 9 10 18 10 9-10 18-10'/%3E%3Cpath d='M0 18c9 0 9-10 18-10s9 10 18 10 9-10 18-10 9 10 18 10' stroke-dasharray='1 5'/%3E%3C/g%3E%3C/svg%3E")
-    repeat-x 0 0 / 72px 26px;
-  animation: acheik 9s linear infinite;
-}
-
-@keyframes acheik {
-  to {
-    background-position-x: -72px;
-  }
-}
-
-.halftone {
-  display: block;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-image: radial-gradient(var(--fg) 1.3px, transparent 1.7px);
-  background-size: 9px 9px;
-  opacity: 0.3;
-  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-}
-
-.tilt {
-  transform: rotate(-18deg);
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0.1) 72%, rgba(0, 0, 0, 0.55) 100%),
+    rgba(0, 0, 0, 0.22);
 }
 
 /* ---------- The single line ---------- */
@@ -174,6 +52,7 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
 }
 
 .name {
@@ -276,26 +155,11 @@
     grid-column: 2;
   }
 
-  /* Phones keep only the main few doodles so the small screen stays calm. */
-  .desktopOnly {
-    display: none;
-  }
-
   .footer {
     grid-template-columns: 1fr auto;
   }
 
   .scroll {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drift,
-  .bob,
-  .sway,
-  .twinkle,
-  .acheik {
-    animation: none;
   }
 }

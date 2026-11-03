@@ -4,13 +4,10 @@ import styles from "./Doodles.module.css";
 // Ink doodles in the style of the avatar: bold black strokes, halftone dots, a slight hand-drawn wobble.
 // They draw in currentColor so they follow light and dark mode; "paper" areas take the section background.
 
-export type DoodleProps = { className?: string };
-export type InkIds = { dots: string; rough: string };
+type DoodleProps = { className?: string };
+type InkIds = { dots: string; rough: string };
 
-/** Class for blank "paper" areas inside a doodle (takes the section background). */
-export const paperClass = styles.paper;
-
-export function Ink({ viewBox, className, children }: { viewBox: string; className?: string; children: (ids: InkIds) => ReactNode }) {
+function Ink({ viewBox, className, children }: { viewBox: string; className?: string; children: (ids: InkIds) => ReactNode }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const ids = { dots: `dots-${id}`, rough: `rough-${id}` };
   return (
