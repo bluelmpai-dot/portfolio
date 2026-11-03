@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ScrollPencil } from "@/components/ScrollPencil";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -33,6 +35,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <SmoothScroll />
+        <ScrollPencil />
       </body>
     </html>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { launchOf, showcaseFor, type Project, type ShowcaseSlide } from "@/data/projects";
+import { scrollPageTo } from "@/lib/smoothScroll";
 import { Cover } from "./Cover";
 import styles from "./CaseShowcase.module.css";
 
@@ -77,8 +78,13 @@ export function CaseShowcase({ project }: { project: Project }) {
     return () => observer.disconnect();
   }, [slides.length]);
 
+  // Centre the chosen frame in the viewport (through the smooth scroller when it is running).
   const jumpTo = (index: number) => {
-    slideRefs.current[index]?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    const slide = slideRefs.current[index];
+    if (!slide) return;
+    const rect = slide.getBoundingClientRect();
+    const target = window.scrollY + rect.top - Math.max(0, (window.innerHeight - rect.height) / 2);
+    scrollPageTo(Math.max(0, target), { immediate: Boolean(reduceMotion) });
   };
 
   return (
