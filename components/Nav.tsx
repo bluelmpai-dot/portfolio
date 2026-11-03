@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { NavReveal } from "./NavReveal";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
@@ -12,7 +13,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className={styles.wrap}>
+    <NavReveal className={styles.wrap}>
       <nav className={styles.bar} aria-label="Primary">
         <Link href="/" className={styles.avatarLogo} aria-label={`${site.name}, home`}>
           <Image src="/avatar.png" alt="" width={72} height={72} className={styles.avatarImage} priority />
@@ -28,6 +29,6 @@ export function Nav() {
         </ul>
         <ThemeToggle />
       </nav>
-    </header>
+    </NavReveal>
   );
 }

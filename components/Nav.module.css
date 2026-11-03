@@ -6,6 +6,17 @@
   justify-content: center;
   padding-inline: 1rem;
   pointer-events: none;
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+}
+
+/* Steps aside (up and out, returning the same way) while the hero shows its own nav line. */
+.wrap[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(-140%);
+}
+
+.wrap[data-hidden="true"] .bar {
+  pointer-events: none;
 }
 
 /* Translucent floating layer — content scrolls underneath. */

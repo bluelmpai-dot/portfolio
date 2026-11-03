@@ -10,7 +10,7 @@ const STAGGER_S = 0.05;
 /** Masonry grid of smaller pieces, each opening its shot on Dribbble. */
 export function Shots() {
   return (
-    <section className="section container" aria-labelledby="shots-title">
+    <section id="shots" className="section container" aria-labelledby="shots-title">
       <Reveal className={styles.header}>
         <div>
           <p className="eyebrow">Shots &amp; experiments</p>
