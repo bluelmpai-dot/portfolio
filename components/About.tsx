@@ -39,7 +39,9 @@ export function About() {
           {yearStart}
         </span>
         <div className={styles.face}>
-          <p className={styles.bubble}>Mingalaba! This head has been doodling since</p>
+          <p className={styles.bubble} lang="my">
+            အားလုံးဘဲမင်္ဂလာရှိသောနေ့လေးတစ်နေ့ကိုပိုင်ဆိုင်နိုင်ကြပါစေခင်ဗျာ။
+          </p>
           <Image src="/avatar.png" alt={`Ink portrait of ${site.name}`} width={600} height={600} className={styles.avatar} />
         </div>
         <span className={`${styles.digits} ${styles.digitsEnd}`} aria-hidden="true">

@@ -94,6 +94,16 @@
   text-transform: uppercase;
 }
 
+/* Myanmar script: its own typeface, taller line spacing for stacked marks, no tracking. */
+.bubble:lang(my) {
+  font-family: "Myanmar Sangam MN", "Myanmar MN", "Myanmar Text", "Noto Sans Myanmar", Padauk, var(--font-sans);
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .bubble::after {
   content: "";
   position: absolute;
