@@ -17,11 +17,18 @@ export type AppScreen = {
   alt: string;
 };
 
+/** One frame in a case study's showcase column: a single image, or a row of phone screens. */
+export type ShowcaseSlide =
+  | { kind: "image"; image: ProjectImage }
+  | { kind: "phones"; screens: AppScreen[]; label: string };
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
   year: number;
+  /** Shown as "Launch"; falls back to the year. */
+  launch?: string;
   role: string;
   client: string;
   team: string;
@@ -32,6 +39,8 @@ export type Project = {
   awards: string[];
   image?: ProjectImage;
   gallery?: ProjectImage[];
+  /** Frames for the case study showcase; defaults to the cover image plus the gallery. */
+  showcase?: ShowcaseSlide[];
   screens?: AppScreen[];
   /** Line shown beside the "App screens" heading, saying where the screens came from. */
   screensCaption?: string;
@@ -43,6 +52,34 @@ export type Project = {
   outcome: string;
   metrics: { value: string; label: string }[];
 };
+
+const offwegoCover: ProjectImage = {
+  src: "/work/offwego-welcome.png",
+  width: 1400,
+  height: 1127,
+  alt: "Offwego welcome illustration: two friends with a suitcase, passport and a smiling star",
+  fit: "contain",
+};
+
+const offwegoIcons: ProjectImage[] = [
+  { src: "/work/offwego-icon-light.png", width: 900, height: 900, alt: "Offwego app icon, light", fit: "contain" },
+  { src: "/work/offwego-icon-dark.png", width: 900, height: 900, alt: "Offwego app icon, dark", fit: "contain" },
+];
+
+const offwegoScreens: AppScreen[] = [
+  { src: "/work/offwego/welcome.jpg", label: "Welcome", alt: "Offwego welcome screen: Good trips start with your people, with log in and sign up buttons" },
+  { src: "/work/offwego/profile.jpg", label: "Onboarding", alt: "Meet your travel crew: choose an avatar colour and enter your name" },
+  { src: "/work/offwego/groups.jpg", label: "Groups", alt: "Groups home greeting the traveller, with a date strip and Penang Weekend and Kyoto Spring trips" },
+  { src: "/work/offwego/group-home.jpg", label: "Trip home", alt: "Penang Weekend trip with Stays, Food, Photos and Activities tiles and a group chat button" },
+  { src: "/work/offwego/stays.jpg", label: "Stays", alt: "Somewhere to stay: shared accommodation ideas with nightly prices and who added them" },
+  { src: "/work/offwego/photos.jpg", label: "Photos", alt: "A shared little album of trip photos" },
+  { src: "/work/offwego/chat.jpg", label: "Group chat", alt: "Penang Weekend group chat with messages from friends" },
+];
+
+/** Tinto pages captured at desktop size (1440×900 @2x, saved 2000px wide). */
+function tintoDesktop(page: string, alt: string): ShowcaseSlide {
+  return { kind: "image", image: { src: `/work/tinto/desktop/${page}.jpg`, width: 2000, height: 1250, alt, fit: "cover" } };
+}
 
 export const projects: Project[] = [
   {
@@ -58,26 +95,15 @@ export const projects: Project[] = [
     palette: ["#ff785e", "#b39ae8"],
     featured: true,
     awards: [],
-    image: {
-      src: "/work/offwego-welcome.png",
-      width: 1400,
-      height: 1127,
-      alt: "Offwego welcome illustration: two friends with a suitcase, passport and a smiling star",
-      fit: "contain",
-    },
-    gallery: [
-      { src: "/work/offwego-icon-light.png", width: 900, height: 900, alt: "Offwego app icon, light", fit: "contain" },
-      { src: "/work/offwego-icon-dark.png", width: 900, height: 900, alt: "Offwego app icon, dark", fit: "contain" },
+    image: offwegoCover,
+    gallery: offwegoIcons,
+    showcase: [
+      { kind: "image", image: offwegoCover },
+      { kind: "phones", label: "Getting started", screens: offwegoScreens.slice(0, 3) },
+      { kind: "phones", label: "Planning a trip", screens: offwegoScreens.slice(3, 6) },
+      ...offwegoIcons.map((image): ShowcaseSlide => ({ kind: "image", image })),
     ],
-    screens: [
-      { src: "/work/offwego/welcome.jpg", label: "Welcome", alt: "Offwego welcome screen: Good trips start with your people, with log in and sign up buttons" },
-      { src: "/work/offwego/profile.jpg", label: "Onboarding", alt: "Meet your travel crew: choose an avatar colour and enter your name" },
-      { src: "/work/offwego/groups.jpg", label: "Groups", alt: "Groups home greeting the traveller, with a date strip and Penang Weekend and Kyoto Spring trips" },
-      { src: "/work/offwego/group-home.jpg", label: "Trip home", alt: "Penang Weekend trip with Stays, Food, Photos and Activities tiles and a group chat button" },
-      { src: "/work/offwego/stays.jpg", label: "Stays", alt: "Somewhere to stay: shared accommodation ideas with nightly prices and who added them" },
-      { src: "/work/offwego/photos.jpg", label: "Photos", alt: "A shared little album of trip photos" },
-      { src: "/work/offwego/chat.jpg", label: "Group chat", alt: "Penang Weekend group chat with messages from friends" },
-    ],
+    screens: offwegoScreens,
     screensCaption: "Captured from the working iOS prototype.",
     flows: ["Onboarding", "Groups", "Trip planning", "Shared photos", "Group chat", "Invitations", "Profile & settings"],
     challenge:
@@ -110,10 +136,10 @@ export const projects: Project[] = [
     featured: true,
     awards: [],
     image: {
-      src: "/work/tinto-cover.png",
-      width: 1200,
-      height: 630,
-      alt: "Tinto: Every photo has a palette, with a stack of colour palette cards",
+      src: "/work/tinto/desktop/welcome.jpg",
+      width: 2000,
+      height: 1250,
+      alt: "Tinto home page: Every photo has a palette, beside a stack of palette cards",
       fit: "cover",
     },
     gallery: [
@@ -127,6 +153,13 @@ export const projects: Project[] = [
       { src: "/work/tinto/contrast.jpg", label: "Contrast", alt: "Contrast check: pick text and background colours and test readability" },
     ],
     screensCaption: "Captured from the live site at iPhone size.",
+    showcase: [
+      tintoDesktop("welcome", "Tinto welcome page: Every photo has a palette, beside a stack of palette cards"),
+      tintoDesktop("maker", "Palette maker: pull a palette from any photo, with five colour tiles and hex codes"),
+      tintoDesktop("preview", "See it in action: the palette applied to real designs"),
+      tintoDesktop("gradient", "Gradient maker blending the palette"),
+      tintoDesktop("contrast", "Contrast check for text and background pairs"),
+    ],
     flows: ["Pull a palette", "Lock & shuffle", "Matches & ideas", "See it in action", "Gradients", "Contrast check", "Export & share"],
     link: { label: "Visit the live site", href: "https://tintocolors.netlify.app" },
     challenge:
@@ -149,6 +182,7 @@ export const projects: Project[] = [
     title: "Mya Thida",
     category: "Brand identity — education",
     year: 2026,
+    launch: "May 2026",
     role: "Brand designer",
     client: "Concept project",
     team: "Solo",
@@ -192,6 +226,7 @@ export const projects: Project[] = [
     title: "Elements of Burma",
     category: "Illustration — series",
     year: 2026,
+    launch: "May 2026",
     role: "Illustrator",
     client: "Personal project",
     team: "Solo",
@@ -227,6 +262,17 @@ export function findProject(slug: string): Project | undefined {
 export function nextProject(slug: string): Project {
   const index = projects.findIndex((project) => project.slug === slug);
   return projects[(index + 1) % projects.length];
+}
+
+export function launchOf(project: Project): string {
+  return project.launch ?? String(project.year);
+}
+
+/** Showcase frames for a case study: explicit slides, or the cover followed by the gallery. */
+export function showcaseFor(project: Project): ShowcaseSlide[] {
+  if (project.showcase) return project.showcase;
+  const images = [project.image, ...(project.gallery ?? [])].filter((image): image is ProjectImage => Boolean(image));
+  return images.map((image) => ({ kind: "image", image }));
 }
 
 export function yearRange(): string {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppScreens } from "@/components/AppScreens";
-import { Cover } from "@/components/Cover";
+import { CaseShowcase } from "@/components/CaseShowcase";
 import { Reveal } from "@/components/Reveal";
 import { findProject, nextProject, projects } from "@/data/projects";
 import styles from "./page.module.css";
@@ -24,52 +24,9 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
   const next = nextProject(slug);
 
-  const meta = [
-    { label: "Client", value: project.client },
-    { label: "Role", value: project.role },
-    { label: "Year", value: String(project.year) },
-    { label: "Team", value: project.team },
-    { label: "Tools", value: project.tools.join(", ") },
-  ];
-
   return (
     <article>
-      <header className={`container ${styles.header}`}>
-        <Link href="/#work" className={styles.back}>
-          ← All work
-        </Link>
-        <Reveal>
-          <p className="eyebrow">{project.category}</p>
-          <h1 className={styles.title}>{project.title}</h1>
-          <p className={styles.summary}>{project.summary}</p>
-          {project.link && (
-            <a href={project.link.href} target="_blank" rel="noreferrer" className={styles.visit}>
-              {project.link.label} <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </Reveal>
-        <Reveal delay={0.08}>
-          <dl className={styles.meta}>
-            {meta.map((item) => (
-              <div key={item.label}>
-                <dt className="eyebrow">{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-      </header>
-
-      <Reveal className="container">
-        <Cover
-          project={project}
-          image={project.image}
-          className={styles.hero}
-          label={project.awards[0]}
-          sizes="(max-width: 1440px) 100vw, 90rem"
-          priority
-        />
-      </Reveal>
+      <CaseShowcase project={project} />
 
       {project.screens && project.screens.length > 0 && (
         <AppScreens screens={project.screens} flows={project.flows} caption={project.screensCaption} />
@@ -89,21 +46,6 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </ol>
         </Reveal>
-
-        {project.gallery && project.gallery.length > 0 && (
-          <Reveal className={project.gallery.length === 1 ? `${styles.gallery} ${styles.single}` : styles.gallery}>
-            {project.gallery.map((image, i) => (
-              <Cover
-                key={image.src}
-                project={i % 2 ? project : { ...project, palette: [project.palette[1], project.palette[0]] }}
-                image={image}
-                className={styles.galleryItem}
-                sizes="(max-width: 760px) 90vw, 45rem"
-                natural
-              />
-            ))}
-          </Reveal>
-        )}
 
         <Reveal className={styles.block}>
           <h2 className="eyebrow">Outcome</h2>

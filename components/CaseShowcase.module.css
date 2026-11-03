@@ -1,0 +1,194 @@
+/* Three columns: details (pinned) · showcase frames (scroll with the page) · thumbnails (pinned). */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr) 5rem;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  padding: 6.5rem var(--gutter) clamp(4rem, 8vw, 6rem);
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+/* ---------- Left: details ---------- */
+.sticky {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.back {
+  justify-self: start;
+  font-size: 0.875rem;
+  color: var(--fg-2);
+  transition: color 150ms ease;
+}
+
+.back:hover {
+  color: var(--fg);
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.meta {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.meta div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.meta dt {
+  color: var(--fg-2);
+}
+
+.meta dd {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.visit {
+  justify-self: start;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: color 150ms ease;
+}
+
+.visit span {
+  display: inline-block;
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.visit:hover {
+  color: var(--accent);
+}
+
+.visit:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- Centre: showcase frames ---------- */
+.slides {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  min-width: 0;
+}
+
+.slide {
+  margin: 0;
+  scroll-margin: 6rem;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--bg-sunk);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.fill {
+  object-fit: cover;
+  object-position: top;
+}
+
+.containFrame {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+}
+
+/* A row of phone screens on the project's palette. */
+.phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+  aspect-ratio: 4 / 3;
+  padding: 6% 8%;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 90% at 15% 10%, var(--c2) 0%, transparent 55%),
+    var(--c1);
+}
+
+.phone {
+  position: relative;
+  flex: 0 1 28%;
+  aspect-ratio: 1170 / 2532;
+  overflow: hidden;
+  border-radius: 13% / 6%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 24px 50px -20px rgba(0, 0, 0, 0.35);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--fg-2);
+}
+
+/* ---------- Right: thumbnails ---------- */
+.thumbList {
+  position: sticky;
+  top: 30vh;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--bg-sunk);
+  cursor: pointer;
+  opacity: 0.45;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: opacity 200ms ease, outline-color 200ms ease, transform 100ms ease-out;
+}
+
+.thumb:hover {
+  opacity: 0.8;
+}
+
+.thumb[aria-current="true"] {
+  opacity: 1;
+  outline-color: var(--fg);
+}
+
+.thumb:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Tablets and phones: one column ---------- */
+@media (max-width: 1023px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 6rem;
+  }
+
+  .sticky {
+    position: static;
+  }
+
+  .thumbs {
+    display: none;
+  }
+}
