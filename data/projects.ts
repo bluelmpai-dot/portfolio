@@ -1,0 +1,205 @@
+// Case studies. `palette` colours the cover behind (or instead of) `image`.
+// Images live in /public/work.
+
+export type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** "cover" fills the frame; "contain" floats artwork on the palette. */
+  fit: "cover" | "contain";
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  year: number;
+  role: string;
+  client: string;
+  team: string;
+  summary: string;
+  tools: string[];
+  palette: readonly [string, string];
+  featured: boolean;
+  awards: string[];
+  image?: ProjectImage;
+  gallery?: ProjectImage[];
+  link?: { label: string; href: string };
+  challenge: string;
+  approach: string[];
+  outcome: string;
+  metrics: { value: string; label: string }[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "offwego",
+    title: "Offwego",
+    category: "Travel — iOS app",
+    year: 2026,
+    role: "UI designer",
+    client: "Personal project",
+    team: "Solo",
+    summary: "A group-trip planner where friends collect stays, food, activities and photos in one shared place.",
+    tools: ["Figma", "SwiftUI"],
+    palette: ["#ff785e", "#b39ae8"],
+    featured: true,
+    awards: [],
+    image: {
+      src: "/work/offwego-welcome.png",
+      width: 1400,
+      height: 1127,
+      alt: "Offwego welcome illustration: two friends with a suitcase, passport and a smiling star",
+      fit: "contain",
+    },
+    gallery: [
+      { src: "/work/offwego-icon-light.png", width: 900, height: 900, alt: "Offwego app icon, light", fit: "contain" },
+      { src: "/work/offwego-icon-dark.png", width: 900, height: 900, alt: "Offwego app icon, dark", fit: "contain" },
+    ],
+    challenge:
+      "Planning a trip with friends usually means a group chat full of links, screenshots and prices that get buried within a day.",
+    approach: [
+      "Designed 21 screens in Figma: entry, groups, invitations, chat, a shared photo album and profile.",
+      "Split each trip into four clear categories — accommodation, restaurants, media and activities — so ideas land where people expect them.",
+      "Built a warm cream, plum, lavender and coral palette with playful illustrations, plus light and dark app icons.",
+      "Turned the designs into a working SwiftUI prototype to test the flows on a real iPhone.",
+    ],
+    outcome:
+      "A working iOS prototype covering every designed screen, plus the missing states — empty lists, errors and expired invitations — that the mockups didn't show.",
+    metrics: [
+      { value: "21", label: "screens designed" },
+      { value: "4", label: "trip categories" },
+      { value: "2", label: "app icon themes" },
+    ],
+  },
+  {
+    slug: "tinto",
+    title: "Tinto",
+    category: "Colour tool — web app",
+    year: 2026,
+    role: "Designer & builder",
+    client: "Personal project",
+    team: "Solo",
+    summary: "Every photo has a palette. Tinto pulls the colours out of any image and tests them on real designs.",
+    tools: ["Figma", "HTML", "CSS", "JavaScript"],
+    palette: ["#ff8a7a", "#b9a4ff"],
+    featured: true,
+    awards: [],
+    image: {
+      src: "/work/tinto-cover.png",
+      width: 1200,
+      height: 630,
+      alt: "Tinto: Every photo has a palette, with a stack of colour palette cards",
+      fit: "cover",
+    },
+    gallery: [
+      { src: "/work/tinto-story.png", width: 787, height: 1400, alt: "Tinto social story graphic", fit: "contain" },
+    ],
+    link: { label: "Visit the live site", href: "https://tintocolors.netlify.app" },
+    challenge:
+      "Palette tools stop at a row of swatches. Designers still have to guess how those colours hold up in sunlight, at night, in print, or for people who see colour differently.",
+    approach: [
+      "Pull a palette from any photo, then lock favourites and shuffle the rest into new harmonies.",
+      "Preview the palette on a website, app, social post and business card under 11 real-world viewing conditions.",
+      "Add a gradient maker and a contrast checker with WCAG and APCA scores and one-click fixes.",
+      "Make every page keyboard friendly, with light and dark themes and reduced-motion support.",
+    ],
+    outcome: "A free, live tool with no sign-up, where nothing leaves your device.",
+    metrics: [
+      { value: "5", label: "tools in one" },
+      { value: "11", label: "viewing conditions" },
+      { value: "8", label: "colour harmonies" },
+    ],
+  },
+  {
+    slug: "mya-thida",
+    title: "Mya Thida",
+    category: "Brand identity — education",
+    year: 2026,
+    role: "Brand designer",
+    client: "Concept project",
+    team: "Solo",
+    summary: "A corporate identity for a creative institute, written in hand-crafted Myanmar script.",
+    tools: ["Adobe Illustrator", "Adobe Photoshop"],
+    palette: ["#3f7a4f", "#e9e4cc"],
+    featured: true,
+    awards: [],
+    image: {
+      src: "/work/mya-thida-signage.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Green Mya Thida signage cube with the Myanmar-script logo mounted on a concrete wall",
+      fit: "cover",
+    },
+    gallery: [
+      { src: "/work/mya-thida-logos.jpg", width: 1800, height: 958, alt: "Mya Thida primary logo in Myanmar script and the owl icon mark", fit: "cover" },
+      { src: "/work/mya-thida-cards.jpg", width: 1600, height: 1200, alt: "Mya Thida business cards on a green cutting mat", fit: "cover" },
+      { src: "/work/mya-thida-tote.jpg", width: 1200, height: 1600, alt: "Dark green Mya Thida tote bag hanging on a wall", fit: "cover" },
+      { src: "/work/mya-thida-billboard.jpg", width: 1600, height: 1200, alt: "Mya Thida digital billboard in a dark corridor", fit: "cover" },
+      { src: "/work/mya-thida-tshirt.jpg", width: 1200, height: 1600, alt: "Person wearing a green Mya Thida T-shirt", fit: "cover" },
+      { src: "/work/mya-thida-buttons.jpg", width: 1400, height: 1400, alt: "Four Mya Thida pin buttons with the logo and owl mark", fit: "cover" },
+    ],
+    link: {
+      label: "View on Behance",
+      href: "https://www.behance.net/gallery/249937341/Mya-Thida-Creative-Institute-%28Myanmar-Burma%29",
+    },
+    challenge:
+      "Create an identity for a creative institute that links traditional Myanmar artistry with modern digital design — my first branding project from scratch to finish.",
+    approach: [
+      "Built the name's meaning into the brand: Mya (emerald) for the spark of raw creativity, Thida (calm & cool) for the grace to shape it.",
+      "Drew the primary logo in hand-crafted Myanmar script — fluid circular strokes inside a clean rectangular frame.",
+      "Designed a secondary owl mark for wisdom and sharp creative vision, echoing the main logo's flowing lines.",
+      "Took the green and white of Burmese school uniforms as the palette, tying the brand to education.",
+    ],
+    outcome: "A complete identity system — primary logo, secondary mark and brand applications — made entirely by hand, with no AI.",
+    metrics: [],
+  },
+  {
+    slug: "elements-of-burma",
+    title: "Elements of Burma",
+    category: "Illustration — series",
+    year: 2026,
+    role: "Illustrator",
+    client: "Personal project",
+    team: "Solo",
+    summary: "Four flat illustrations celebrating the quiet beauty of everyday Myanmar.",
+    tools: ["Adobe Illustrator"],
+    palette: ["#7a1f1a", "#f0a23a"],
+    featured: true,
+    awards: [],
+    image: {
+      src: "/work/elements-of-burma.jpg",
+      width: 2200,
+      height: 1555,
+      alt: "Four flat illustrations: Burmese parasols, a white temple, a red patterned scene and fishing boats on blue water",
+      fit: "cover",
+    },
+    link: { label: "View on Behance", href: "https://www.behance.net/gallery/250055843/Elements-Of-Burma" },
+    challenge: "Share the richness of Myanmar's culture with the world in a way that feels both simple and alive.",
+    approach: [
+      "Chose four familiar scenes: colourful parasols, ancient temples, traditional fishing boats and handcrafted patterns.",
+      "Used bold colour and a clean, flat graphic style so each scene reads at a glance.",
+    ],
+    outcome: "A cohesive four-piece series in one visual language.",
+    metrics: [],
+  },
+];
+
+export const featuredProjects = projects.filter((project) => project.featured);
+
+export function findProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function nextProject(slug: string): Project {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return projects[(index + 1) % projects.length];
+}
+
+export function yearRange(): string {
+  const years = projects.map((project) => project.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? String(first) : `${first} — ${last}`;
+}

@@ -1,0 +1,96 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 7rem;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #34c759 22%, transparent);
+}
+
+/* Display type: tight leading, strongly negative tracking as it grows. */
+.name {
+  font-size: clamp(4.25rem, 18vw, 11rem);
+  font-weight: 650;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  margin-left: -0.04em;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.intro {
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.facts {
+  display: flex;
+  gap: 2.5rem;
+  margin: 0;
+  justify-self: end;
+}
+
+.facts dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--fg-2);
+  transition: color 150ms ease;
+}
+
+.scroll:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 760px) {
+  .meta {
+    grid-template-columns: 1fr;
+  }
+  .facts {
+    justify-self: start;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+  }
+}
