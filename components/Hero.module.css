@@ -1,5 +1,4 @@
-/* Paper and ink, like a 1-bit print, in both themes: inverting the drawing would turn the
-   hair into a light blob. --ink / --paper also colour the dithered avatar (hex only: the
+/* Paper and ink, like a 1-bit print. --ink / --paper also colour the dithered avatar (hex only: the
    canvas reads them). */
 .hero {
   --paper: #e9e6dc;
@@ -75,7 +74,7 @@
 
 /* Longhands, so the paper label's background colour survives. */
 .line a {
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: linear-gradient(var(--accent), var(--accent));
   background-position: 0 100%;
   background-size: 0 1.5px;
   background-repeat: no-repeat;
@@ -118,8 +117,8 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: #34c759;
-  box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(196, 78, 37, 0.2);
 }
 
 .scroll {

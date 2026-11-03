@@ -192,7 +192,6 @@ export function DitherAvatar({ className }: { className?: string }) {
     let rows = MIN_COLS;
     let frame = 0;
     let visible = true;
-    let tick = 0;
 
     const readColours = () => {
       const style = getComputedStyle(canvas);
@@ -300,7 +299,6 @@ export function DitherAvatar({ className }: { className?: string }) {
       const targetY = idle ? Math.cos(seconds * 0.45) * 0.4 : pointer.y;
       pointer.cx += (targetX - pointer.cx) * FOLLOW;
       pointer.cy += (targetY - pointer.cy) * FOLLOW;
-      if (++tick % 30 === 0) readColours();
       render();
       frame = requestAnimationFrame(loop);
     };
@@ -344,20 +342,12 @@ export function DitherAvatar({ className }: { className?: string }) {
     });
     visibility.observe(canvas);
 
-    // Re-read colours right away when the theme changes.
-    const themeObserver = new MutationObserver(() => {
-      readColours();
-      if (shape) render();
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
     if (!reduceMotion) window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
-      themeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, [reduceMotion]);

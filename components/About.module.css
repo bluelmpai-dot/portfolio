@@ -71,7 +71,7 @@
   width: clamp(10rem, 22vw, 21rem);
 }
 
-/* The drawing is ink on white: multiply drops the white in light mode... */
+/* The drawing is ink on white: multiply drops the white against the paper. */
 .avatar {
   display: block;
   width: 100%;
@@ -163,34 +163,6 @@
   letter-spacing: -0.025em;
   text-transform: uppercase;
   color: var(--accent);
-}
-
-/* ...while in dark mode the drawing keeps its own ink-on-white, on a round sticker
-   (like the nav icon), and the speech box becomes a raised dark card. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .about {
-    --bubble-bg: #26262a;
-    --bubble-fg: var(--fg);
-  }
-
-  :root:not([data-theme="light"]) .avatar {
-    mix-blend-mode: normal;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
-  }
-}
-
-:root[data-theme="dark"] .about {
-  --bubble-bg: #26262a;
-  --bubble-fg: var(--fg);
-}
-
-:root[data-theme="dark"] .avatar {
-  mix-blend-mode: normal;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px #1d1d1f, 0 24px 60px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- Smaller screens ---------- */
