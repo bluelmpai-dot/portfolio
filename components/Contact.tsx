@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { T } from "@/lib/i18n";
 import { CopyEmail } from "./CopyEmail";
 import { PaperPlane } from "./Doodles";
 import { Reveal } from "./Reveal";
@@ -8,10 +9,17 @@ export function Contact() {
   return (
     <section id="contact" className="section container" aria-labelledby="contact-title">
       <Reveal>
-        <p className="eyebrow">Contact</p>
+        <p className="eyebrow">
+          <T en="Contact" my="ဆက်သွယ်ရန်" />
+        </p>
         <div className={styles.headingRow}>
           <h2 id="contact-title" className={styles.heading}>
-            Come say <span className="serif">hi.</span>
+            <span data-l="en">
+              Come say <span className="serif">hi.</span>
+            </span>
+            <span data-l="my" lang="my">
+              နှုတ်ဆက်ကြရအောင်။
+            </span>
           </h2>
           <PaperPlane className={styles.plane} />
         </div>
@@ -26,8 +34,10 @@ export function Contact() {
 
       <div className={styles.socials}>
         {site.socials.map((group, i) => (
-          <Reveal key={group.caption} delay={0.12 + i * 0.05}>
-            <h3 className={styles.caption}>{group.caption}</h3>
+          <Reveal key={group.caption.en} delay={0.12 + i * 0.05}>
+            <h3 className={styles.caption}>
+              <T {...group.caption} />
+            </h3>
             <ul className={styles.links}>
               {group.links.map((link) => (
                 <li key={link.label}>

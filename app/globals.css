@@ -18,7 +18,8 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.14);
 
-  --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  /* Latin glyphs come from the system font; Burmese ones fall through to Noto Sans Myanmar. */
+  --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", var(--font-my, sans-serif), sans-serif;
   --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
 
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -114,6 +115,22 @@ html {
     cursor: -webkit-image-set(url("/cursor-hand.png") 1x, url("/cursor-hand@2x.png") 2x) 8 1, auto;
     cursor: image-set(url("/cursor-hand.png") 1x, url("/cursor-hand@2x.png") 2x) 8 1, auto;
   }
+}
+
+/* ---------- Languages ----------
+   Every text renders in English and Burmese (lib/i18n.tsx); only the active one shows. */
+html:not([data-lang="my"]) [data-l="my"],
+html[data-lang="my"] [data-l="en"] {
+  display: none !important;
+}
+
+/* Burmese stacks marks above and below the line: give it room, and drop the tight Latin
+   tracking and capitals it has no use for. */
+[data-l="my"] {
+  font-family: var(--font-my), var(--font-sans);
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 body {

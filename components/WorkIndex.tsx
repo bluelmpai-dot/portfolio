@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useState, type PointerEvent } from "react";
 import { projects, yearRange } from "@/data/projects";
+import { T } from "@/lib/i18n";
 import { followSpring, spring } from "@/lib/motion";
 import { Cover } from "./Cover";
 import { Reveal } from "./Reveal";
@@ -56,10 +57,10 @@ export function WorkIndex() {
     <section className="section container" aria-labelledby="index-title">
       <Reveal className={styles.header}>
         <h2 id="index-title" className="h2">
-          Index
+          <T en="Index" my="အညွှန်း" />
         </h2>
         <span className="muted">
-          {projects.length} projects, {yearRange()}
+          <T en={`${projects.length} projects, ${yearRange()}`} my={`ပရောဂျက် ${projects.length} ခု၊ ${yearRange()}`} />
         </span>
       </Reveal>
 
@@ -75,7 +76,9 @@ export function WorkIndex() {
             >
               <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
               <span className={styles.title}>{project.title}</span>
-              <span className={styles.category}>{project.category}</span>
+              <span className={styles.category}>
+                <T {...project.category} />
+              </span>
               <span className={styles.year}>{project.year}</span>
               <span className={styles.arrow} aria-hidden="true">
                 ↗

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { launchOf, showcaseFor, type Project, type ShowcaseSlide } from "@/data/projects";
+import { T, type Localized } from "@/lib/i18n";
 import { scrollPageTo } from "@/lib/smoothScroll";
 import { Cover } from "./Cover";
 import styles from "./CaseShowcase.module.css";
@@ -15,15 +16,16 @@ const THUMB_SIZES = "6rem";
 /** A slide counts as "current" while it crosses the middle band of the viewport. */
 const ACTIVE_BAND = "-45% 0px -45% 0px";
 
-function metaRows(project: Project) {
+function metaRows(project: Project): { label: Localized; value: Localized }[] {
+  const plain = (text: string): Localized => ({ en: text, my: text });
   return [
-    { label: "About", value: project.summary },
-    { label: "Client", value: project.client },
-    { label: "Team", value: project.team },
-    { label: "Role", value: project.role },
-    { label: "Launch", value: launchOf(project) },
-    ...(project.awards.length > 0 ? [{ label: "Recognition", value: project.awards.join("\n") }] : []),
-    { label: "Tools", value: project.tools.join(", ") },
+    { label: { en: "About", my: "အကြောင်း" }, value: project.summary },
+    { label: { en: "Client", my: "Client" }, value: project.client },
+    { label: { en: "Team", my: "အဖွဲ့" }, value: project.team },
+    { label: { en: "Role", my: "တာဝန်" }, value: project.role },
+    { label: { en: "Launch", my: "ထုတ်ဝေချိန်" }, value: launchOf(project) },
+    ...(project.awards.length > 0 ? [{ label: { en: "Recognition", my: "ဆုများ" }, value: plain(project.awards.join("\n")) }] : []),
+    { label: { en: "Tools", my: "Tool များ" }, value: plain(project.tools.join(", ")) },
   ];
 }
 
@@ -92,25 +94,31 @@ export function CaseShowcase({ project }: { project: Project }) {
       <aside className={styles.info}>
         <div className={styles.sticky}>
           <Link href="/#work" className={styles.back}>
-            ← All work
+            ← <T en="All work" my="လက်ရာအားလုံး" />
           </Link>
           <div>
-            <p className="eyebrow">{project.category}</p>
+            <p className="eyebrow">
+              <T {...project.category} />
+            </p>
             <h1 id="case-title" className={styles.title}>
               {project.title}
             </h1>
           </div>
           <dl className={styles.meta}>
             {metaRows(project).map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
+              <div key={row.label.en}>
+                <dt>
+                  <T {...row.label} />
+                </dt>
+                <dd>
+                  <T {...row.value} />
+                </dd>
               </div>
             ))}
           </dl>
           {project.link && (
             <a href={project.link.href} target="_blank" rel="noreferrer" className={styles.visit}>
-              {project.link.label} <span aria-hidden="true">→</span>
+              <T {...project.link.label} /> <span aria-hidden="true">→</span>
             </a>
           )}
         </div>
@@ -127,7 +135,9 @@ export function CaseShowcase({ project }: { project: Project }) {
             className={styles.slide}
           >
             <Slide slide={slide} project={project} />
-            {slide.kind === "phones" && <figcaption className={styles.caption}>{slide.label}</figcaption>}
+            {slide.kind === "phones" && <figcaption className={styles.caption}>
+                <T {...slide.label} />
+              </figcaption>}
           </figure>
         ))}
       </div>

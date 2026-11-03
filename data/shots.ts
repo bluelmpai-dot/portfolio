@@ -1,9 +1,11 @@
 // Smaller pieces from Dribbble, shown in the "Shots" gallery on the home page.
 // Images live in /public/work/shots.
 
+import type { Localized } from "@/lib/i18n";
+
 export type Shot = {
   title: string;
-  category: string;
+  category: Localized;
   href: string;
   image: { src: string; width: number; height: number; alt: string };
 };
@@ -13,7 +15,7 @@ export const DRIBBBLE_PROFILE = "https://dribbble.com/bluelmpai";
 export const shots: Shot[] = [
   {
     title: "Atonement",
-    category: "Movie poster illustration",
+    category: { en: "Movie poster illustration", my: "ရုပ်ရှင် ပိုစတာ illustration" },
     href: "https://dribbble.com/shots/27152122-Atonement-Movie-Poster-Illustration",
     image: {
       src: "/work/shots/atonement.jpg",
@@ -24,7 +26,7 @@ export const shots: Shot[] = [
   },
   {
     title: "Old & New",
-    category: "Concept illustration · Formula 1",
+    category: { en: "Concept illustration · Formula 1", my: "Concept illustration · Formula 1" },
     href: "https://dribbble.com/shots/27152143-Old-New-Concept-Illustration-Formula-1",
     image: {
       src: "/work/shots/f1.jpg",
@@ -35,7 +37,7 @@ export const shots: Shot[] = [
   },
   {
     title: "MacBook Pro M5",
-    category: "Brochure design · student assignment",
+    category: { en: "Brochure design · student assignment", my: "Brochure ဒီဇိုင်း · ကျောင်းအိမ်စာ" },
     href: "https://dribbble.com/shots/27152105-MacBook-Pro-M5-Brochure-Design-Student-Assignment",
     image: {
       src: "/work/shots/macbook.jpg",
@@ -46,7 +48,7 @@ export const shots: Shot[] = [
   },
   {
     title: "猫",
-    category: "Typographic poster",
+    category: { en: "Typographic poster", my: "စာလုံးဒီဇိုင်း ပိုစတာ" },
     href: "https://dribbble.com/shots/26101148-",
     image: {
       src: "/work/shots/cat.jpg",
@@ -57,7 +59,7 @@ export const shots: Shot[] = [
   },
   {
     title: "Vintage Macintosh",
-    category: "Flat icon",
+    category: { en: "Flat icon", my: "Flat icon" },
     href: "https://dribbble.com/shots/26101359-Vintage-Macintosh-Flat-Icon",
     image: {
       src: "/work/shots/macintosh.jpg",

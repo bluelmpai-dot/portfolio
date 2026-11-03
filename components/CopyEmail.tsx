@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { T, type Localized } from "@/lib/i18n";
 import styles from "./Contact.module.css";
 
 type CopyState = "idle" | "copied" | "failed";
 
 const RESET_MS = 2000;
-const MESSAGE: Record<CopyState, string> = {
-  idle: "Copy",
-  copied: "Copied",
-  failed: "Press ⌘C",
+const MESSAGE: Record<CopyState, Localized> = {
+  idle: { en: "Copy", my: "ကူးယူရန်" },
+  copied: { en: "Copied", my: "ကူးယူပြီး" },
+  failed: { en: "Press ⌘C", my: "⌘C နှိပ်ပါ" },
 };
 
 export function CopyEmail({ email }: { email: string }) {
@@ -33,7 +34,9 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <button type="button" className={styles.copy} onClick={copy} data-state={state}>
-      <span aria-live="polite">{MESSAGE[state]}</span>
+      <span aria-live="polite">
+        <T {...MESSAGE[state]} />
+      </span>
     </button>
   );
 }

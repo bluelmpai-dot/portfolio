@@ -82,6 +82,23 @@
   transition: background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The language switch reads as one more link. */
+.langLink {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-size: 0 1.5px;
+  background-repeat: no-repeat;
+  transition: background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.langLink:hover,
+.langLink:focus-visible,
 .line a:hover,
 .line a:focus-visible {
   background-size: 100% 1.5px;
