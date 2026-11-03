@@ -7,7 +7,7 @@ import styles from "./Nav.module.css";
 
 const links = [
   { href: "/#work", label: "Work" },
-  { href: "/#playground", label: "Playground" },
+  { href: "/playground", label: "Playground" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];

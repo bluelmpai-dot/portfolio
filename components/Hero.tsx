@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { site } from "@/data/site";
 import { LocalTime } from "./LocalTime";
@@ -10,7 +11,7 @@ const POSTER_SRC = "/video-poster.jpg";
 
 const links = [
   { href: "#work", label: "work" },
-  { href: "#playground", label: "playground" },
+  { href: "/playground", label: "playground" },
   { href: "#about", label: "about" },
 ];
 
@@ -50,7 +51,7 @@ export function Hero() {
         <ul className={styles.links}>
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
+              <Link href={link.href}>{link.label}</Link>
             </li>
           ))}
         </ul>
