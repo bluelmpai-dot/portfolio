@@ -71,7 +71,8 @@ type FlowCardProps = {
 function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardProps) {
   // Distance from centre, in projects: negative is upcoming, positive is past. CSS turns it into
   // movement (see .flowCard), so each breakpoint can choose its own path.
-  const distance = useTransform(progress, (p) => p * count - (index + 0.5));
+  // The first project rests at centre when the section arrives, the last when it leaves.
+  const distance = useTransform(progress, (p) => p * Math.max(count - 1, 1) - index);
   const opacity = useTransform(distance, (d) =>
     reduceMotion ? clamp(1.5 - Math.abs(d) * 2, 0, 1) : clamp(FLOW_FADE_AT - Math.abs(d), 0, 1),
   );
@@ -111,7 +112,8 @@ export function WorkShowcase() {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setIndex(clamp(Math.floor(progress * count), 0, count - 1));
+    // Same timing as the stream: whichever card is nearest the centre is the current project.
+    setIndex(clamp(Math.round(progress * (count - 1)), 0, count - 1));
   });
 
   // Keep the active title centred in the right-hand column.

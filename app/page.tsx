@@ -2,7 +2,6 @@ import { Hero } from "@/components/Hero";
 import { Recognition } from "@/components/Recognition";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { WorkIndex } from "@/components/WorkIndex";
-import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
@@ -12,7 +11,6 @@ export default function HomePage() {
       <Recognition />
       <WorkShowcase />
       <WorkIndex />
-      <About />
       <Contact />
     </>
   );

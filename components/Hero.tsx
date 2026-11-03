@@ -12,7 +12,7 @@ const POSTER_SRC = "/video-poster.jpg";
 const links = [
   { href: "#work", label: "work" },
   { href: "/playground", label: "playground" },
-  { href: "#about", label: "about" },
+  { href: "/about", label: "about" },
 ];
 
 /**

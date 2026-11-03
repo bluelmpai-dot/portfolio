@@ -16,6 +16,8 @@
 }
 
 /* Positioned (without z-index) so the text columns paint above the image stream. */
+/* The grid spans the whole stage, so it lets clicks fall through to the images underneath;
+   only its own text and links take clicks. */
 .grid {
   position: relative;
   display: grid;
@@ -23,6 +25,14 @@
   gap: clamp(1.5rem, 3vw, 3rem);
   height: 100%;
   padding-block: 6.5rem 2.5rem;
+  pointer-events: none;
+}
+
+.grid a,
+.grid dl,
+.grid h2,
+.infoInner {
+  pointer-events: auto;
 }
 
 /* ---------- Left: heading, details, counter ---------- */

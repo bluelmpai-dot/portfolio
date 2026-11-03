@@ -3,22 +3,40 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useReducedMotion } from "motion/react";
-import { useEffect } from "react";
-import { setSmoothScroll } from "@/lib/smoothScroll";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { scrollPageTo, setSmoothScroll } from "@/lib/smoothScroll";
 
 /** Fraction of the remaining distance covered each frame: lower is smoother and slower. */
 const LERP = 0.075;
 /** Each wheel or trackpad tick moves the page a little less than the browser default. */
 const WHEEL_MULTIPLIER = 0.8;
 
+/** Page position (px) of the element a hash like "#about" points to, or null if it isn't here. */
+function anchorTop(hash: string): number | null {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  const target = id ? document.getElementById(id) : null;
+  return target ? target.getBoundingClientRect().top + window.scrollY : null;
+}
+
+/** Drops "#section" from the address so a refresh never lands mid-page. */
+function clearHash() {
+  if (window.location.hash) {
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  }
+}
+
 /**
- * Smooth, slightly slower wheel and trackpad scrolling via Lenis. Touch keeps native
- * scrolling, horizontal gestures pass through to sideways scrollers, and reduced motion
- * turns it off entirely. Page position stays native, so sticky sections and scroll-linked
- * animations keep working.
+ * Smooth, slightly slower wheel and trackpad scrolling via Lenis (touch stays native; reduced
+ * motion turns it off), plus predictable positions:
+ * - a refresh or first visit always starts at the top;
+ * - in-page links ("#work", "/#work" on the home page) glide there without changing the address;
+ * - moving to another page starts at its top, or at its section when the link names one.
  */
 export function SmoothScroll() {
   const reduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  const firstLoad = useRef(true);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -26,7 +44,6 @@ export function SmoothScroll() {
       lerp: LERP,
       wheelMultiplier: WHEEL_MULTIPLIER,
       gestureOrientation: "vertical",
-      anchors: { offset: -16 },
       autoRaf: true,
     });
     setSmoothScroll(lenis);
@@ -35,6 +52,47 @@ export function SmoothScroll() {
       lenis.destroy();
     };
   }, [reduceMotion]);
+
+  // The browser's own scroll restoring fights the smooth scroller, so the site decides instead.
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+  }, []);
+
+  // On every page change: start at the top, or at the named section after a link from another page.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (firstLoad.current || !hash) {
+      firstLoad.current = false;
+      clearHash();
+      scrollPageTo(0, { immediate: true });
+      return;
+    }
+    // Wait a frame so the new page's sections exist before measuring.
+    const frame = requestAnimationFrame(() => {
+      const top = anchorTop(hash);
+      scrollPageTo(top ?? 0, { immediate: true });
+      clearHash();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  // In-page links glide to their section and leave the address alone.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
+      const url = new URL(link.href, window.location.href);
+      if (!url.hash || url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+      const top = anchorTop(url.hash);
+      if (top === null) return;
+      event.preventDefault();
+      scrollPageTo(top);
+    };
+    // Capture phase, so this runs before Next's Link handles the click.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   return null;
 }
