@@ -1,0 +1,88 @@
+.wrap {
+  --ink: #1d1d1f;
+  position: relative;
+  width: var(--sticker-size, clamp(11rem, 33vw, 30rem));
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+
+/* Halftone shadow, echoing the dotted pencil in the drawing. */
+.shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translate(5%, 5%);
+  background-image: radial-gradient(var(--fg) 1.3px, transparent 1.7px);
+  background-size: 8px 8px;
+}
+
+/* The drawing is ink on white, so the sticker stays white in both themes. */
+.sticker {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.image {
+  object-fit: contain;
+  transform: scale(1.16);
+  -webkit-user-drag: none;
+}
+
+.sparkleLarge,
+.sparkleSmall {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sparkleLarge {
+  width: 15%;
+  top: -3%;
+  left: -5%;
+}
+
+.sparkleSmall {
+  width: 8%;
+  top: 20%;
+  left: -13%;
+}
+
+/* Hand-inked speech bubble with a tail pointing at the face. */
+.bubble {
+  position: absolute;
+  top: 6%;
+  right: -6%;
+  padding: 0.4em 0.95em 0.5em;
+  border: 2.5px solid var(--fg);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.7vw, 1.4rem);
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  background: var(--bg);
+  border-right: 2.5px solid var(--fg);
+  border-bottom: 2.5px solid var(--fg);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .bubble {
+    right: 0;
+  }
+}

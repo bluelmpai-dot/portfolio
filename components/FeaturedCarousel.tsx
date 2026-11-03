@@ -7,6 +7,7 @@ import { featuredProjects } from "@/data/projects";
 import { clamp } from "@/lib/motion";
 import { useDragScroll } from "@/lib/useDragScroll";
 import { Cover } from "./Cover";
+import { Pencil } from "./Doodles";
 import styles from "./FeaturedCarousel.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -63,7 +64,11 @@ export function FeaturedCarousel() {
         <div>
           <p className="eyebrow">Selected work</p>
           <h2 id="featured-title" className="h2">
-            Things I&apos;m <span className="serif">proud</span> of
+            Things I&apos;m <span className="serif">proud</span>{" "}
+            <span className={styles.nowrap}>
+              of
+              <Pencil className={styles.pencil} />
+            </span>
           </h2>
         </div>
         <div className={styles.controls}>

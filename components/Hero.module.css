@@ -8,6 +8,24 @@
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
+/* Name on the left, avatar on the right, both sitting on the same baseline. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.avatar {
+  margin: 0 clamp(0.5rem, 3vw, 3rem) clamp(0.5rem, 2vw, 1.5rem) 0;
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -82,6 +100,17 @@
 
 .scroll:hover {
   color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+  .avatar {
+    order: -1;
+    justify-self: end;
+    margin: 0 0.75rem 0 0;
+  }
 }
 
 @media (max-width: 760px) {

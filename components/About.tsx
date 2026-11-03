@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { Sketchbook } from "./Doodles";
 import { Reveal } from "./Reveal";
 import styles from "./About.module.css";
 
@@ -13,6 +14,7 @@ export function About() {
     <section id="about" className={`section ${styles.about}`} aria-labelledby="about-title">
       <div className={`container ${styles.grid}`}>
         <Reveal>
+          <Sketchbook className={styles.sketchbook} />
           <p className="eyebrow">About</p>
           <h2 id="about-title" className={`h2 ${styles.heading}`}>
             Rooted in <span className="serif">culture,</span> made for screens.

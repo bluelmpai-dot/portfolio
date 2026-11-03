@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
 import { CopyEmail } from "./CopyEmail";
+import { PaperPlane } from "./Doodles";
 import { Reveal } from "./Reveal";
 import styles from "./Contact.module.css";
 
@@ -8,9 +9,12 @@ export function Contact() {
     <section id="contact" className="section container" aria-labelledby="contact-title">
       <Reveal>
         <p className="eyebrow">Contact</p>
-        <h2 id="contact-title" className={styles.heading}>
-          Come say <span className="serif">hi.</span>
-        </h2>
+        <div className={styles.headingRow}>
+          <h2 id="contact-title" className={styles.heading}>
+            Come say <span className="serif">hi.</span>
+          </h2>
+          <PaperPlane className={styles.plane} />
+        </div>
       </Reveal>
 
       <Reveal delay={0.08} className={styles.emailRow}>

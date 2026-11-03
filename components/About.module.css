@@ -1,5 +1,11 @@
 .about {
+  --paper: var(--bg-sunk);
   background: var(--bg-sunk);
+}
+
+.sketchbook {
+  width: clamp(6rem, 11vw, 8.5rem);
+  margin: 0 0 1.75rem -0.5rem;
 }
 
 .grid {

@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/data/site";
 import { spring } from "@/lib/motion";
+import { AvatarSticker } from "./AvatarSticker";
 import { LocalTime } from "./LocalTime";
 import styles from "./Hero.module.css";
 
@@ -20,20 +21,32 @@ export function Hero() {
 
   return (
     <section className={`container ${styles.hero}`} aria-labelledby="hero-title">
-      <motion.p className={`eyebrow ${styles.kicker}`} {...rise(0)}>
-        <span className={styles.dot} aria-hidden="true" />
-        {site.availability}
-      </motion.p>
+      <div className={styles.top}>
+        <div className={styles.title}>
+          <motion.p className={`eyebrow ${styles.kicker}`} {...rise(0)}>
+            <span className={styles.dot} aria-hidden="true" />
+            {site.availability}
+          </motion.p>
 
-      <h1 id="hero-title" className={styles.name}>
-        {words.map((word, index) => (
-          <span key={word} className={styles.line}>
-            <motion.span className={index === words.length - 1 ? "serif" : undefined} {...rise(index + 1)}>
-              {word}
-            </motion.span>
-          </span>
-        ))}
-      </h1>
+          <h1 id="hero-title" className={styles.name}>
+            {words.map((word, index) => (
+              <span key={word} className={styles.line}>
+                <motion.span className={index === words.length - 1 ? "serif" : undefined} {...rise(index + 1)}>
+                  {word}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+        </div>
+
+        <AvatarSticker
+          name={site.name}
+          greeting="Mingalaba!"
+          className={styles.avatar}
+          sizes="(max-width: 640px) 11rem, 33vw"
+          priority
+        />
+      </div>
 
       <motion.div className={styles.meta} {...rise(words.length + 1)}>
         <p className={styles.intro}>{site.intro}</p>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,8 +14,8 @@ export function Nav() {
   return (
     <header className={styles.wrap}>
       <nav className={styles.bar} aria-label="Primary">
-        <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
-          {site.shortName}
+        <Link href="/" className={styles.avatarLogo} aria-label={`${site.name}, home`}>
+          <Image src="/avatar.png" alt="" width={72} height={72} className={styles.avatarImage} priority />
         </Link>
         <ul className={styles.links}>
           {links.map((link) => (

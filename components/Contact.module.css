@@ -1,5 +1,19 @@
-.heading {
+/* Heading on the left; the paper plane flies off to the right. */
+.headingRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: 0.75rem;
+}
+
+.plane {
+  width: clamp(6.5rem, 20vw, 16rem);
+  flex-shrink: 0;
+  margin-bottom: 0.5em;
+}
+
+.heading {
   font-size: clamp(3.5rem, 13vw, 11rem);
   font-weight: 650;
   line-height: 0.9;

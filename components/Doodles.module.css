@@ -1,0 +1,11 @@
+.doodle {
+  display: inline-block;
+  vertical-align: middle;
+  overflow: visible;
+  color: var(--fg);
+}
+
+/* Blank "paper" inside a doodle matches whatever section it sits on (set --paper per section). */
+.paper {
+  fill: var(--paper, var(--bg));
+}
