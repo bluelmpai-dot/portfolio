@@ -1,3 +1,60 @@
+/* ---------- Skills, looping left to right between ruled lines ---------- */
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+  border-block: 1px solid var(--line);
+}
+
+/* Two identical sets side by side. Starting half a track to the left and sliding back to 0
+   moves the words rightward, and the jump at the end lands on an identical frame. */
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift-right 32s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes drift-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.set {
+  display: flex;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* Scoped under .skill so it outranks the doodle's own ink colour. */
+.skill .sparkle {
+  width: 0.45em;
+  height: 0.45em;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
 /* The home page's closing ask: a huge "Say Hello" with a rust full stop, an invitation on the
    left, the email large on the right, and the local time in the corner. */
 .hello {

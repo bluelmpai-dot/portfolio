@@ -1,7 +1,36 @@
 import { site } from "@/data/site";
+import { Sparkle } from "./Doodles";
 import { LocalTime } from "./LocalTime";
 import { Reveal } from "./Reveal";
 import styles from "./HomeSections.module.css";
+
+/** Copies of the skills in the moving track: two identical halves make the loop seamless. */
+const MARQUEE_COPIES = 2;
+
+/** My skills in big type, drifting left to right in an endless loop, a rust sparkle between each. */
+export function SkillsMarquee() {
+  return (
+    <section className={styles.marquee} aria-label="Skills">
+      <ul className="visually-hidden">
+        {site.services.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+      <div className={styles.track} aria-hidden="true">
+        {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
+          <div key={copy} className={styles.set}>
+            {site.services.map((skill) => (
+              <span key={skill} className={styles.skill}>
+                {skill}
+                <Sparkle className={styles.sparkle} />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /** Socials to list under the email, in the order they appear. */
 const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto");

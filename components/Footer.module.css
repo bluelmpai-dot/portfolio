@@ -1,30 +1,36 @@
-/* The closing scene: the spinning totem, the link columns, then the name cropped huge. */
+/* The closing scene: the spinning totem beside the link columns, then the name cropped huge. */
 .footer {
   position: relative;
   overflow: hidden;
   border-top: 1px solid var(--line);
 }
 
-/* ---------- The totem ---------- */
+/* ---------- Totem on the left, links on the right ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3rem) 2rem;
+}
+
 .stage {
-  display: grid;
-  justify-items: center;
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  flex: 1 1 22rem;
+  max-width: 36rem;
 }
 
 .totem {
   display: block;
-  width: min(100%, 44rem);
-  height: clamp(18rem, 44vh, 28rem);
+  width: 100%;
+  height: clamp(18rem, 40vh, 26rem);
 }
 
-/* ---------- Menu and contact, at the right ---------- */
+/* Pushed to the right edge, with or without the totem beside it. */
 .columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(10rem, 14rem));
-  justify-content: end;
   gap: 2rem clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(2rem, 4vw, 3rem) 2rem;
+  margin-left: auto;
 }
 
 .caption {
@@ -95,6 +101,11 @@
 @media (max-width: 760px) {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .stage {
+    max-width: none;
   }
 
   .totem {

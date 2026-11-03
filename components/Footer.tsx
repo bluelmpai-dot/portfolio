@@ -23,43 +23,46 @@ const contact = [
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <FooterTotem />
+      {/* The totem (home page only) on the left, the link columns on the right. */}
+      <div className={`container ${styles.row}`}>
+        <FooterTotem />
 
-      {/* The "contact" links in the nav and hero land here. */}
-      <div id="contact" className={`container ${styles.columns}`}>
-        <nav className={styles.group} aria-labelledby="footer-menu">
-          <h2 id="footer-menu" className={styles.caption}>
-            Menu
-          </h2>
-          <ul>
-            {menu.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.link}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* The "contact" links in the nav and hero land here. */}
+        <div id="contact" className={styles.columns}>
+          <nav className={styles.group} aria-labelledby="footer-menu">
+            <h2 id="footer-menu" className={styles.caption}>
+              Menu
+            </h2>
+            <ul>
+              {menu.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={styles.link}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <nav className={styles.group} aria-labelledby="footer-contact">
-          <h2 id="footer-contact" className={styles.caption}>
-            Contact
-          </h2>
-          <ul>
-            {contact.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className={styles.link}
-                  {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav className={styles.group} aria-labelledby="footer-contact">
+            <h2 id="footer-contact" className={styles.caption}>
+              Contact
+            </h2>
+            <ul>
+              {contact.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className={styles.link}
+                    {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
 
       <p className={`container ${styles.credit}`}>

@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { SayHello } from "@/components/HomeSections";
+import { SayHello, SkillsMarquee } from "@/components/HomeSections";
 import { Recognition } from "@/components/Recognition";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { WorkIndex } from "@/components/WorkIndex";
@@ -11,6 +11,7 @@ export default function HomePage() {
       <Recognition />
       <WorkShowcase />
       <WorkIndex />
+      <SkillsMarquee />
       <SayHello />
     </>
   );
