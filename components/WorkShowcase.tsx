@@ -14,7 +14,6 @@ import { useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
 import { clamp, spring } from "@/lib/motion";
 import { Disc } from "./Disc";
-import { DiscDoodles } from "./Doodles";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -83,7 +82,6 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
     >
       <Link href={`/work/${project.slug}`} className={styles.cardLink} aria-label={`Open ${project.title}`}>
         <Disc project={project} sizes="(max-width: 1023px) 80vw, 36vw" priority={index === 0} />
-        <DiscDoodles className={styles.doodles} />
       </Link>
     </motion.div>
   );
