@@ -46,10 +46,6 @@ export function Hero() {
       </nav>
 
       <div className={styles.footer}>
-        <span className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          {site.availability}
-        </span>
         <a href="#work" className={styles.scroll}>
           Scroll ↓
         </a>

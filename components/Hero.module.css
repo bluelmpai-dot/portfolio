@@ -31,7 +31,6 @@
 .links li,
 .tagline,
 .contact,
-.status,
 .scroll,
 .time {
   padding: 0.1em 0.35em;
@@ -109,21 +108,8 @@
   color: var(--fg-2);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(196, 78, 37, 0.2);
-}
-
 .scroll {
+  grid-column: 2;
   transition: color 150ms ease;
 }
 
