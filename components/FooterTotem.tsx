@@ -1,15 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AnimatedStamp } from "./AnimatedStamp";
+import { AsciiTotem } from "./AsciiTotem";
 import styles from "./Footer.module.css";
 
-/** The footer's animated stamp, shown on the home page only. */
-export function FooterStamp() {
+/** The footer's spinning totem, shown on the home page only. */
+export function FooterTotem() {
   if (usePathname() !== "/") return null;
   return (
     <div className={styles.stage}>
-      <AnimatedStamp />
+      <AsciiTotem className={styles.totem} />
     </div>
   );
 }
