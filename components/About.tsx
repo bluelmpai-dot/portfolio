@@ -11,7 +11,7 @@ const [yearStart, yearEnd] = [String(site.born).slice(0, 2), String(site.born).s
 
 /**
  * About: a column of facts in the accent colour, the birth year set huge and faint around
- * the ink avatar and its speech box, then bio, likes, tools, a statement and what's next.
+ * the ink avatar and its speech box, then a photo beside a statement, bio, likes, tools and what's next.
  */
 export function About() {
   return (
@@ -49,41 +49,54 @@ export function About() {
       </Reveal>
 
       <div className={`container ${styles.bottom}`}>
-        <Reveal className={styles.bio}>
-          <h3 className={styles.label}>Hello</h3>
-          {site.bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <Reveal className={styles.portrait}>
+          <Image
+            src="/lwin-portrait.jpg"
+            alt={`${site.name} in a black cowboy hat and glasses, arms resting on one knee, looking to the side`}
+            width={1500}
+            height={2000}
+            sizes="(max-width: 760px) 100vw, 42vw"
+            className={styles.photo}
+          />
         </Reveal>
 
-        {lists.map((list, i) => (
-          <Reveal key={list.title} delay={0.06 + i * 0.05}>
-            <h3 className={styles.label}>{list.title}</h3>
+        <div className={styles.details}>
+          <Reveal delay={0.06} className={styles.wide}>
+            <p className={styles.statement}>{site.statement}</p>
+          </Reveal>
+
+          <Reveal delay={0.1} className={`${styles.bio} ${styles.wide}`}>
+            <h3 className={styles.label}>Hello</h3>
+            {site.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </Reveal>
+
+          {lists.map((list, i) => (
+            <Reveal key={list.title} delay={0.14 + i * 0.05}>
+              <h3 className={styles.label}>{list.title}</h3>
+              <ul className={styles.items}>
+                {list.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+
+          <Reveal delay={0.18} className={styles.tools}>
+            <h3 className={styles.label}>Tools</h3>
+            <ToolsMarquee tools={site.tools} />
+          </Reveal>
+
+          <Reveal delay={0.22}>
+            <h3 className={styles.label}>Currently</h3>
             <ul className={styles.items}>
-              {list.items.map((item) => (
+              {site.now.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </Reveal>
-        ))}
-
-        <Reveal delay={0.11} className={styles.tools}>
-          <h3 className={styles.label}>Tools</h3>
-          <ToolsMarquee tools={site.tools} />
-        </Reveal>
-
-        <Reveal delay={0.16} className={styles.statementWrap}>
-          <p className={styles.statement}>{site.statement}</p>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <h3 className={styles.label}>Currently</h3>
-          <ul className={styles.items}>
-            {site.now.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

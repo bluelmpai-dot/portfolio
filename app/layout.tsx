@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
+import { CursorTag } from "@/components/CursorTag";
 import { Footer } from "@/components/Footer";
 import { FooterGate } from "@/components/FooterGate";
 import { ScrollPencil } from "@/components/ScrollPencil";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll />
         <ScrollPencil />
         <ThemeSync />
+        <CursorTag />
       </body>
     </html>
   );

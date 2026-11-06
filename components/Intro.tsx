@@ -30,7 +30,7 @@ export function Intro() {
   let index = 0;
 
   return (
-    <section className={styles.intro} aria-labelledby="intro-title">
+    <section id="who" className={styles.intro} aria-labelledby="intro-title">
       <div className={`container ${styles.grid}`}>
         <h2 id="intro-title" className={styles.label}>
           [ Who I am ]

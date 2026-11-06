@@ -82,20 +82,6 @@ html {
   html::-webkit-scrollbar {
     display: none;
   }
-
-  /* The pixel hand everywhere, links and buttons included; its hotspot is the fingertip.
-     Bitmaps at whole device pixels per cell (3px on retina) stay sharp where a scaled SVG
-     blurs. Text fields keep their I-beam. */
-  html,
-  a,
-  button,
-  label,
-  summary,
-  [role="button"] {
-    cursor: url("/cursor-hand.png") 8 1, auto;
-    cursor: -webkit-image-set(url("/cursor-hand.png") 1x, url("/cursor-hand@2x.png") 2x) 8 1, auto;
-    cursor: image-set(url("/cursor-hand.png") 1x, url("/cursor-hand@2x.png") 2x) 8 1, auto;
-  }
 }
 
 body {
