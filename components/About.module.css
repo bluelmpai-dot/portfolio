@@ -1,241 +1,52 @@
 .about {
-  --paper: var(--bg-sunk);
-  --bubble-bg: #1d1d1f;
-  --bubble-fg: #ffffff;
-  overflow: hidden;
-  padding-block: clamp(5rem, 10vw, 8rem);
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(6rem, 10vw, 8rem);
   background: var(--bg-sunk);
 }
 
-/* ---------- Top: heading and facts ---------- */
-.top {
+.layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 2rem 4rem;
-  align-items: start;
+  align-items: center;
 }
 
-.heading {
-  margin-top: 0.75rem;
-  max-width: 12ch;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+.intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sentence {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 4vw, 3.75rem);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
-/* Bold, uppercase facts in the accent colour, one per line. */
-.facts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(1.35rem, 2.35vw, 2.3rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* ---------- Middle: the birth year around the avatar ---------- */
-.year {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-block: clamp(2rem, 5vw, 4rem);
-}
-
-/* Huge, faint numerals: a lighter shade of the section so they read as embossed. */
-.digits {
-  font-size: clamp(9rem, 27vw, 26rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: var(--emboss);
-  user-select: none;
-}
-
-.digitsStart {
-  justify-self: end;
-  margin-right: -0.05em;
-}
-
-.digitsEnd {
-  justify-self: start;
-  margin-left: -0.02em;
-}
-
-.face {
-  position: relative;
-  width: clamp(10rem, 22vw, 21rem);
-}
-
-/* The drawing is ink on white: multiply drops the white against the paper. */
-.avatar {
-  display: block;
-  width: 100%;
-  height: auto;
+/* The drawing is ink on white: multiply drops the white against the paper. It sits on the
+   animated wrapper, because Reveal's transform would otherwise isolate the image from the paper. */
+.portrait {
   mix-blend-mode: multiply;
 }
 
-/* A black speech box pointing at the face. */
-.bubble {
-  position: absolute;
-  right: 92%;
-  top: 18%;
-  width: max-content;
-  max-width: clamp(11rem, 20vw, 17rem);
-  padding: 0.9rem 1.1rem;
-  background: var(--bubble-bg);
-  color: var(--bubble-fg);
-  font-size: clamp(1rem, 1.7vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-/* Myanmar script: its own typeface, taller line spacing for stacked marks, no tracking. */
-.bubble:lang(my) {
-  font-family: "Myanmar Sangam MN", "Myanmar MN", "Myanmar Text", "Noto Sans Myanmar", Padauk, var(--font-sans);
-  font-size: clamp(1rem, 1.35vw, 1.3rem);
-  font-weight: 500;
-  line-height: 1.75;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.bubble::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -12px;
-  translate: 0 -50%;
-  border-block: 10px solid transparent;
-  border-left: 12px solid var(--bubble-bg);
-}
-
-/* ---------- Bottom: bio, lists, statement ---------- */
-.bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 2fr) minmax(0, 0.8fr);
-  gap: 2rem;
-  align-items: start;
-}
-
-.label {
-  margin-bottom: 0.9rem;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--fg-2);
-}
-
-.bio {
-  display: grid;
-  gap: 0.75rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.bio .label {
-  margin-bottom: 0.15rem;
-}
-
-.items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.3rem;
-  font-size: 0.9375rem;
-}
-
-/* min-width 0 lets the looping icon row stay inside its grid column. */
-.tools {
-  min-width: 0;
-}
-
-.statement {
-  font-size: clamp(1.4rem, 2.4vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* ---------- Smaller screens ---------- */
-@media (max-width: 1100px) {
-  .bottom {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .bio,
-  .statementWrap {
-    grid-column: 1 / -1;
-  }
+.avatar {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
 }
 
 @media (max-width: 760px) {
-  .top {
-    grid-template-columns: 1fr;
-  }
-
-  /* Phones stack the year vertically: "20" on top, the speech box and face overlapping it,
-     then "02" below. */
-  .year {
+  .layout {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    margin-block: 2rem 1rem;
   }
 
-  .digits {
-    font-size: 62vw;
-    line-height: 0.78;
-  }
-
-  .digitsStart,
-  .digitsEnd {
-    justify-self: center;
-    margin: 0;
-  }
-
-  /* No z-index here: it would isolate the avatar and stop it blending into the background.
-     Being positioned already paints it above the numerals. */
-  .face {
-    width: 58vw;
-    margin-block: -24vw -6vw;
-  }
-
-  .bubble {
-    position: relative;
-    right: auto;
-    top: auto;
-    left: 50%;
-    translate: -50% 0;
-    max-width: 78vw;
-    margin-bottom: 1.25rem;
-    font-size: clamp(1.15rem, 5.4vw, 1.5rem);
-    text-align: left;
-  }
-
-  .bubble::after {
-    top: 100%;
-    right: auto;
-    left: 50%;
-    translate: -50% 0;
-    border-inline: 10px solid transparent;
-    border-block: 0;
-    border-top: 12px solid var(--bubble-bg);
-  }
-
-  .bottom {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bio,
-  .statementWrap {
-    grid-column: 1 / -1;
+  .avatar {
+    max-width: 70vw;
   }
 }
