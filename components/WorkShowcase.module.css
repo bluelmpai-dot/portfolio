@@ -14,7 +14,7 @@
   background: var(--bg);
 }
 
-/* Spans the whole stage, so it lets clicks fall through to the objects underneath; only its
+/* Spans the whole stage, so it lets clicks fall through to the thumbnails underneath; only its
    own text and links take clicks. */
 .overlay {
   position: relative;
@@ -96,9 +96,9 @@
   white-space: pre-line;
 }
 
-/* ---------- Bottom centre: the project's headline numbers ---------- */
+/* ---------- Bottom right, clear of the stream: the project's headline numbers ---------- */
 .bottom {
-  justify-self: center;
+  justify-self: end;
   grid-row: 3;
 }
 
@@ -144,8 +144,8 @@
   text-wrap: balance;
 }
 
-/* ---------- The object stream ---------- */
-/* z-index 0 keeps the objects' own stacking order inside this layer, so the text (painted
+/* ---------- The thumbnail stream ---------- */
+/* z-index 0 keeps the thumbnails' own stacking order inside this layer, so the text (painted
    after it) always sits on top of the stream. */
 .flow {
   position: absolute;
@@ -154,18 +154,19 @@
   pointer-events: none;
 }
 
-/* Every object rests at the centre. --d (its distance in projects, set from scroll by
-   FlowCard) moves it along the path: upcoming objects wait lower-left, past ones drift
+/* Every thumbnail rests at the centre. --d (its distance in projects, set from scroll by
+   FlowCard) moves it along the path: upcoming thumbnails wait lower-left, past ones drift
    upper-right, each overlapping the next. --fx / --fy are the offsets per project of
-   distance, --rot the tilt each object picks up along the way. */
+   distance, --rot the tilt each thumbnail picks up along the way. Thumbnails are opaque, so the
+   path stays right of and below the details, and the size is capped on short screens. */
 .flowCard {
   --fx: 30vw;
-  --fy: 24vh;
+  --fy: 34vh;
   --rot: 8deg;
   position: absolute;
-  left: 50%;
+  left: 58%;
   top: 52%;
-  width: clamp(18rem, 32vw, 40rem);
+  width: clamp(18rem, min(28vw, 58vh), 40rem);
   translate: -50% -50%;
   transform: translate(calc(var(--d, 0) * var(--fx)), calc(var(--d, 0) * var(--fy) * -1))
     rotate(calc(var(--d, 0) * var(--rot)));
@@ -173,7 +174,7 @@
   pointer-events: auto;
 }
 
-/* On hover the object lifts and tips a little toward the viewer. */
+/* On hover the thumbnail lifts and tips a little toward the viewer. */
 .cardLink {
   display: block;
   transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -190,12 +191,9 @@
   transition-duration: 120ms;
 }
 
-/* Crisp, chunky dots like the hero avatar. */
-.object {
-  display: block;
+.thumbnail {
   width: 100%;
   aspect-ratio: 1;
-  image-rendering: pixelated;
 }
 
 /* ---------- Phones and small tablets: same pinned scroll, stacked ---------- */
@@ -221,14 +219,19 @@
     display: none;
   }
 
-  /* On phones the stream runs mostly sideways, so it never passes behind the text. */
+  /* On phones the stream runs mostly sideways, so it never passes behind the text. The thumbnail
+     sits in, and is sized to, the space left between the details and the numbers. */
   .flowCard {
     --fx: 82vw;
     --fy: 12vh;
     --rot: 12deg;
     left: 50%;
-    top: 56%;
-    width: min(80vw, 26rem);
+    top: calc(50% + 5rem);
+    width: max(10rem, min(80vw, 26rem, 100svh - 24rem));
+  }
+
+  .bottom {
+    justify-self: center;
   }
 
   .highlightValue {
@@ -240,7 +243,7 @@
   }
 }
 
-/* Reduced motion: objects stay at the centre and simply cross-fade. */
+/* Reduced motion: thumbnails stay at the centre and simply cross-fade. */
 @media (prefers-reduced-motion: reduce) {
   .flowCard {
     --fx: 0px;

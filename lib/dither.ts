@@ -1,5 +1,5 @@
-// 1-bit ordered dithering shared by the hero avatar and the work objects: every pixel prints as
-// ink or paper, with an 8×8 Bayer matrix turning greys into patterns of dots.
+// 1-bit ordered dithering for the hero avatar: every pixel prints as ink or paper, with an 8×8
+// Bayer matrix turning greys into patterns of dots.
 
 export type Rgb = [number, number, number];
 
@@ -14,22 +14,16 @@ type DitherOptions = {
   paper: Rgb;
   /** Tones darker than this print as solid ink, so outlines and dark fills stay bold. */
   solidInk: number;
-  /** Leave fully transparent pixels transparent instead of printing them as paper. */
-  keepTransparent?: boolean;
 };
 
 /** Dithers `src` (RGBA, `width` pixels wide) into `dst`, which must be the same size. */
 export function dither(src: Uint8ClampedArray, dst: Uint8ClampedArray, width: number, options: DitherOptions) {
-  const { ink, paper, solidInk, keepTransparent = false } = options;
+  const { ink, paper, solidInk } = options;
   const height = src.length / 4 / width;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
       const alpha = src[i + 3] / 255;
-      if (alpha === 0 && keepTransparent) {
-        dst[i + 3] = 0;
-        continue;
-      }
       const tone = (0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2]) / 255;
       const lum = alpha === 0 ? 1 : 1 - alpha + alpha * tone;
       const colour = lum < solidInk || lum < BAYER_8[(y % 8) * 8 + (x % 8)] ? ink : paper;

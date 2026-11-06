@@ -13,12 +13,14 @@ import {
 import { useRef, useState, type CSSProperties } from "react";
 import { featuredProjects, launchOf, type Project } from "@/data/projects";
 import { clamp, spring } from "@/lib/motion";
-import { DitherObject } from "./DitherObject";
+import { Cover } from "./Cover";
 import styles from "./WorkShowcase.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Objects fade out once they are this many projects away from centre. */
+/** Matches the width of .flowCard at each breakpoint. */
+const THUMBNAIL_SIZES = "(max-width: 1023px) 80vw, 28vw";
+/** Thumbnails fade out once they are this many projects away from centre. */
 const FLOW_FADE_AT = 2.2;
 /** Numbers shown under the stream, like the press quotes under a film. */
 const HIGHLIGHT_COUNT = 2;
@@ -60,8 +62,8 @@ type FlowCardProps = {
 };
 
 /**
- * One project's object in the stream. Its place is read straight from scroll progress, so the
- * stream moves exactly with the page and reverses when scrolling back: upcoming objects wait at
+ * One project's square thumbnail in the stream. Its place is read straight from scroll progress, so the
+ * stream moves exactly with the page and reverses when scrolling back: upcoming thumbnails wait at
  * the lower left, the current one rests at centre, and past ones drift off to the upper right.
  */
 function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardProps) {
@@ -72,7 +74,7 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
   const opacity = useTransform(distance, (d) =>
     reduceMotion ? clamp(1.5 - Math.abs(d) * 2, 0, 1) : clamp(FLOW_FADE_AT - Math.abs(d), 0, 1),
   );
-  // The object nearest the centre sits on top, overlapping its neighbours on both sides.
+  // The thumbnail nearest the centre sits on top, overlapping its neighbours on both sides.
   const zIndex = useTransform(distance, (d) => Math.round(count * 10 - Math.abs(d) * 10));
 
   return (
@@ -81,7 +83,7 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
       style={{ "--d": distance, opacity, zIndex } as unknown as CSSProperties}
     >
       <Link href={`/work/${project.slug}`} className={styles.cardLink} aria-label={`Open ${project.title}`}>
-        <DitherObject object={project.object} className={styles.object} />
+        <Cover project={project} image={project.image} className={styles.thumbnail} sizes={THUMBNAIL_SIZES} />
       </Link>
     </motion.div>
   );
@@ -89,7 +91,7 @@ function FlowCard({ project, index, count, progress, reduceMotion }: FlowCardPro
 
 /**
  * Pinned "Selected work", laid out like a film catalogue: as the page scrolls, the section
- * stays put while a stream of dithered project objects drifts through it on a diagonal. Top left, the
+ * stays put while a stream of square project thumbnails drifts through it on a diagonal. Top left, the
  * current project's title over a ruled table of details; below the stream, its headline numbers.
  */
 export function WorkShowcase() {
@@ -101,7 +103,7 @@ export function WorkShowcase() {
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    // Same timing as the stream: whichever object is nearest the centre is the current project.
+    // Same timing as the stream: whichever thumbnail is nearest the centre is the current project.
     setIndex(clamp(Math.round(progress * (count - 1)), 0, count - 1));
   });
 
