@@ -7,7 +7,8 @@
   .rail {
     position: fixed;
     z-index: 60;
-    top: 0.75rem;
+    /* Starts below the top bar, so the pencil never covers its links. */
+    top: 4rem;
     bottom: 0.75rem;
     right: 0.35rem;
     display: block;

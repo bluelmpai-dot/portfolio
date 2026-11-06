@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { NavReveal } from "./NavReveal";
@@ -8,15 +7,18 @@ const links = [
   { href: "/#work", label: "Work" },
   { href: "/playground", label: "Playground" },
   { href: "/about", label: "About" },
-  { href: "/#contact", label: "Contact" },
 ];
 
+/** A plain top bar: the name on the left, the pages in the middle, contact on the right. */
 export function Nav() {
   return (
     <NavReveal className={styles.wrap}>
       <nav className={styles.bar} aria-label="Primary">
-        <Link href="/" className={styles.avatarLogo} aria-label={`${site.name}, home`}>
-          <Image src="/avatar.png" alt="" width={72} height={72} className={styles.avatarImage} priority />
+        <Link href="/" className={styles.name} aria-label={`${site.name}, home`}>
+          <span className={styles.fullName}>{site.name}</span>
+          <span className={styles.shortName} aria-hidden="true">
+            {site.shortName}
+          </span>
         </Link>
         <ul className={styles.links}>
           {links.map((link) => (
@@ -27,6 +29,9 @@ export function Nav() {
             </li>
           ))}
         </ul>
+        <Link href="/#contact" className={styles.link}>
+          Contact
+        </Link>
       </nav>
     </NavReveal>
   );
