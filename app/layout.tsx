@@ -9,7 +9,7 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: `${site.name} — ${site.title}`, template: `%s — ${site.name}` },
+  title: site.name,
   description: `${site.name} — ${site.title} based in ${site.location}. ${site.intro}`,
 };
 

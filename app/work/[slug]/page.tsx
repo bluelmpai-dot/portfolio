@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project ? { description: project.summary } : {};
 }
 
 export default async function ProjectPage({ params }: Params) {
