@@ -9,8 +9,10 @@ import { site } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lwinminpaing.vercel.app"),
   title: site.name,
   description: `${site.name} — ${site.title} based in ${site.location}. ${site.intro}`,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
