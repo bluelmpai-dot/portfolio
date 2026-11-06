@@ -7,6 +7,11 @@
   background: var(--bg-sunk);
 }
 
+:global([data-theme="dark"]) .about {
+  --bubble-bg: #e9e6dc;
+  --bubble-fg: #1d1d1f;
+}
+
 /* ---------- Top: heading and facts ---------- */
 .top {
   display: grid;
@@ -77,6 +82,13 @@
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
+}
+
+/* Multiply would sink the ink into dark paper, so the drawing becomes a white sticker, as on Home. */
+:global([data-theme="dark"]) .avatar {
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: normal;
 }
 
 /* A black speech box pointing at the face. */

@@ -12,7 +12,8 @@
   --fg-3: #8a867c;
   --line: rgba(0, 0, 0, 0.1);
   /* Rust secondary colour: the italic words in headings, highlights, markers and hovers. */
-  --accent: #c44e25;
+  --rust: #c44e25;
+  --accent: var(--rust);
   --accent-contrast: #ffffff;
   --glass: rgba(233, 230, 220, 0.72);
   --glass-edge: rgba(255, 255, 255, 0.5);
@@ -28,8 +29,28 @@
   --radius-lg: 1.75rem;
 }
 
+/* Warm near-black, the paper with the lights off. The accent brightens so it reads on it. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161513;
+  --bg-elev: #211f1c;
+  --bg-sunk: #100f0e;
+  --emboss: #1e1d1a;
+  --fg: #e9e6dc;
+  --fg-2: #a8a498;
+  --fg-3: #8a867c;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #e8683f;
+  --accent-contrast: #141414;
+  --glass: rgba(22, 21, 19, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
 @media (prefers-contrast: more) {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --fg-2: var(--fg);
     --line: currentColor;
     --glass: var(--bg);
@@ -37,7 +58,8 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root {
+  :root,
+  :root[data-theme="dark"] {
     --glass: var(--bg-elev);
   }
 }

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { lockPageScroll, scrollPageTo } from "@/lib/smoothScroll";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -105,6 +106,13 @@ function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (
           </motion.li>
         ))}
       </ul>
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.14 + LINKS.length * MENU_LINK_STAGGER_SECONDS, ease: MENU_EASE }}
+      >
+        <ThemeToggle className={styles.menuTheme} withLabel />
+      </motion.div>
     </motion.div>
   );
 }
@@ -197,6 +205,9 @@ export function NavBar() {
             </Link>
           </li>
         ))}
+        <li>
+          <ThemeToggle className={styles.barTheme} data-surface="light" />
+        </li>
       </ul>
 
       <button

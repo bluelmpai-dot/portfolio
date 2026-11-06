@@ -27,6 +27,7 @@
 
 .name,
 .link,
+.barTheme,
 .menuButton,
 .menu {
   pointer-events: auto;
@@ -62,6 +63,7 @@
 /* ---------- Links ---------- */
 .links {
   display: flex;
+  align-items: center;
   gap: clamp(1.5rem, 3.5vw, 3.5rem);
   margin: 0;
   padding: 0;
@@ -129,6 +131,16 @@
   width: calc(100% + 1.4rem);
   height: calc(100% + 0.9rem);
   stroke-width: 1.75;
+}
+
+.barTheme {
+  color: var(--nav-fg);
+  vertical-align: middle;
+}
+
+.barTheme:hover,
+.barTheme:focus-visible {
+  color: var(--nav-accent);
 }
 
 /* ---------- The menu button: two lines that cross into a close mark ---------- */
@@ -244,6 +256,13 @@
 
 .menuItem:nth-child(4) .menuLink {
   color: var(--bar-accent);
+}
+
+.menuTheme {
+  min-height: 2.75rem;
+  margin-top: clamp(1rem, 4svh, 2.5rem);
+  font-size: 1.125rem;
+  color: var(--bar-fg);
 }
 
 .menuLink[aria-current="page"] {

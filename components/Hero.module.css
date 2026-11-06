@@ -12,8 +12,16 @@
   /* clip, not hidden: hidden would make the hero a scroll container and freeze the
      scroll-linked animations inside it. */
   overflow: clip;
-  color: var(--ink);
+  color: var(--fg);
   background: var(--paper);
+}
+
+/* Dark paper, darker ink: the avatar stays a print rather than turning into a negative. */
+:global([data-theme="dark"]) .hero {
+  --paper: #45413a;
+  --ink: #0c0b0a;
+  --fg: #e9e6dc;
+  --fg-2: rgba(233, 230, 220, 0.72);
 }
 
 /* ---------- The dithered avatar: a close-up filling the whole hero ---------- */
@@ -32,7 +40,8 @@
 .tagline,
 .contact,
 .scroll,
-.time {
+.time,
+.theme {
   padding: 0.1em 0.35em;
   background-color: var(--paper);
 }
@@ -106,6 +115,15 @@
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
   color: var(--fg-2);
+}
+
+.theme {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.theme:hover {
+  color: var(--fg);
 }
 
 .scroll {

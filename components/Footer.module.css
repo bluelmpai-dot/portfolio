@@ -1,15 +1,15 @@
-/* The closing scene: the spinning totem beside the contact links, then the name cropped huge. */
-/* A rust scene: the shared colour tokens flip inside it, which also recolours the totem. */
+/* The closing scene: the spinning totem beside the services, then the name cropped huge. */
+/* A rust scene in either theme: the shared colour tokens flip inside it, which also recolours the totem. */
 .footer {
   --scallop: clamp(1rem, 2vw, 1.75rem);
-  --fg: var(--accent-contrast);
-  --fg-2: var(--accent-contrast);
+  --fg: #fff;
+  --fg-2: #fff;
   --line: rgba(255, 255, 255, 0.4);
   position: relative;
   overflow: clip;
   padding-top: var(--scallop);
   color: var(--fg);
-  background: var(--accent);
+  background: var(--rust);
 }
 
 /* The paper above bites a scalloped edge into the top. */
@@ -21,7 +21,7 @@
   background: radial-gradient(circle at 50% 0, var(--bg) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) 100% repeat-x;
 }
 
-/* ---------- Totem on the left, links on the right ---------- */
+/* ---------- Totem on the left, services on the right ---------- */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -61,22 +61,10 @@
   list-style: none;
 }
 
-.link {
-  display: block;
+.service {
   padding-block: 0.55rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.125rem;
-  transition: color 150ms ease, border-color 150ms ease;
-}
-
-.link:hover,
-.link:focus-visible {
-  color: #141414;
-  border-color: #141414;
-}
-
-.link:active {
-  opacity: 0.7;
 }
 
 /* ---------- Local time and back to top ---------- */

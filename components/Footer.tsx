@@ -7,41 +7,30 @@ import styles from "./Footer.module.css";
 
 const WORDMARK = "lwinminpaing";
 
-const contact = [
-  { href: `mailto:${site.email}`, label: "Email" },
-  ...site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto"),
-];
-
 /**
  * Closing scene: on the home page, the Inception totem spinning in text characters; then the
- * contact links, local time with a way back up, and the name set huge and cropped, with a wave running through its letters.
+ * services, local time with a way back up, and the name set huge and cropped, with a wave running through its letters.
  */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      {/* The totem (home page only) on the left, the contact links on the right. */}
+      {/* The totem (home page only) on the left, the services on the right. */}
       <div className={`container ${styles.row}`}>
         <FooterTotem />
 
         <div className={styles.columns}>
-          <nav className={styles.group} aria-labelledby="footer-contact">
-            <h2 id="footer-contact" className={styles.caption}>
-              Contact
+          <section className={styles.group} aria-labelledby="footer-services">
+            <h2 id="footer-services" className={styles.caption}>
+              Services
             </h2>
             <ul>
-              {contact.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className={styles.link}
-                    {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
-                    {item.label}
-                  </a>
+              {site.services.map((service) => (
+                <li key={service} className={styles.service}>
+                  {service}
                 </li>
               ))}
             </ul>
-          </nav>
+          </section>
         </div>
       </div>
 

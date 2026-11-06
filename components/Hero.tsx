@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { DitherAvatar } from "./DitherAvatar";
 import { LocalTime } from "./LocalTime";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Hero.module.css";
 
 const links = [
@@ -46,6 +47,7 @@ export function Hero() {
       </nav>
 
       <div className={styles.footer}>
+        <ThemeToggle className={styles.theme} withLabel />
         <a href="#work" className={styles.scroll}>
           Scroll ↓
         </a>

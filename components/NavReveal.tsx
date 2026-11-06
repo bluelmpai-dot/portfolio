@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { surfaceToneBehind } from "@/lib/surfaceTone";
+import { subscribeToTheme } from "@/lib/theme";
 
 /** Share of the hero that must be on screen for the desktop bar to step aside. */
 const HERO_VISIBLE_RATIO = 0.35;
@@ -58,7 +59,9 @@ export function NavReveal({ className, children }: { className: string; children
     }, RECHECK_MS);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    const stopWatchingTheme = subscribeToTheme(update);
     return () => {
+      stopWatchingTheme();
       cancelAnimationFrame(frame);
       window.clearInterval(recheck);
       window.removeEventListener("scroll", schedule);
