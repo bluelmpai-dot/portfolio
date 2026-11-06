@@ -2,11 +2,16 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  /* Barely tinted, so the bar blends into paper of any shade yet stays readable over images. */
-  background: color-mix(in srgb, var(--bg) 25%, transparent);
+  /* Nearly solid so page text can't tangle with the links, in the shade of the page's paper. */
+  --bar-paper: var(--bg);
+  background: color-mix(in srgb, var(--bar-paper) 92%, transparent);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+}
+
+.wrap[data-paper="sunk"] {
+  --bar-paper: var(--bg-sunk);
 }
 
 /* Steps aside (up and out, returning the same way) while the hero shows its own nav line. */
@@ -17,6 +22,7 @@
 }
 
 .bar {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -26,44 +32,131 @@
   line-height: 1.25;
 }
 
+/* ---------- The name, folding down to its initials ---------- */
 .name {
   justify-self: start;
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.03em;
+  transition: color 150ms ease;
 }
 
-.shortName {
-  display: none;
+.nameWords {
+  display: inline-flex;
+  white-space: pre;
 }
 
+.nameTail {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.name:hover,
+.name:focus-visible {
+  color: var(--accent);
+}
+
+/* ---------- Links ---------- */
 .links {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.bar > .link {
+.contact {
   justify-self: end;
 }
 
-.name,
 .link {
-  transition: color 150ms ease, opacity 100ms ease-out;
+  position: relative;
+  display: inline-block;
+  transition: scale 100ms ease-out;
 }
 
-.name:hover,
-.link:hover,
-.name:focus-visible,
-.link:focus-visible {
-  color: var(--accent);
+.link:active,
+.name:active {
+  scale: 0.96;
 }
 
-.name:active,
-.link:active {
-  opacity: 0.7;
+/* Each letter rolls up in turn; a copy waits underneath to take its place. */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  transition: translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 18ms);
+}
+
+.letter::after {
+  content: attr(data-letter);
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.link:hover .letter,
+.link:focus-visible .letter {
+  translate: 0 -100%;
+}
+
+/* ---------- What the pencil draws ---------- */
+.underline,
+.loop {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.underline {
+  inset: auto 0 -0.4rem;
+  width: 100%;
+  height: 0.5rem;
+  stroke-width: 2;
+}
+
+.loop {
+  inset: -0.45rem -0.7rem;
+  width: calc(100% + 1.4rem);
+  height: calc(100% + 0.9rem);
+  stroke-width: 1.75;
+}
+
+/* ---------- The pencil: zero-sized, so its position is exactly the tip's ---------- */
+.pencil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pencilTilt {
+  position: absolute;
+  bottom: 0;
+  left: -0.25rem;
+  width: 0.5rem;
+  height: 1.65rem;
+  transform-origin: 50% 100%;
+}
+
+.pencilArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
 }
 
 /* The name and four links must still fit a small phone. */
@@ -78,12 +171,13 @@
   }
 }
 
-@media (max-width: 400px) {
-  .fullName {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transition: none;
   }
 
-  .shortName {
-    display: inline;
+  .link:hover .letter,
+  .link:focus-visible .letter {
+    translate: none;
   }
 }

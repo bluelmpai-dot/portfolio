@@ -5,9 +5,11 @@ import { useEffect, useState, type ReactNode } from "react";
 
 /** Share of the hero that must be on screen for the floating nav to step aside. */
 const HERO_VISIBLE_RATIO = 0.35;
+/** Pages set on the darker paper, which the bar matches. */
+const SUNK_PAGES = new Set(["/about", "/playground"]);
 
 /**
- * Wraps the floating nav and hides it while the full-screen hero (which has its own
+ * Wraps the nav and hides it while the full-screen hero (which has its own
  * navigation line) is mostly on screen. Pages without a hero always show the nav.
  */
 export function NavReveal({ className, children }: { className: string; children: ReactNode }) {
@@ -29,7 +31,7 @@ export function NavReveal({ className, children }: { className: string; children
   }, [pathname]);
 
   return (
-    <header className={className} data-hidden={hidden}>
+    <header className={className} data-hidden={hidden} data-paper={SUNK_PAGES.has(pathname) ? "sunk" : undefined}>
       {children}
     </header>
   );

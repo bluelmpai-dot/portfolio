@@ -1,15 +1,7 @@
-import Link from "next/link";
 import { site } from "@/data/site";
 import { FooterTotem } from "./FooterTotem";
 import { LocalTime } from "./LocalTime";
 import styles from "./Footer.module.css";
-
-const menu = [
-  { href: "/", label: "Home" },
-  { href: "/#work", label: "Work" },
-  { href: "/playground", label: "Playground" },
-  { href: "/about", label: "About me" },
-];
 
 const contact = [
   { href: `mailto:${site.email}`, label: "Email" },
@@ -18,32 +10,17 @@ const contact = [
 
 /**
  * Closing scene: on the home page, the Inception totem spinning in text characters; then the
- * menu and contact columns, local time with a way back up, and the name set huge and cropped.
+ * contact links, local time with a way back up, and the name set huge and cropped.
  */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      {/* The totem (home page only) on the left, the link columns on the right. */}
+      {/* The totem (home page only) on the left, the contact links on the right. */}
       <div className={`container ${styles.row}`}>
         <FooterTotem />
 
         {/* The "contact" links in the nav and hero land here. */}
         <div id="contact" className={styles.columns}>
-          <nav className={styles.group} aria-labelledby="footer-menu">
-            <h2 id="footer-menu" className={styles.caption}>
-              Menu
-            </h2>
-            <ul>
-              {menu.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={styles.link}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <nav className={styles.group} aria-labelledby="footer-contact">
             <h2 id="footer-contact" className={styles.caption}>
               Contact
