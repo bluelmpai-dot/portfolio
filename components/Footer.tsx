@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { FooterTotem } from "./FooterTotem";
+import { FooterStamp } from "./FooterStamp";
 import { LocalTime } from "./LocalTime";
 import styles from "./Footer.module.css";
 
@@ -17,15 +17,15 @@ const contact = [
 ];
 
 /**
- * Closing scene: on the home page, the Inception totem spinning in text characters; then the
+ * Closing scene: on the home page, the animated Myanmar stamp; then the
  * menu and contact columns, local time with a way back up, and the name set huge and cropped.
  */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      {/* The totem (home page only) on the left, the link columns on the right. */}
+      {/* The stamp (home page only) on the left, the link columns on the right. */}
       <div className={`container ${styles.row}`}>
-        <FooterTotem />
+        <FooterStamp />
 
         {/* The "contact" links in the nav and hero land here. */}
         <div id="contact" className={styles.columns}>

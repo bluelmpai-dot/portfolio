@@ -1,11 +1,11 @@
-/* The closing scene: the spinning totem beside the link columns, then the name cropped huge. */
+/* The closing scene: the animated stamp beside the link columns, then the name cropped huge. */
 .footer {
   position: relative;
   overflow: clip;
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Totem on the left, links on the right ---------- */
+/* ---------- Stamp on the left, links on the right ---------- */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -19,13 +19,44 @@
   max-width: 36rem;
 }
 
-.totem {
-  display: block;
-  width: 100%;
-  height: clamp(18rem, 40vh, 26rem);
+.stampTilt {
+  width: min(100%, 20rem);
+  rotate: -2deg;
 }
 
-/* Pushed to the right edge, with or without the totem beside it. */
+/* An ink frame with perforations punched around its edge. */
+.stamp {
+  --perforation: 14px;
+  padding: calc(var(--perforation) * 1.25);
+  background: #0b0d0d;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--perforation)) calc(100% - var(--perforation)) no-repeat,
+    radial-gradient(circle, transparent 4.5px, #000 5px) calc(var(--perforation) / -2) calc(var(--perforation) / -2) / var(--perforation) var(--perforation);
+}
+
+/* Paper on the ink frame, so the perforated edge reads as a printed line around the picture. */
+.stampPicture {
+  position: relative;
+  outline: 3px solid #0b0d0d;
+  background: #f4f1e8;
+}
+
+.stampImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fades up over the still image once the picture has loaded. */
+.stampCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* Pushed to the right edge, with or without the stamp beside it. */
 .columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(10rem, 14rem));
@@ -108,8 +139,9 @@
     max-width: none;
   }
 
-  .totem {
-    height: 16rem;
+  .stampTilt {
+    width: min(100%, 16rem);
+    margin-inline: auto;
   }
 }
 
