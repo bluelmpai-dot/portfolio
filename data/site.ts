@@ -17,11 +17,26 @@ export const site = {
   availability: "Available for projects now",
   intro:
     "I design brand identities and interfaces that carry a little of Myanmar's warmth — calm, clear and made with care.",
-  /** The About page, one sentence per entry. */
-  about: [
+  bio: [
     "I'm a design student from Myanmar, studying at Multimedia University, Cyberjaya.",
     "I love working on logos, branding and UI design.",
   ],
+  born: 2002,
+  /** Short facts for the About section, set large in the accent colour. */
+  facts: [
+    "Design student",
+    "From Myanmar",
+    "At Multimedia University",
+    "In Cyberjaya",
+    "Building ideas on logos",
+    "Branding",
+    "And UI design",
+  ],
+  statement: "I like to build ideas on logos, branding and UI designs.",
+  /** What the About section lists under "I like". */
+  likes: ["Logo design", "Branding", "UI design"],
+  now: ["Studying design", "Multimedia University", "Cyberjaya"],
+  tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "After Effects"],
   services: ["Brand identity", "Logo design", "UI design", "Illustration", "Interactive prototypes"],
   recognition: [] as RecognitionItem[],
   socials: [
