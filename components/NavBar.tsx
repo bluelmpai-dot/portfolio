@@ -2,28 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
+import { lockPageScroll, scrollPageTo } from "@/lib/smoothScroll";
 import styles from "./Nav.module.css";
 
 const LINKS = [
   { href: "/#work", label: "Work", activePrefix: "/work" },
   { href: "/playground", label: "Playground", activePrefix: "/playground" },
   { href: "/about", label: "About", activePrefix: "/about" },
+  { href: "/#contact", label: "Contact", activePrefix: null },
 ];
-const CONTACT = { href: "/#contact", label: "Contact", activePrefix: null };
-const ITEMS = [...LINKS, CONTACT];
-const CONTACT_INDEX = ITEMS.length - 1;
+const CONTACT_INDEX = LINKS.length - 1;
 
-/** Past this scroll distance the name folds down to its initials. */
-const NAME_FOLD_SCROLL_PX = 80;
-/** Phones have no room for the full name, so it stays folded. */
-const NARROW_QUERY = "(max-width: 480px)";
-/** How long a line takes to draw. */
+/** Above this width the links sit in the bar; below it they live in the full-screen menu. */
+const MENU_QUERY = "(max-width: 760px)";
+/** How long a hover's line takes to draw. */
 const DRAW_SECONDS = 0.42;
-/** The pencil's tip sits this far below the link text, on the drawn line. */
-const TIP_OFFSET_PX = 3;
+/** The menu opens as a circle growing from the button, and its links follow one after another. */
+const MENU_OPEN_SECONDS = 0.6;
+const MENU_LINK_STAGGER_SECONDS = 0.06;
+const MENU_EASE = [0.2, 0.8, 0.2, 1] as const;
+const CIRCLE_ORIGIN = "calc(100% - 2.375rem) 2.125rem";
 
 /** Each letter of a link rolls up in turn, replaced by its copy waiting underneath. */
 function RollingLabel({ text }: { text: string }) {
@@ -38,30 +39,6 @@ function RollingLabel({ text }: { text: string }) {
         ))}
       </span>
     </>
-  );
-}
-
-/** The name, whose words fold away behind their first letters. */
-function FoldingName({ folded }: { folded: boolean }) {
-  const reduceMotion = useReducedMotion();
-  const words = site.name.split(" ");
-  return (
-    <span className={styles.nameWords} aria-hidden="true">
-      {words.map((word, i) => (
-        <span key={word}>
-          {word[0]}
-          <motion.span
-            className={styles.nameTail}
-            initial={false}
-            animate={{ width: folded ? 0 : "auto", opacity: folded ? 0 : 1 }}
-            transition={reduceMotion ? { duration: 0 } : { type: "spring", bounce: 0, duration: 0.5, delay: i * 0.03 }}
-          >
-            {word.slice(1)}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -86,145 +63,159 @@ function Scribble({ drawn, loop, instant }: { drawn: boolean; loop: boolean; ins
   );
 }
 
-/** The avatar's pencil, tiny: its tip marks the point it is drawing at. */
-function Pencil() {
-  const dotsId = `nav-pencil-dots-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+/** The links, huge and staggered across a full screen of dark paper. */
+function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (href: string) => void }) {
+  const reduceMotion = useReducedMotion();
+  const firstLink = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    firstLink.current?.focus({ preventScroll: true });
+  }, []);
+
+  const closed = reduceMotion ? { opacity: 0 } : { clipPath: `circle(0% at ${CIRCLE_ORIGIN})` };
+  const open = reduceMotion ? { opacity: 1 } : { clipPath: `circle(150% at ${CIRCLE_ORIGIN})` };
+
   return (
-    <svg viewBox="0 0 28 92" className={styles.pencilArt}>
-      <defs>
-        <pattern id={dotsId} width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.5" fill="#1d1d1f" />
-        </pattern>
-      </defs>
-      <g stroke="#1d1d1f" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        <rect x="5" y="3" width="18" height="11" rx="4" fill="#fff" />
-        <path d="M5 14h18v50H5Z" fill="#fff" />
-        <path d="M5 14h18v50H5Z" fill={`url(#${dotsId})`} />
-        <path d="M5 64h18L14 89Z" fill="#fff" />
-        <path d="M11 81l3 8 3-8Z" fill="#1d1d1f" />
-      </g>
-    </svg>
+    <motion.div
+      id="site-menu"
+      className={styles.menu}
+      initial={closed}
+      animate={open}
+      exit={closed}
+      transition={{ duration: reduceMotion ? 0.15 : MENU_OPEN_SECONDS, ease: MENU_EASE }}
+    >
+      <ul className={styles.menuList}>
+        {LINKS.map((link, index) => (
+          <motion.li
+            key={link.href}
+            className={styles.menuItem}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.14 + index * MENU_LINK_STAGGER_SECONDS, ease: MENU_EASE }}
+          >
+            <Link
+              ref={index === 0 ? firstLink : undefined}
+              href={link.href}
+              className={styles.menuLink}
+              aria-current={index === activeIndex ? "page" : undefined}
+              onClick={() => onChoose(link.href)}
+            >
+              {link.label.toLowerCase()}
+            </Link>
+          </motion.li>
+        ))}
+      </ul>
+    </motion.div>
   );
 }
 
 /**
- * The top bar. Hovering a link draws a line under it (or a loop around Contact), and a tiny pencil
- * rests at the end of the current page's line, stepping away during a hover. The links' letters
- * roll on hover, and the name folds down to its initials once the page scrolls.
+ * The top bar: the name on the left, the links on the right, with rolling letters and a drawn line
+ * on hover. On phones the links move into a full-screen menu behind a round button.
  */
 export function NavBar() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const barRef = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLAnchorElement>(null);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [hovered, setHovered] = useState<number | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const [narrow, setNarrow] = useState(false);
-  const [nameHovered, setNameHovered] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const pencilX = useMotionValue(0);
-  const pencilY = useMotionValue(0);
-
-  const activeIndex = ITEMS.findIndex((item) => item.activePrefix && pathname.startsWith(item.activePrefix));
+  const activeIndex = LINKS.findIndex((link) => link.activePrefix && pathname.startsWith(link.activePrefix));
   const shown = hovered ?? (activeIndex >= 0 ? activeIndex : null);
-  const pencilShown = hovered === null && activeIndex >= 0;
 
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > NAME_FOLD_SCROLL_PX));
+  // Close on a page change, and if the screen grows past the menu's width.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    const query = window.matchMedia(NARROW_QUERY);
-    const update = () => setNarrow(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    const query = window.matchMedia(MENU_QUERY);
+    const onChange = () => {
+      if (!query.matches) setMenuOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
-  const placePencil = useCallback(() => {
-    const bar = barRef.current;
-    const item = itemRefs.current[activeIndex];
-    if (!bar || !item) return;
-    const barRect = bar.getBoundingClientRect();
-    const rect = item.getBoundingClientRect();
-    pencilX.set(rect.right - barRect.left);
-    pencilY.set(rect.bottom - barRect.top + TIP_OFFSET_PX);
-  }, [activeIndex, pencilX, pencilY]);
-
-  // Keep the pencil on its link when the layout changes, including as the name folds.
+  // While open: the page behind holds still and can't be reached, and Escape closes the menu.
   useEffect(() => {
-    const bar = barRef.current;
-    const name = nameRef.current;
-    if (!bar || !name) return;
-    placePencil();
-    const observer = new ResizeObserver(placePencil);
-    observer.observe(bar);
-    observer.observe(name);
-    return () => observer.disconnect();
-  }, [placePencil]);
+    if (!menuOpen) return;
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    behind.forEach((element) => {
+      element.inert = true;
+    });
+    lockPageScroll(true);
+    const button = buttonRef.current;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      behind.forEach((element) => {
+        element.inert = false;
+      });
+      lockPageScroll(false);
+      document.removeEventListener("keydown", onKeyDown);
+      button?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
 
-  const hoverHandlers = (index: number) => ({
-    onPointerEnter: (event: React.PointerEvent) => {
-      if (event.pointerType === "mouse") setHovered(index);
-    },
-    onPointerLeave: () => setHovered(null),
-    onFocus: (event: React.FocusEvent<HTMLAnchorElement>) => {
-      if (event.currentTarget.matches(":focus-visible")) setHovered(index);
-    },
-    onBlur: () => setHovered(null),
-  });
-
-  const itemLink = (item: (typeof ITEMS)[number], index: number) => (
-    <Link
-      href={item.href}
-      className={styles.link}
-      aria-current={index === activeIndex ? "page" : undefined}
-      ref={(node) => {
-        itemRefs.current[index] = node;
-      }}
-      {...hoverHandlers(index)}
-    >
-      <RollingLabel text={item.label} />
-      <Scribble drawn={shown === index} loop={index === CONTACT_INDEX} instant={!!reduceMotion} />
-    </Link>
-  );
+  // The page is still locked when a link is chosen, so a section on this page is scrolled to here.
+  const chooseMenuLink = (href: string) => {
+    lockPageScroll(false);
+    setMenuOpen(false);
+    const [path, hash] = href.split("#");
+    const target = hash && path === pathname ? document.getElementById(hash) : null;
+    if (target) scrollPageTo(target.getBoundingClientRect().top + window.scrollY);
+  };
 
   return (
-    <nav ref={barRef} className={styles.bar} aria-label="Primary">
-      <Link
-        ref={nameRef}
-        href="/"
-        className={styles.name}
-        aria-label={`${site.name}, home`}
-        onPointerEnter={() => setNameHovered(true)}
-        onPointerLeave={() => setNameHovered(false)}
-      >
-        <FoldingName folded={narrow || (scrolled && !nameHovered)} />
+    <nav className={styles.bar} aria-label="Primary">
+      <Link href="/" className={styles.name} data-surface="light" aria-label={`${site.name}, home`}>
+        {site.name}
       </Link>
 
       <ul className={styles.links}>
-        {LINKS.map((item, index) => (
-          <li key={item.href}>{itemLink(item, index)}</li>
+        {LINKS.map((link, index) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className={styles.link}
+              data-surface="light"
+              aria-current={index === activeIndex ? "page" : undefined}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setHovered(index);
+              }}
+              onPointerLeave={() => setHovered(null)}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(":focus-visible")) setHovered(index);
+              }}
+              onBlur={() => setHovered(null)}
+            >
+              <RollingLabel text={link.label} />
+              <Scribble drawn={shown === index} loop={index === CONTACT_INDEX} instant={!!reduceMotion} />
+            </Link>
+          </li>
         ))}
       </ul>
 
-      <div className={styles.contact}>{itemLink(CONTACT, CONTACT_INDEX)}</div>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={styles.menuButton}
+        data-surface="light"
+        data-open={menuOpen}
+        aria-expanded={menuOpen}
+        aria-controls="site-menu"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className={styles.menuLines} aria-hidden="true" />
+      </button>
 
-      {!reduceMotion && (
-        <motion.div
-          className={styles.pencil}
-          style={{ x: pencilX, y: pencilY }}
-          initial={false}
-          animate={{ opacity: pencilShown ? 1 : 0, scale: pencilShown ? 1 : 0.5 }}
-          transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-          aria-hidden="true"
-        >
-          <div className={styles.pencilTilt}>
-            <Pencil />
-          </div>
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {menuOpen && <MenuPanel activeIndex={activeIndex} onChoose={chooseMenuLink} />}
+      </AnimatePresence>
     </nav>
   );
 }

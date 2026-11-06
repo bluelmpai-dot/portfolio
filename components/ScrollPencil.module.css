@@ -8,7 +8,7 @@
     position: fixed;
     z-index: 60;
     /* Starts below the top bar, so the pencil never covers its links. */
-    top: 4rem;
+    top: 4.75rem;
     bottom: 0.75rem;
     right: 0.35rem;
     display: block;

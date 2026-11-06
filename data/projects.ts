@@ -38,6 +38,8 @@ export type Project = {
   featured: boolean;
   awards: string[];
   image?: ProjectImage;
+  /** A tall version for narrow frames, on its own palette, for artwork that crops badly from `image`. */
+  portrait?: { image: ProjectImage; palette: readonly [string, string] };
   gallery?: ProjectImage[];
   /** Frames for the case study showcase; defaults to the cover image plus the gallery. */
   showcase?: ShowcaseSlide[];
@@ -135,6 +137,16 @@ export const projects: Project[] = [
     palette: ["#ff8a7a", "#b9a4ff"],
     featured: true,
     awards: [],
+    portrait: {
+      image: {
+        src: "/work/tinto-story.png",
+        width: 787,
+        height: 1400,
+        alt: "Tinto poster: Every photo has a palette, with colours picked from a sunset illustration",
+        fit: "contain",
+      },
+      palette: ["#000000", "#000000"],
+    },
     image: {
       src: "/work/tinto/desktop/welcome.jpg",
       width: 2000,

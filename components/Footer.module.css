@@ -1,8 +1,24 @@
 /* The closing scene: the spinning totem beside the contact links, then the name cropped huge. */
+/* A rust scene: the shared colour tokens flip inside it, which also recolours the totem. */
 .footer {
+  --scallop: clamp(1rem, 2vw, 1.75rem);
+  --fg: var(--accent-contrast);
+  --fg-2: var(--accent-contrast);
+  --line: rgba(255, 255, 255, 0.4);
   position: relative;
   overflow: clip;
-  border-top: 1px solid var(--line);
+  padding-top: var(--scallop);
+  color: var(--fg);
+  background: var(--accent);
+}
+
+/* The paper above bites a scalloped edge into the top. */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--scallop);
+  background: radial-gradient(circle at 50% 0, var(--bg) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) 100% repeat-x;
 }
 
 /* ---------- Totem on the left, links on the right ---------- */
@@ -55,8 +71,8 @@
 
 .link:hover,
 .link:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: #141414;
+  border-color: #141414;
 }
 
 .link:active {
@@ -71,6 +87,7 @@
   gap: 0.4rem 0.75rem;
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
+  margin-top: 1.25rem;
   color: var(--fg-2);
   font-variant-numeric: tabular-nums;
 }
@@ -80,7 +97,7 @@
 }
 
 .top:hover {
-  color: var(--accent);
+  color: #141414;
 }
 
 /* ---------- The name, huge and cropped by the page edge ---------- */
@@ -92,7 +109,7 @@
   letter-spacing: -0.06em;
   text-align: center;
   white-space: nowrap;
-  color: var(--bg-sunk);
+  color: #fff;
   user-select: none;
 }
 
@@ -109,6 +126,33 @@
 
   .totem {
     height: 16rem;
+  }
+}
+
+/* ---------- A wave runs through the name's letters, lifting and brightening each in turn ---------- */
+.wordmarkLetter {
+  display: inline-block;
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmarkLetter {
+    animation: letter-wave 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.11s);
+  }
+}
+
+@keyframes letter-wave {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+
+  25% {
+    transform: translateY(-16%);
+    opacity: 0.85;
   }
 }
 

@@ -1,79 +1,78 @@
 .wrap {
+  --bar: #1d1d1f;
+  --bar-fg: #e9e6dc;
+  --bar-accent: #e8683f;
+  --bar-lilac: #b9a4ff;
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  /* Nearly solid so page text can't tangle with the links, in the shade of the page's paper. */
-  --bar-paper: var(--bg);
-  background: color-mix(in srgb, var(--bar-paper) 92%, transparent);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  /* See-through: only the name, links and button catch the pointer. */
+  pointer-events: none;
   transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
 }
 
-.wrap[data-paper="sunk"] {
-  --bar-paper: var(--bg-sunk);
+/* NavReveal says what's behind each piece; its colours follow. */
+.wrap [data-surface="light"] {
+  --nav-fg: #1d1d1f;
+  --nav-on-fg: #e9e6dc;
+  --nav-accent: #c44e25;
 }
 
-/* Steps aside (up and out, returning the same way) while the hero shows its own nav line. */
-.wrap[data-hidden="true"] {
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
+.wrap [data-surface="dark"],
+.wrap:has(.menu) [data-surface] {
+  --nav-fg: #fff;
+  --nav-on-fg: #1d1d1f;
+  --nav-accent: #fff;
+}
+
+.name,
+.link,
+.menuButton,
+.menu {
+  pointer-events: auto;
 }
 
 .bar {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  padding: 1rem clamp(1rem, 1.5vw, 1.5rem);
+  min-height: 4.25rem;
+  padding: 0.75rem clamp(1rem, 2vw, 2rem);
   font-size: 1rem;
   line-height: 1.25;
 }
 
-/* ---------- The name, folding down to its initials ---------- */
+/* ---------- The name ---------- */
 .name {
-  justify-self: start;
+  position: relative;
+  z-index: 2;
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.03em;
-  transition: color 150ms ease;
-}
-
-.nameWords {
-  display: inline-flex;
-  white-space: pre;
-}
-
-.nameTail {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
+  color: var(--nav-fg);
+  transition: color 200ms ease, scale 100ms ease-out;
 }
 
 .name:hover,
 .name:focus-visible {
-  color: var(--accent);
+  color: var(--nav-accent);
 }
 
 /* ---------- Links ---------- */
 .links {
   display: flex;
-  gap: 1.25rem;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.contact {
-  justify-self: end;
-}
-
 .link {
   position: relative;
   display: inline-block;
-  transition: scale 100ms ease-out;
+  color: var(--nav-fg);
+  transition: color 200ms ease, scale 100ms ease-out;
 }
 
 .link:active,
@@ -107,13 +106,13 @@
   translate: 0 -100%;
 }
 
-/* ---------- What the pencil draws ---------- */
+/* ---------- The drawn line, or Contact's loop ---------- */
 .underline,
 .loop {
   position: absolute;
   overflow: visible;
   pointer-events: none;
-  stroke: var(--accent);
+  stroke: var(--nav-accent);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -132,48 +131,161 @@
   stroke-width: 1.75;
 }
 
-/* ---------- The pencil: zero-sized, so its position is exactly the tip's ---------- */
-.pencil {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
+/* ---------- The menu button: two lines that cross into a close mark ---------- */
+.menuButton {
+  position: relative;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--nav-on-fg);
+  background: var(--nav-fg);
+  transition: color 200ms ease, background-color 200ms ease, scale 100ms ease-out;
 }
 
-.pencilTilt {
-  position: absolute;
-  bottom: 0;
-  left: -0.25rem;
-  width: 0.5rem;
-  height: 1.65rem;
-  transform-origin: 50% 100%;
-  rotate: 38deg;
+.menuButton:active {
+  scale: 0.92;
 }
 
-.pencilArt {
+.menuLines,
+.menuLines::before,
+.menuLines::after {
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 2px;
 }
 
-/* The name and four links must still fit a small phone. */
-@media (max-width: 480px) {
-  .bar {
-    gap: 0.75rem;
-    font-size: 0.875rem;
+.menuLines {
+  position: relative;
+}
+
+.menuLines::before,
+.menuLines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  background: currentColor;
+  transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1), rotate 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menuLines::before {
+  translate: 0 -3px;
+}
+
+.menuLines::after {
+  translate: 0 3px;
+}
+
+.menuButton[data-open="true"] .menuLines::before {
+  translate: 0 0;
+  rotate: 45deg;
+}
+
+.menuButton[data-open="true"] .menuLines::after {
+  translate: 0 0;
+  rotate: -45deg;
+}
+
+/* ---------- The full-screen menu ---------- */
+.menu {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow-y: auto;
+  padding: 5.5rem 1rem 2rem;
+  color: var(--bar-fg);
+  background: var(--bar);
+}
+
+.menuList {
+  display: grid;
+  gap: clamp(0.5rem, 3svh, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The words wander down the screen. */
+.menuItem:nth-child(1) {
+  justify-self: start;
+}
+
+.menuItem:nth-child(2) {
+  justify-self: end;
+}
+
+.menuItem:nth-child(3) {
+  justify-self: center;
+}
+
+.menuItem:nth-child(4) {
+  justify-self: end;
+}
+
+.menuLink {
+  display: block;
+  font-size: clamp(3.25rem, 17vw, 5.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.menuItem:nth-child(1) .menuLink {
+  color: var(--bar-lilac);
+}
+
+.menuItem:nth-child(3) .menuLink {
+  color: var(--bar-accent);
+}
+
+.menuItem:nth-child(4) .menuLink {
+  color: var(--bar-accent);
+}
+
+.menuLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
+
+/* ---------- Phones: only the menu button stays in the bar ---------- */
+@media (max-width: 760px) {
+  .name,
+  .links {
+    display: none;
   }
 
-  .links {
-    gap: 0.75rem;
+  .menuButton {
+    display: grid;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Desktop: the bar steps aside while the hero shows its own links ---------- */
+@media (min-width: 761px) {
+  .wrap[data-hidden="true"] {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  .wrap[data-hidden="true"] * {
+    pointer-events: none;
+  }
+
+  /* Never needed above this width, even mid-resize. */
+  .menu {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter {
+  .letter,
+  .menuLines::before,
+  .menuLines::after {
     transition: none;
   }
 

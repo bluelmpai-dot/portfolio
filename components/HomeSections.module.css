@@ -55,60 +55,91 @@
   }
 }
 
-/* The home page's closing ask: a "Say Hello" heading with a rust full stop, an invitation on
-   the left, the email large on the right, and the local time in the corner. */
+/* The closing ask: a big centred line, then the email and socials. */
 .hello {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  padding-block: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  justify-items: center;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: clamp(6rem, 12vw, 11rem) clamp(3rem, 5vw, 4rem);
+  text-align: center;
 }
 
-/* Sized like the other section headings (see .h2). */
+.lines {
+  width: 100%;
+}
+
 .title {
-  margin: 0;
-  font-size: clamp(2.25rem, 5.5vw, 4rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-
-/* A square full stop in rust, sitting on the baseline. */
-.stop {
+  position: relative;
   display: inline-block;
-  width: 0.16em;
-  height: 0.16em;
-  margin-left: 0.04em;
-  background: var(--accent);
-}
-
-.bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 2rem 4rem;
-}
-
-.invite {
-  max-width: 18em;
-  margin: 0;
-  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  font-size: clamp(3rem, 9vw, 8.5rem);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.keeping {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-weight: 400;
   letter-spacing: -0.03em;
-  text-wrap: balance;
+  color: var(--accent);
+}
+
+.keeping svg {
+  position: absolute;
+  inset: auto 0 -0.08em;
+  width: 100%;
+  height: 0.14em;
+  overflow: visible;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.avatar {
+  position: absolute;
+  top: 0;
+  left: -0.85em;
+  width: 0.95em;
+  overflow: hidden;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: #fff;
+  rotate: -8deg;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  scale: 1.18;
+}
+
+/* Scoped under .title so it outranks the doodle's own ink colour. */
+.title .sparkle {
+  position: absolute;
+  right: 0.1em;
+  bottom: 0.25em;
+  width: 0.5em;
+  height: 0.5em;
+  color: var(--accent);
 }
 
 .contact {
   display: grid;
-  justify-items: start;
-  gap: 0.6rem;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.invite {
+  color: var(--fg-2);
 }
 
 .email {
-  font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.4rem, 3.2vw, 2.75rem);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   transition: color 150ms ease;
 }
 
@@ -117,25 +148,15 @@
   color: var(--accent);
 }
 
-.email:active {
-  opacity: 0.7;
-}
-
 .socials {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--fg-2);
-}
-
-/* Pipes between the links, like a line of credits. */
-.socials li + li::before {
-  content: "|";
-  padding-inline: 0.75em;
-  color: var(--fg-3);
 }
 
 .socials a {
@@ -148,89 +169,20 @@
 }
 
 .place {
-  margin: 0;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-2);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  .bottom {
-    grid-template-columns: minmax(0, 1fr);
+  .avatar {
+    top: -1.05em;
+    left: 0;
   }
 
-  .email {
-    font-size: clamp(1.35rem, 7vw, 2rem);
-    word-break: break-all;
-  }
-}
-
-/* ---------- Scroll-linked touches ---------- */
-/* Each greeting word sits in a mask it rises out of; the rust stop pops in after them. */
-.word {
-  display: inline-block;
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  vertical-align: bottom;
-}
-
-.wordInner {
-  display: inline-block;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Scrolling nudges the whole loop sideways, on top of its own steady drift. */
-    .set {
-      animation: marquee-nudge linear both;
-      animation-timeline: view();
-    }
-
-    .wordInner {
-      animation: word-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 40%;
-    }
-
-    .word + .word .wordInner {
-      animation-range: entry 40% cover 48%;
-    }
-
-    .stop {
-      animation: stop-pop linear both;
-      animation-timeline: view();
-      animation-range: cover 38% cover 48%;
-    }
-  }
-}
-
-@keyframes marquee-nudge {
-  from {
-    transform: translateX(-12vw);
-  }
-  to {
-    transform: translateX(12vw);
-  }
-}
-
-@keyframes word-rise {
-  from {
-    transform: translateY(105%);
-  }
-}
-
-@keyframes stop-pop {
-  from {
-    transform: scale(0);
-  }
-  80% {
-    transform: scale(1.25);
-  }
-  to {
-    transform: scale(1);
+  .title .sparkle {
+    right: -0.2em;
   }
 }

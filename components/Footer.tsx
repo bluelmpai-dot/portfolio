@@ -1,7 +1,11 @@
+import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import { FooterTotem } from "./FooterTotem";
 import { LocalTime } from "./LocalTime";
+import { NameRule } from "./NameRule";
 import styles from "./Footer.module.css";
+
+const WORDMARK = "lwinminpaing";
 
 const contact = [
   { href: `mailto:${site.email}`, label: "Email" },
@@ -10,7 +14,7 @@ const contact = [
 
 /**
  * Closing scene: on the home page, the Inception totem spinning in text characters; then the
- * contact links, local time with a way back up, and the name set huge and cropped.
+ * contact links, local time with a way back up, and the name set huge and cropped, with a wave running through its letters.
  */
 export function Footer() {
   return (
@@ -19,8 +23,7 @@ export function Footer() {
       <div className={`container ${styles.row}`}>
         <FooterTotem />
 
-        {/* The "contact" links in the nav and hero land here. */}
-        <div id="contact" className={styles.columns}>
+        <div className={styles.columns}>
           <nav className={styles.group} aria-labelledby="footer-contact">
             <h2 id="footer-contact" className={styles.caption}>
               Contact
@@ -42,6 +45,8 @@ export function Footer() {
         </div>
       </div>
 
+      <NameRule />
+
       <p className={`container ${styles.credit}`}>
         <span>
           {site.location} <LocalTime timeZone={site.timeZone} />
@@ -53,7 +58,11 @@ export function Footer() {
       </p>
 
       <p className={styles.wordmark} aria-hidden="true">
-        lwinminpaing
+        {Array.from(WORDMARK).map((letter, i) => (
+          <span key={i} className={styles.wordmarkLetter} style={{ "--i": i } as CSSProperties}>
+            {letter}
+          </span>
+        ))}
       </p>
     </footer>
   );

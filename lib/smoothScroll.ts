@@ -21,3 +21,10 @@ export function scrollPageTo(top: number, { immediate = false }: { immediate?: b
   }
   window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
 }
+
+/** Holds the page still while something covers it, like the full-screen menu. */
+export function lockPageScroll(locked: boolean) {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+  if (locked) instance?.stop();
+  else instance?.start();
+}

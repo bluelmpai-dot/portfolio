@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/data/site";
 import { Sparkle } from "./Doodles";
 import { LocalTime } from "./LocalTime";
@@ -37,47 +41,55 @@ export function SkillsMarquee() {
 const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto");
 
 /**
- * The closing ask, just above the footer: a greeting with a rust full stop, an
- * invitation on the left, and the email set large on the right with the socials under it.
+ * The closing ask, just above the footer: a big centred line with its last word underlined by
+ * hand, between the avatar and a sparkle, then the email and the socials.
  */
 export function SayHello() {
+  const reduceMotion = useReducedMotion();
   return (
-    <section className={`container ${styles.hello}`} aria-labelledby="hello-title">
-      <Reveal>
+    <section id="contact" className={`container ${styles.hello}`} aria-labelledby="hello-title">
+      <Reveal className={styles.lines}>
         <h2 id="hello-title" className={styles.title}>
-          <span className={styles.word}>
-            <span className={styles.wordInner}>Say</span>
-          </span>{" "}
-          <span className={styles.word}>
-            <span className={styles.wordInner}>
-              Hello<span className={styles.stop} aria-hidden="true" />
-            </span>
+          <span className={styles.avatar} aria-hidden="true">
+            <Image src="/avatar.png" alt="" width={240} height={240} />
           </span>
+          Let&rsquo;s build
+          <br />
+          an idea worth
+          <br />
+          <span className={styles.keeping}>
+            <em>keeping</em>
+            <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+              <motion.path
+                d="M3 11C50 4 96 14 148 8S250 3 297 9"
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                initial={{ pathLength: reduceMotion ? 1 : 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                transition={{ delay: 0.3, duration: 0.8, ease: "easeInOut" }}
+              />
+            </svg>
+          </span>
+          <Sparkle className={styles.sparkle} />
         </h2>
       </Reveal>
 
-      <div className={styles.bottom}>
-        <Reveal delay={0.08}>
-          <p className={styles.invite}>
-            Have a project in mind? Feel free to reach out — I&rsquo;d be glad to help bring your idea to life.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.14} className={styles.contact}>
-          <a href={`mailto:${site.email}`} className={styles.email}>
-            {site.email}
-          </a>
-          <ul className={styles.socials}>
-            {SOCIALS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noreferrer">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
+      <Reveal delay={0.08} className={styles.contact}>
+        <p className={styles.invite}>Your next logo, brand or screen can start here.</p>
+        <a href={`mailto:${site.email}`} className={styles.email}>
+          {site.email}
+        </a>
+        <ul className={styles.socials}>
+          {SOCIALS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noreferrer">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
       <p className={styles.place}>
         {site.location} · <LocalTime timeZone={site.timeZone} />
