@@ -74,10 +74,10 @@ export function ScrollPencil() {
               </pattern>
             </defs>
             <g stroke="#1d1d1f" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
-              <rect x="6" y="3" width="16" height="10" rx="4" fill="#fff" />
-              <path d="M6 13h16v52H6Z" fill="#fff" />
+              <rect x="6" y="3" width="16" height="10" rx="4" fill="#e9e6dc" />
+              <path d="M6 13h16v52H6Z" fill="#e9e6dc" />
               <path d="M6 13h16v52H6Z" fill={`url(#${dotsId})`} />
-              <path d="M6 65h16L14 88Z" fill="#fff" />
+              <path d="M6 65h16L14 88Z" fill="#e9e6dc" />
               <path d="M11.3 80.4h5.4L14 88Z" fill="#1d1d1f" stroke="none" />
             </g>
           </svg>

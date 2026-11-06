@@ -1,15 +1,15 @@
 /* The closing scene: the spinning totem beside the services, then the name cropped huge. */
-/* A rust scene in either theme: the shared colour tokens flip inside it, which also recolours the totem. */
+/* The loud scene, in either theme: the shared colour tokens flip inside it, which also recolours the totem. */
 .footer {
   --scallop: clamp(1rem, 2vw, 1.75rem);
-  --fg: #fff;
-  --fg-2: #fff;
-  --line: rgba(255, 255, 255, 0.4);
+  --fg: var(--quiet-dark);
+  --fg-2: var(--quiet-dark);
+  --line: rgba(29, 29, 31, 0.3);
   position: relative;
   overflow: clip;
   padding-top: var(--scallop);
   color: var(--fg);
-  background: var(--rust);
+  background: var(--loud);
 }
 
 /* The paper above bites a scalloped edge into the top. */
@@ -85,7 +85,7 @@
 }
 
 .top:hover {
-  color: #141414;
+  text-decoration: underline;
 }
 
 /* ---------- The name, huge and cropped by the page edge ---------- */
@@ -97,7 +97,7 @@
   letter-spacing: -0.06em;
   text-align: center;
   white-space: nowrap;
-  color: #fff;
+  color: var(--fg);
   user-select: none;
 }
 

@@ -46,7 +46,7 @@
 .skill .sparkle {
   width: 0.45em;
   height: 0.45em;
-  color: var(--accent);
+  color: var(--fg-3);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,11 +105,13 @@
   overflow: hidden;
   border: 2px solid var(--fg);
   border-radius: 50%;
-  background: #fff;
+  background: var(--quiet-light);
+  isolation: isolate;
   rotate: -8deg;
 }
 
 .avatar img {
+  mix-blend-mode: multiply;
   display: block;
   width: 100%;
   height: auto;

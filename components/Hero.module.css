@@ -2,9 +2,9 @@
    canvas reads them). */
 .hero {
   --paper: #e9e6dc;
-  --ink: #141414;
+  --ink: #1d1d1f;
   --fg: var(--ink);
-  --fg-2: rgba(20, 20, 20, 0.62);
+  --fg-2: rgba(29, 29, 31, 0.62);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -16,10 +16,10 @@
   background: var(--paper);
 }
 
-/* Dark paper, darker ink: the avatar stays a print rather than turning into a negative. */
+/* The two quiet colours swap: the print turns into its own negative. */
 :global([data-theme="dark"]) .hero {
-  --paper: #45413a;
-  --ink: #0c0b0a;
+  --paper: #1d1d1f;
+  --ink: #e9e6dc;
   --fg: #e9e6dc;
   --fg-2: rgba(233, 230, 220, 0.72);
 }

@@ -1,8 +1,6 @@
 .wrap {
-  --bar: #1d1d1f;
-  --bar-fg: #e9e6dc;
-  --bar-accent: #e8683f;
-  --bar-lilac: #b9a4ff;
+  --bar: var(--quiet-dark);
+  --bar-fg: var(--quiet-light);
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -13,16 +11,14 @@
 
 /* NavReveal says what's behind each piece; its colours follow. */
 .wrap [data-surface="light"] {
-  --nav-fg: #1d1d1f;
-  --nav-on-fg: #e9e6dc;
-  --nav-accent: #c44e25;
+  --nav-fg: var(--quiet-dark);
+  --nav-on-fg: var(--quiet-light);
 }
 
 .wrap [data-surface="dark"],
 .wrap:has(.menu) [data-surface] {
-  --nav-fg: #fff;
-  --nav-on-fg: #1d1d1f;
-  --nav-accent: #fff;
+  --nav-fg: var(--quiet-light);
+  --nav-on-fg: var(--quiet-dark);
 }
 
 .name,
@@ -52,12 +48,12 @@
   font-weight: 500;
   letter-spacing: -0.03em;
   color: var(--nav-fg);
-  transition: color 200ms ease, scale 100ms ease-out;
+  transition: color 200ms ease, opacity 150ms ease, scale 100ms ease-out;
 }
 
 .name:hover,
 .name:focus-visible {
-  color: var(--nav-accent);
+  opacity: 0.6;
 }
 
 /* ---------- Links ---------- */
@@ -114,7 +110,7 @@
   position: absolute;
   overflow: visible;
   pointer-events: none;
-  stroke: var(--nav-accent);
+  stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -140,7 +136,7 @@
 
 .barTheme:hover,
 .barTheme:focus-visible {
-  color: var(--nav-accent);
+  opacity: 0.6;
 }
 
 /* ---------- The menu button: two lines that cross into a close mark ---------- */
@@ -246,18 +242,6 @@
   letter-spacing: -0.045em;
 }
 
-.menuItem:nth-child(1) .menuLink {
-  color: var(--bar-lilac);
-}
-
-.menuItem:nth-child(3) .menuLink {
-  color: var(--bar-accent);
-}
-
-.menuItem:nth-child(4) .menuLink {
-  color: var(--bar-accent);
-}
-
 .menuTheme {
   min-height: 2.75rem;
   margin-top: clamp(1rem, 4svh, 2.5rem);
@@ -266,6 +250,7 @@
 }
 
 .menuLink[aria-current="page"] {
+  color: var(--loud);
   text-decoration: underline;
   text-decoration-thickness: 0.04em;
   text-underline-offset: 0.12em;

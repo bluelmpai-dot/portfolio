@@ -3,8 +3,8 @@
 
 export type SurfaceTone = "light" | "dark";
 
-/** Above this luminance ink reads best; rust (about 0.18) stays on the white-text side. */
-const LIGHT_SURFACE_LUMINANCE = 0.3;
+/** Where the dark quiet colour starts to out-contrast the light one. The loud orange lands above it. */
+const LIGHT_SURFACE_LUMINANCE = 0.18;
 /** Anything more see-through than this doesn't decide the tone: what's behind it does. */
 const MIN_OPAQUE_ALPHA = 0.5;
 /** Images are read from a tiny copy: enough to know the tone of an area. */

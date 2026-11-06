@@ -25,7 +25,7 @@
 }
 
 .steps li::marker {
-  color: var(--accent);
+  color: var(--fg-2);
   font-weight: 600;
 }
 

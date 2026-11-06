@@ -1,15 +1,9 @@
 .about {
-  --paper: var(--bg-sunk);
-  --bubble-bg: #1d1d1f;
-  --bubble-fg: #ffffff;
+  --bubble-bg: var(--fg);
+  --bubble-fg: var(--bg);
   overflow: hidden;
   padding-block: clamp(5rem, 10vw, 8rem);
-  background: var(--bg-sunk);
-}
-
-:global([data-theme="dark"]) .about {
-  --bubble-bg: #e9e6dc;
-  --bubble-fg: #1d1d1f;
+  background: var(--bg);
 }
 
 /* ---------- Top: heading and facts ---------- */
@@ -57,7 +51,7 @@
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: var(--emboss);
+  color: var(--tint);
   user-select: none;
 }
 
@@ -84,11 +78,23 @@
   mix-blend-mode: multiply;
 }
 
-/* Multiply would sink the ink into dark paper, so the drawing becomes a white sticker, as on Home. */
+/* Multiply would sink the ink into dark paper, so the drawing sits on a light disc, as on Home. */
+:global([data-theme="dark"]) .face {
+  isolation: isolate;
+}
+
+/* Past the disc there's nothing to multiply against, so the drawing's white corners are clipped. */
 :global([data-theme="dark"]) .avatar {
   border-radius: 50%;
-  background: #fff;
-  mix-blend-mode: normal;
+}
+
+:global([data-theme="dark"]) .face::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--quiet-light);
 }
 
 /* A black speech box pointing at the face. */
@@ -174,7 +180,7 @@
   line-height: 1.1;
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--fg);
 }
 
 /* ---------- Smaller screens ---------- */

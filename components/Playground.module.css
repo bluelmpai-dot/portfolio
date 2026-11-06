@@ -5,7 +5,7 @@
   gap: clamp(1.5rem, 3vw, 3rem);
   min-height: 100svh;
   padding: 0 clamp(1rem, 2vw, 1.75rem) clamp(3rem, 6vw, 5rem);
-  background: var(--bg-sunk);
+  background: var(--bg);
 }
 
 /* ---------- Side: the count and intro ---------- */
@@ -27,7 +27,7 @@
   font-weight: 700;
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: var(--emboss);
+  color: var(--tint);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -90,8 +90,8 @@
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  color: #1d1d1f;
-  background: rgba(255, 255, 255, 0.78);
+  color: var(--quiet-dark);
+  background: rgba(233, 230, 220, 0.8);
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   opacity: 0;
@@ -132,7 +132,7 @@
   .label {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: #fff;
+    background: var(--quiet-light);
   }
 }
 

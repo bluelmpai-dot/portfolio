@@ -1,5 +1,5 @@
 .wrap {
-  --ink: #1d1d1f;
+  --ink: var(--quiet-dark);
   position: relative;
   width: var(--sticker-size, clamp(11rem, 33vw, 30rem));
   aspect-ratio: 1;
@@ -16,18 +16,20 @@
   background-size: 8px 8px;
 }
 
-/* The drawing is ink on white, so the sticker stays white. */
+/* The drawing is ink on the light quiet colour in either theme. */
 .sticker {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: #fff;
+  background: var(--quiet-light);
+  isolation: isolate;
   border: 3px solid var(--ink);
 }
 
 .image {
   object-fit: contain;
+  mix-blend-mode: multiply;
   transform: scale(1.16);
   -webkit-user-drag: none;
 }

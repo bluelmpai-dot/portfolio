@@ -97,7 +97,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 0.75rem;
-  background: var(--bg-sunk);
+  background: var(--tint);
   box-shadow: 0 0 0 1px var(--line);
 }
 
@@ -156,7 +156,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 0.4rem;
-  background: var(--bg-sunk);
+  background: var(--tint);
   cursor: pointer;
   opacity: 0.45;
   outline: 2px solid transparent;
