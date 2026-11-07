@@ -13,15 +13,6 @@
   padding: 5.5rem var(--gutter) 4.5rem;
 }
 
-/* In the strip between the top bar and the stage, so it shows whichever project is open. */
-.all {
-  position: absolute;
-  z-index: 1;
-  top: 3.85rem;
-  right: var(--gutter);
-  font-size: 0.875rem;
-}
-
 .list {
   display: flex;
   gap: var(--gap);

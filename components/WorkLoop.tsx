@@ -23,10 +23,6 @@ export function WorkLoop() {
   return (
     <section ref={ref} id="work" data-panel="Work" className={styles.work} style={{ "--count": projects.length } as React.CSSProperties} aria-label="Selected work">
       <div className={styles.pin}>
-        {/* Outside the project links: an anchor can't sit inside another. */}
-        <Link href="/work" className={`text-link ${styles.all}`}>
-          All projects ›
-        </Link>
         <ol className={styles.list}>
           {projects.map((project, index) => (
             <li key={project.slug} className={styles.item} data-active={index === active}>

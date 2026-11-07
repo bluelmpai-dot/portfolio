@@ -35,7 +35,7 @@
   --hover-tint-strong: rgba(0, 0, 0, 0.08);
   --track: rgba(0, 0, 0, 0.06);
   --popover: rgba(255, 255, 255, 0.88);
-  --word-tint: rgba(0, 0, 0, 0.045);
+  --pattern: rgba(0, 0, 0, 0.09);
   --wash: rgba(0, 113, 227, 0.1);
   --tile-edge: rgba(0, 0, 0, 0.08);
 
@@ -68,7 +68,7 @@
   --hover-tint-strong: rgba(255, 255, 255, 0.12);
   --track: rgba(255, 255, 255, 0.1);
   --popover: rgba(29, 29, 31, 0.88);
-  --word-tint: rgba(255, 255, 255, 0.05);
+  --pattern: rgba(255, 255, 255, 0.1);
   --wash: rgba(0, 113, 227, 0.22);
   --tile-edge: rgba(255, 255, 255, 0.1);
 }
@@ -305,6 +305,9 @@ img {
   width: max-content;
   height: 100svh;
   overflow: visible;
+  /* A fine, faint dot grid behind the panels, so the open space isn't bare. */
+  background-image: radial-gradient(circle, var(--pattern) 1px, transparent 1.25px);
+  background-size: 22px 22px;
 }
 
 [data-scroll-axis="x"] {
