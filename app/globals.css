@@ -1,7 +1,7 @@
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
-  /* Apple's light palette: white pages, light grey panels, near-black text, and one blue. */
+  /* Apple's light palette (dark mode below): white pages, light grey panels, near-black text, and one blue. */
   --black: #000000;
   --graphite: #1d1d1f;
   --white: #f5f5f7;
@@ -30,6 +30,16 @@
   --glass-edge: rgba(0, 0, 0, 0.08);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.14);
+  /* Small fills that follow the theme: hovers, a control's track, a menu, the faint background words and glows. */
+  --hover-tint: rgba(0, 0, 0, 0.05);
+  --hover-tint-strong: rgba(0, 0, 0, 0.08);
+  --track: rgba(0, 0, 0, 0.06);
+  --popover: rgba(255, 255, 255, 0.88);
+  --word-tint: rgba(0, 0, 0, 0.045);
+  --wash: rgba(0, 113, 227, 0.1);
+  --tile-edge: rgba(0, 0, 0, 0.08);
+  /* The dithered face on the hero (hex: the canvas reads it). */
+  --hero-ink: #1d1d1f;
 
   --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -38,6 +48,33 @@
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 90rem;
   --radius: 1.75rem;
+}
+
+/* ---------- Dark mode: Apple's dark palette, chosen with the switch in the top bar ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --blue-text: #2997ff;
+  --bg: #000000;
+  --fg: var(--white);
+  --fg-2: #a1a1a6;
+  --fg-3: #86868b;
+  --line: rgba(255, 255, 255, 0.14);
+  --surface: var(--graphite);
+  --card: #2c2c2e;
+  --tint: rgba(255, 255, 255, 0.06);
+  --glass: rgba(29, 29, 31, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --hover-tint: rgba(255, 255, 255, 0.08);
+  --hover-tint-strong: rgba(255, 255, 255, 0.12);
+  --track: rgba(255, 255, 255, 0.1);
+  --popover: rgba(29, 29, 31, 0.88);
+  --word-tint: rgba(255, 255, 255, 0.05);
+  --wash: rgba(0, 113, 227, 0.22);
+  --tile-edge: rgba(255, 255, 255, 0.1);
+  /* Soft graphite, so the face is a quiet texture on black rather than a glaring negative. */
+  --hero-ink: #3a3a3e;
 }
 
 @media (prefers-contrast: more) {

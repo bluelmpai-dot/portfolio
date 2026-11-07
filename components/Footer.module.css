@@ -76,11 +76,58 @@
   display: none;
 }
 
+/* ---------- The closing ask, shown only in the tall closing column ---------- */
+.signoff {
+  display: none;
+}
+
+.avatar {
+  display: block;
+  width: 4.5rem;
+  overflow: hidden;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: #ffffff;
+  rotate: -6deg;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  scale: 1.18;
+  mix-blend-mode: multiply;
+}
+
+.ask {
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.ask em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.askActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
 /* ---------- As the last panel of a sideways page: a slim closing column, its text at the foot ---------- */
 :global(:root:has([data-scroll-axis="x"])) .footer {
   flex: none;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: space-between;
   width: min(100vw, 30rem);
   height: 100svh;
   border-top: 0;
@@ -91,6 +138,18 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* The closing ask fills the top of the column, centred in the space above the links. */
+:global(:root:has([data-scroll-axis="x"])) .signoff {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  flex: 1;
+  max-width: 22rem;
+  padding: 5rem var(--gutter) 0;
+  font-size: 0.9375rem;
+}
+
 /* Clear of the scroll handle and its section label along the bottom edge. */
 :global(:root:has([data-scroll-axis="x"])) .inner {
   padding-bottom: 3.5rem;
@@ -98,6 +157,28 @@
 
 :global(:root:has([data-scroll-axis="x"])) .brand {
   grid-column: 1 / -1;
+}
+
+/* On a short screen the column must still fit: the avatar and the repeated name go, spacing tightens. */
+@media (max-height: 760px) {
+  :global(:root:has([data-scroll-axis="x"])) .avatar,
+  :global(:root:has([data-scroll-axis="x"])) .brand {
+    display: none;
+  }
+
+  :global(:root:has([data-scroll-axis="x"])) .signoff {
+    gap: 0.6rem;
+    padding-top: 4.5rem;
+  }
+
+  :global(:root:has([data-scroll-axis="x"])) .ask {
+    font-size: 1.6rem;
+  }
+
+  :global(:root:has([data-scroll-axis="x"])) .inner {
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+  }
 }
 
 :global(:root:has([data-scroll-axis="x"])) .backUp {

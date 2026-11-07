@@ -1,6 +1,6 @@
 import { Backdrop } from "@/components/Backdrop";
 import { Hero } from "@/components/Hero";
-import { SayHello, SkillsMarquee } from "@/components/HomeSections";
+import { SkillsMarquee } from "@/components/HomeSections";
 import { Intro } from "@/components/Intro";
 import { Recognition } from "@/components/Recognition";
 import { WorkLoop } from "@/components/WorkLoop";
@@ -14,7 +14,6 @@ export default function HomePage() {
       <Intro />
       <WorkLoop />
       <SkillsMarquee />
-      <SayHello />
     </div>
   );
 }

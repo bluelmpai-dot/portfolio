@@ -122,7 +122,7 @@
   padding: 0.35rem;
   list-style: none;
   border-radius: 1.1rem;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--popover);
   box-shadow: 0 0 0 1px var(--glass-edge), 0 18px 50px -12px rgba(0, 0, 0, 0.25);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
@@ -149,12 +149,12 @@
 
 @media (hover: hover) {
   .listItem:hover {
-    background: rgba(0, 0, 0, 0.05);
+    background: var(--hover-tint);
   }
 }
 
 .listItem[aria-current="true"] {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--hover-tint-strong);
 }
 
 .swatch {
@@ -179,13 +179,8 @@
   }
 }
 
-/* ---------- Phones: header stacked; the pill floats at the foot ---------- */
-@media (max-width: 760px) {
-  .header {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Floating at the foot of the screen, clear of the name and menu button in the top bar. */
+/* ---------- Narrower windows and phones: the pill floats at the foot, clear of the top bar's links ---------- */
+@media (max-width: 1100px) {
   .pill {
     top: auto;
     bottom: max(1rem, env(safe-area-inset-bottom));
@@ -201,5 +196,12 @@
     top: auto;
     bottom: calc(100% + 0.5rem);
     transform-origin: 50% 100%;
+  }
+}
+
+/* ---------- Phones: header stacked ---------- */
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

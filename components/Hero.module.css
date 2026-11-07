@@ -1,10 +1,8 @@
 /* Paper and ink, like a 1-bit print. --ink / --paper also colour the dithered avatar (hex only: the
    canvas reads them). */
 .hero {
-  --paper: #ffffff;
-  --ink: #1d1d1f;
-  --fg: var(--ink);
-  --fg-2: #6e6e73;
+  --paper: var(--bg);
+  --ink: var(--hero-ink);
   position: relative;
   isolation: isolate;
   min-height: 100vh;

@@ -6,7 +6,9 @@ import { Footer } from "@/components/Footer";
 import { FooterGate } from "@/components/FooterGate";
 import { ScrollHandle } from "@/components/ScrollHandle";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ThemeSync } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,12 +24,16 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   themeColor: "#ffffff",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The script sets the theme on <html> before React arrives, which React would otherwise flag.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
@@ -39,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </FooterGate>
         <SmoothScroll />
         <ScrollHandle />
+        <ThemeSync />
         <CursorTag />
       </body>
     </html>

@@ -23,9 +23,28 @@
 
 .name,
 .link,
+.theme,
 .menuButton,
 .menu {
   pointer-events: auto;
+}
+
+/* The light/dark switch: a small icon after the links (beside the menu button on phones). */
+.theme {
+  position: relative;
+  z-index: 2;
+  margin-left: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0.4rem;
+  border-radius: 50%;
+  font-size: 1rem;
+  color: var(--nav-fg);
+  transition: color 200ms ease, background-color 150ms ease, scale 100ms ease-out;
+}
+
+@media (hover: hover) {
+  .theme:hover {
+    background: var(--hover-tint);
+  }
 }
 
 .bar {
@@ -105,11 +124,12 @@
 }
 
 /* ---------- Links ---------- */
+/* Packed to the right, beside the theme switch, whatever else shares the bar. */
 .links {
   display: flex;
   align-items: center;
   gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -299,6 +319,10 @@
 
   .menuButton {
     display: grid;
+    margin-left: 0.5rem;
+  }
+
+  .theme {
     margin-left: auto;
   }
 

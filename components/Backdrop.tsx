@@ -12,7 +12,6 @@ type Spot = { panel: string; at: number; y: number; text?: string };
 const WORDS: Spot[] = [
   { text: "hello", panel: "Who I am", at: 0, y: 0.74 },
   { text: "selected work", panel: "Work", at: 0, y: 0.2 },
-  { text: "together", panel: "Contact", at: 1, y: 0.5 },
 ];
 
 /** Soft sage light, far behind everything. */
@@ -21,7 +20,6 @@ const WASHES: Spot[] = [
   { panel: "Who I am", at: 0.35, y: 0.95 },
   { panel: "Work", at: 0.05, y: 0.15 },
   { panel: "Skills", at: 0.5, y: 0.9 },
-  { panel: "Contact", at: 0.8, y: 0.15 },
 ];
 
 /** How far behind the page each layer lags: 0 moves with it, 1 stands still. */

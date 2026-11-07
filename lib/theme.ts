@@ -1,0 +1,64 @@
+// The light/dark choice: the visitor's saved pick, otherwise their device's setting.
+
+export type Theme = "light" | "dark";
+
+const STORAGE_KEY = "theme";
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+/** The browser bar matches the page: white in light mode, black in dark. */
+const BROWSER_BAR_COLOURS: Record<Theme, string> = { light: "#ffffff", dark: "#000000" };
+
+/** Runs before the first paint, so a dark-mode visitor never sees a flash of light. */
+export const THEME_INIT_SCRIPT = `(function(){var t;try{t=localStorage.getItem("${STORAGE_KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("${DARK_QUERY}").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+
+const listeners = new Set<() => void>();
+
+export function subscribeToTheme(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function currentTheme(): Theme {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+function savedTheme(): Theme | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === "light" || saved === "dark" ? saved : null;
+  } catch {
+    // Storage can be blocked (private windows, strict settings): the device's setting decides.
+    return null;
+  }
+}
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  syncBrowserBar();
+  listeners.forEach((listener) => listener());
+}
+
+export function syncBrowserBar() {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BROWSER_BAR_COLOURS[currentTheme()]);
+}
+
+/** The visitor's own pick, remembered for next time where the browser allows it. */
+export function chooseTheme(theme: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Can't be remembered, but it still applies for this visit.
+  }
+  applyTheme(theme);
+}
+
+/** Follows the device's setting while the visitor hasn't picked one themselves. */
+export function followDeviceTheme() {
+  const query = window.matchMedia(DARK_QUERY);
+  const onChange = () => {
+    if (!savedTheme()) applyTheme(query.matches ? "dark" : "light");
+  };
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}

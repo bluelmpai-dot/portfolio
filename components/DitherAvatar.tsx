@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { subscribeToTheme } from "@/lib/theme";
 import { dither, type Rgb } from "@/lib/dither";
 
 /** Target on-screen size (CSS px) of one dither cell, so pixels stay chunky at any width. */
@@ -334,7 +335,14 @@ export function DitherAvatar({ className }: { className?: string }) {
 
     if (!reduceMotion) window.addEventListener("pointermove", onPointerMove, { passive: true });
 
+    // A switch between light and dark reprints the face in the new ink and paper.
+    const stopWatchingTheme = subscribeToTheme(() => {
+      readColours();
+      if (shape) render();
+    });
+
     return () => {
+      stopWatchingTheme();
       // An image still loading must not start a second drawing loop once this one has gone.
       image.onload = null;
       cancelAnimationFrame(frame);

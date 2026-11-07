@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { lockPageScroll, pagePositionOf, scrollPageTo } from "@/lib/smoothScroll";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -201,6 +202,8 @@ export function NavBar() {
           </li>
         ))}
       </ul>
+
+      <ThemeToggle className={styles.theme} data-surface="light" />
 
       <button
         ref={buttonRef}
