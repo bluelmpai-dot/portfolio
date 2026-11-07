@@ -78,6 +78,12 @@
   mix-blend-mode: multiply;
 }
 
+/* On black, multiply would hide the ink too: inverted, it draws in white lines, and screen drops the black. */
+:global(:root[data-theme="dark"]) .avatar {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
 /* A black speech box pointing at the face. */
 .bubble {
   position: absolute;

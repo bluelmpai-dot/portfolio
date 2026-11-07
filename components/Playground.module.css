@@ -1,6 +1,9 @@
 /* The desk: a full screen of the page, with prints tossed across it. */
 .desk {
   position: relative;
+  /* Its own stacking layer: the prints and the intro (z-index up to 10000) sort among themselves
+     and never rise above the top bar or the phone menu. */
+  isolation: isolate;
   min-height: 100svh;
   overflow: clip;
   touch-action: pan-y;
