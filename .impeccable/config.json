@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/About.module.css"
+        ],
+        "createdAt": "2026-11-03T11:11:18.939Z",
+        "reason": "Claude: L116 is the CSS border-triangle that draws the speech-bubble pointer (::after with transparent top/bottom borders), not a side-tab accent on a card"
+      }
+    ]
+  }
+}
