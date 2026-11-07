@@ -38,8 +38,6 @@
   --word-tint: rgba(0, 0, 0, 0.045);
   --wash: rgba(0, 113, 227, 0.1);
   --tile-edge: rgba(0, 0, 0, 0.08);
-  /* The dithered face on the hero (hex: the canvas reads it). */
-  --hero-ink: #1d1d1f;
 
   --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -73,8 +71,6 @@
   --word-tint: rgba(255, 255, 255, 0.05);
   --wash: rgba(0, 113, 227, 0.22);
   --tile-edge: rgba(255, 255, 255, 0.1);
-  /* Soft graphite, so the face is a quiet texture on black rather than a glaring negative. */
-  --hero-ink: #3a3a3e;
 }
 
 @media (prefers-contrast: more) {

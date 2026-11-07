@@ -1,8 +1,12 @@
-/* Paper and ink, like a 1-bit print. --ink / --paper also colour the dithered avatar (hex only: the
+/* Paper and ink, like a 1-bit print, the same in both themes: in dark mode the white face and its
+   tags stand out on the black page. --ink / --paper also colour the dithered avatar (hex only: the
    canvas reads them). */
 .hero {
-  --paper: var(--bg);
-  --ink: var(--hero-ink);
+  --paper: #ffffff;
+  --ink: #1d1d1f;
+  --fg: var(--ink);
+  --fg-2: #6e6e73;
+  --accent: #0066cc;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
