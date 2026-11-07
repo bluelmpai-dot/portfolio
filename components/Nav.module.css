@@ -129,7 +129,8 @@
 .links {
   display: flex;
   align-items: center;
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  /* The links' own padding now makes most of the space between them. */
+  gap: clamp(0.25rem, 1.2vw, 1.25rem);
   margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
@@ -137,9 +138,22 @@
 
 .link {
   position: relative;
+  isolation: isolate;
   display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
   color: var(--nav-fg);
-  transition: color 200ms ease, scale 100ms ease-out;
+  transition: color 200ms ease, opacity 150ms ease, scale 100ms ease-out;
+}
+
+/* The links you're not on sit back a little; the current one and the hovered one come forward. */
+.link:not([aria-current="page"]) {
+  opacity: 0.72;
+}
+
+.link:hover,
+.link:focus-visible {
+  opacity: 1;
 }
 
 .link:active,
@@ -147,55 +161,14 @@
   scale: 0.96;
 }
 
-/* Each letter rolls up in turn; a copy waits underneath to take its place. */
-.roll {
-  display: inline-flex;
-  overflow: hidden;
-}
-
-.letter {
-  position: relative;
-  display: inline-block;
-  white-space: pre;
-  transition: translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--i) * 18ms);
-}
-
-.letter::after {
-  content: attr(data-letter);
+/* A soft pill behind the label: it glides from link to link and rests on the current page. */
+.pill {
   position: absolute;
-  top: 100%;
-  left: 0;
-}
-
-.link:hover .letter,
-.link:focus-visible .letter {
-  translate: 0 -100%;
-}
-
-/* ---------- The drawn line, or Contact's loop ---------- */
-.underline,
-.loop {
-  position: absolute;
-  overflow: visible;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
   pointer-events: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.underline {
-  inset: auto 0 -0.4rem;
-  width: 100%;
-  height: 0.5rem;
-  stroke-width: 2;
-}
-
-.loop {
-  inset: -0.45rem -0.7rem;
-  width: calc(100% + 1.4rem);
-  height: calc(100% + 0.9rem);
-  stroke-width: 1.75;
 }
 
 /* ---------- The menu button: two lines that cross into a close mark ---------- */
@@ -354,14 +327,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter,
   .menuLines::before,
   .menuLines::after {
     transition: none;
-  }
-
-  .link:hover .letter,
-  .link:focus-visible .letter {
-    translate: none;
   }
 }

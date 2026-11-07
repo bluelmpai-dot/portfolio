@@ -15,56 +15,18 @@ const LINKS = [
   { href: "/about", label: "About", activePrefix: "/about" },
   { href: "/contact", label: "Contact", activePrefix: "/contact" },
 ];
-const CONTACT_INDEX = LINKS.length - 1;
 /** The phone menu leads with Home: there the bar has only the name, and a menu should cover every page. */
 const MENU_LINKS = [{ href: "/", label: "Home", activePrefix: "" }, ...LINKS];
 
 /** Above this width the links sit in the bar; below it they live in the full-screen menu. */
 const MENU_QUERY = "(max-width: 760px)";
-/** How long a hover's line takes to draw. */
-const DRAW_SECONDS = 0.42;
+/** The hover pill glides between links on a critically damped spring: quick, no overshoot. */
+const PILL_SPRING = { type: "spring", bounce: 0, duration: 0.35 } as const;
 /** The menu opens as a circle growing from the button, and its links follow one after another. */
 const MENU_OPEN_SECONDS = 0.6;
 const MENU_LINK_STAGGER_SECONDS = 0.06;
 const MENU_EASE = [0.2, 0.8, 0.2, 1] as const;
 const CIRCLE_ORIGIN = "calc(100% - 2.375rem) 2.125rem";
-
-/** Each letter of a link rolls up in turn, replaced by its copy waiting underneath. */
-function RollingLabel({ text }: { text: string }) {
-  return (
-    <>
-      <span className="visually-hidden">{text}</span>
-      <span className={styles.roll} aria-hidden="true">
-        {Array.from(text).map((letter, i) => (
-          <span key={`${letter}-${i}`} className={styles.letter} style={{ "--i": i } as React.CSSProperties} data-letter={letter}>
-            {letter}
-          </span>
-        ))}
-      </span>
-    </>
-  );
-}
-
-/** A wobbly line or, for Contact, a loose loop, drawn by hand. */
-function Scribble({ drawn, loop, instant }: { drawn: boolean; loop: boolean; instant: boolean }) {
-  const transition = instant
-    ? { duration: 0 }
-    : drawn
-      ? { duration: DRAW_SECONDS, ease: "easeInOut" as const }
-      : { duration: 0.2, ease: "easeOut" as const };
-  return (
-    <svg className={loop ? styles.loop : styles.underline} viewBox={loop ? "0 0 100 40" : "0 0 100 8"} preserveAspectRatio="none" aria-hidden="true">
-      <motion.path
-        d={loop ? "M8 24C6 10 34 3 58 4C82 5 97 12 95 22C93 33 66 38 42 37C20 36 3 30 7 18C9 12 18 8 30 6" : "M1 5C14 2 27 7 41 4S68 2 82 5S95 5 99 3"}
-        fill="none"
-        vectorEffect="non-scaling-stroke"
-        initial={false}
-        animate={{ pathLength: drawn ? 1 : 0, opacity: drawn ? 1 : 0 }}
-        transition={{ pathLength: transition, opacity: { duration: 0.08, delay: drawn ? 0 : 0.16 } }}
-      />
-    </svg>
-  );
-}
 
 /** The links, huge and staggered across a full screen of dark paper. */
 function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (href: string) => void }) {
@@ -113,8 +75,9 @@ function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (
 }
 
 /**
- * The top bar: the name on the left, the links on the right, with rolling letters and a drawn line
- * on hover. On phones the links move into a full-screen menu behind a round button.
+ * The top bar: the name on the left, the links on the right. A soft pill glides to the link under the
+ * pointer and rests on the current page's link. On phones the links move into a full-screen menu
+ * behind a round button.
  */
 export function NavBar() {
   const pathname = usePathname();
@@ -196,8 +159,20 @@ export function NavBar() {
               }}
               onBlur={() => setHovered(null)}
             >
-              <RollingLabel text={link.label} />
-              <Scribble drawn={shown === index} loop={index === CONTACT_INDEX} instant={!!reduceMotion} />
+              <AnimatePresence>
+                {shown === index && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className={styles.pill}
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={reduceMotion ? { duration: 0 } : PILL_SPRING}
+                  />
+                )}
+              </AnimatePresence>
+              {link.label}
             </Link>
           </li>
         ))}
