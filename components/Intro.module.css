@@ -1,5 +1,6 @@
 .intro {
   display: grid;
+  align-content: center;
   gap: clamp(3.5rem, 8vw, 7rem);
   padding-block: clamp(5rem, 11vw, 10rem) clamp(2rem, 4vw, 3rem);
 }
@@ -11,10 +12,7 @@
 }
 
 .label {
-  padding-top: 0.5em;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--fg-2);
+  padding-top: 0.6em;
 }
 
 .body {
@@ -26,8 +24,8 @@
 .text {
   max-width: 24em;
   font-size: clamp(1.75rem, 3.7vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.12;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
@@ -38,20 +36,14 @@
   letter-spacing: -0.025em;
 }
 
-.more {
-  padding-bottom: 0.15em;
-  border-bottom: 1px solid currentColor;
-  font-size: 0.9375rem;
-  transition: color 150ms ease;
-}
-
-.more:hover,
-.more:focus-visible {
-  color: var(--accent);
-}
-
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    opacity: 1 !important;
   }
 }

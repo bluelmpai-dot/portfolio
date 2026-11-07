@@ -1,0 +1,40 @@
+/* Behind every panel, in page coordinates: panels with no background of their own let it show,
+   and the grey footer hides it, so the last word slides out from behind the footer. */
+.backdrop.backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100svh;
+  pointer-events: none;
+}
+
+/* The outer span carries the scroll drift (set from script); the inner one centres the word on its spot. */
+.word,
+.wash {
+  position: absolute;
+  will-change: transform;
+}
+
+.wordInner {
+  display: block;
+  translate: -50% -50%;
+  font-family: var(--font-serif);
+  font-size: min(34svh, 26vw);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.045);
+  user-select: none;
+}
+
+.wash {
+  width: 95svh;
+  height: 95svh;
+  margin: -47.5svh 0 0 -47.5svh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.1), rgba(0, 113, 227, 0));
+}

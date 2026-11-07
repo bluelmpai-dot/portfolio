@@ -3,7 +3,6 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { dither, type Rgb } from "@/lib/dither";
-import { subscribeToTheme } from "@/lib/theme";
 
 /** Target on-screen size (CSS px) of one dither cell, so pixels stay chunky at any width. */
 const CELL_PX = 6;
@@ -43,9 +42,11 @@ const FALLBACK_EYES: Eye[] = [
 type Eye = { cx: number; cy: number; w: number; h: number };
 
 function parseColour(value: string, fallback: Rgb): Rgb {
-  const hex = value.trim().match(/^#([0-9a-f]{6})$/i);
+  const hex = value.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
   if (!hex) return fallback;
-  const n = parseInt(hex[1], 16);
+  // The CSS build can shorten a colour like #ffffff to #fff.
+  const digits = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1];
+  const n = parseInt(digits, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
@@ -186,8 +187,8 @@ export function DitherAvatar({ className }: { className?: string }) {
     const pointer = { x: 0, y: 0, cx: 0, cy: 0, lastMove: -Infinity };
     let shape: HTMLCanvasElement | null = null;
     let eyes: Eye[] = FALLBACK_EYES;
-    let ink: Rgb = [20, 20, 20];
-    let paper: Rgb = [233, 230, 220];
+    let ink: Rgb = [29, 29, 31];
+    let paper: Rgb = [255, 255, 255];
     let cols = MIN_COLS;
     let rows = MIN_COLS;
     let frame = 0;
@@ -275,7 +276,7 @@ export function DitherAvatar({ className }: { className?: string }) {
 
       // 2. Ordered dither to two colours.
       const image = out.createImageData(cols, rows);
-      dither(ctx.getImageData(0, 0, cols, rows).data, image.data, cols, { ink, paper, solidInk: SOLID_INK });
+      dither(ctx.getImageData(0, 0, cols, rows).data, image.data, cols, { ink, paper, solidInk: SOLID_INK, clearOutside: true });
       out.putImageData(image, 0, 0);
     };
 
@@ -333,15 +334,9 @@ export function DitherAvatar({ className }: { className?: string }) {
 
     if (!reduceMotion) window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-    const stopWatchingTheme = subscribeToTheme(() => {
-      readColours();
-      if (shape) render();
-    });
-
     return () => {
       // An image still loading must not start a second drawing loop once this one has gone.
       image.onload = null;
-      stopWatchingTheme();
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();

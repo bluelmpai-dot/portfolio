@@ -1,8 +1,55 @@
-/* ---------- Skills, looping left to right between ruled lines ---------- */
+/* ---------- Skills: a wall of ruled rows filling the panel, each looping its own way ---------- */
 .marquee {
+  /* Clears the top bar above and the scroll handle below. */
+  --rows-top: 4.75rem;
+  --rows-bottom: 2.25rem;
   overflow: clip;
-  padding-block: clamp(0.85rem, 1.8vw, 1.5rem);
-  border-block: 1px solid var(--line);
+  padding-block: var(--rows-top) var(--rows-bottom);
+  view-timeline: --skills-panel inline;
+}
+
+.rows {
+  display: grid;
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  height: 100%;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  overflow: clip;
+  border-top: 1px solid var(--line);
+}
+
+/* The words slide as the panel crosses the screen, on top of their own drift. */
+.travel {
+  flex: none;
+  margin-left: -28vw;
+}
+
+.row:nth-child(even) .travel,
+.row:nth-child(even) .track {
+  animation-direction: reverse;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .travel {
+      animation: skills-travel linear both;
+      animation-timeline: --skills-panel;
+    }
+  }
+}
+
+@keyframes skills-travel {
+  from {
+    transform: translateX(-14vw);
+  }
+  to {
+    transform: translateX(14vw);
+  }
 }
 
 /* Identical sets side by side. Starting half a track to the left and sliding back to 0
@@ -10,7 +57,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: drift-right 32s linear infinite;
+  animation: drift-right 120s linear infinite;
 }
 
 .marquee:hover .track {
@@ -26,16 +73,13 @@
   }
 }
 
-.set {
-  display: flex;
-}
-
 .skill {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   padding-right: 0.35em;
-  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+  /* Sized to its row, so the rows fill the screen whatever its shape. */
+  font-size: calc((100svh - var(--rows-top) - var(--rows-bottom)) / var(--rows) * 0.9);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -46,7 +90,7 @@
 .skill .sparkle {
   width: 0.45em;
   height: 0.45em;
-  color: var(--fg-3);
+  color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,6 +102,7 @@
 /* The closing ask: a big centred line, then the email and socials. */
 .hello {
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: clamp(2.5rem, 5vw, 4rem);
   padding-block: clamp(6rem, 12vw, 11rem) clamp(3rem, 5vw, 4rem);
@@ -84,17 +129,6 @@
   font-weight: 400;
   letter-spacing: -0.03em;
   color: var(--accent);
-}
-
-.keeping svg {
-  position: absolute;
-  inset: auto 0 -0.08em;
-  width: 100%;
-  height: 0.14em;
-  overflow: visible;
-  stroke: var(--accent);
-  stroke-width: 5;
-  stroke-linecap: round;
 }
 
 .avatar {
@@ -168,14 +202,6 @@
 .socials a:hover,
 .socials a:focus-visible {
   color: var(--accent);
-}
-
-.place {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 760px) {

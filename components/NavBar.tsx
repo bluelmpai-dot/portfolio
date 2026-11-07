@@ -5,17 +5,18 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
-import { lockPageScroll, scrollPageTo } from "@/lib/smoothScroll";
-import { ThemeToggle } from "./ThemeToggle";
+import { lockPageScroll, pagePositionOf, scrollPageTo } from "@/lib/smoothScroll";
 import styles from "./Nav.module.css";
 
 const LINKS = [
-  { href: "/#work", label: "Work", activePrefix: "/work" },
+  { href: "/work", label: "Work", activePrefix: "/work" },
   { href: "/playground", label: "Playground", activePrefix: "/playground" },
   { href: "/about", label: "About", activePrefix: "/about" },
-  { href: "/#contact", label: "Contact", activePrefix: null },
+  { href: "/contact", label: "Contact", activePrefix: "/contact" },
 ];
 const CONTACT_INDEX = LINKS.length - 1;
+/** The phone menu leads with Home: there the bar has only the name, and a menu should cover every page. */
+const MENU_LINKS = [{ href: "/", label: "Home", activePrefix: "" }, ...LINKS];
 
 /** Above this width the links sit in the bar; below it they live in the full-screen menu. */
 const MENU_QUERY = "(max-width: 760px)";
@@ -86,7 +87,7 @@ function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (
       transition={{ duration: reduceMotion ? 0.15 : MENU_OPEN_SECONDS, ease: MENU_EASE }}
     >
       <ul className={styles.menuList}>
-        {LINKS.map((link, index) => (
+        {MENU_LINKS.map((link, index) => (
           <motion.li
             key={link.href}
             className={styles.menuItem}
@@ -106,13 +107,6 @@ function MenuPanel({ activeIndex, onChoose }: { activeIndex: number; onChoose: (
           </motion.li>
         ))}
       </ul>
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.14 + LINKS.length * MENU_LINK_STAGGER_SECONDS, ease: MENU_EASE }}
-      >
-        <ThemeToggle className={styles.menuTheme} withLabel />
-      </motion.div>
     </motion.div>
   );
 }
@@ -129,6 +123,7 @@ export function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const activeIndex = LINKS.findIndex((link) => link.activePrefix && pathname.startsWith(link.activePrefix));
+  const menuActiveIndex = pathname === "/" ? 0 : activeIndex >= 0 ? activeIndex + 1 : -1;
   const shown = hovered ?? (activeIndex >= 0 ? activeIndex : null);
 
   // Close on a page change, and if the screen grows past the menu's width.
@@ -174,7 +169,7 @@ export function NavBar() {
     setMenuOpen(false);
     const [path, hash] = href.split("#");
     const target = hash && path === pathname ? document.getElementById(hash) : null;
-    if (target) scrollPageTo(target.getBoundingClientRect().top + window.scrollY);
+    if (target) scrollPageTo(pagePositionOf(target));
   };
 
   return (
@@ -205,9 +200,6 @@ export function NavBar() {
             </Link>
           </li>
         ))}
-        <li>
-          <ThemeToggle className={styles.barTheme} data-surface="light" />
-        </li>
       </ul>
 
       <button
@@ -225,7 +217,7 @@ export function NavBar() {
       </button>
 
       <AnimatePresence>
-        {menuOpen && <MenuPanel activeIndex={activeIndex} onChoose={chooseMenuLink} />}
+        {menuOpen && <MenuPanel activeIndex={menuActiveIndex} onChoose={chooseMenuLink} />}
       </AnimatePresence>
     </nav>
   );

@@ -1,35 +1,40 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import { Sparkle } from "./Doodles";
-import { LocalTime } from "./LocalTime";
+import { HandUnderline } from "./HandUnderline";
 import { Reveal } from "./Reveal";
 import styles from "./HomeSections.module.css";
 
-/** Copies of the skills in the moving track. It slides by half its width, so the two halves
-    (two copies each) must match, and each half must be wider than the widest screen. */
-const MARQUEE_COPIES = 4;
+/** Copies of a skill in its moving row. A row slides by half its width, so this must be even,
+    and half a row of even the shortest skill must be wider than the widest screen. */
+const MARQUEE_COPIES = 16;
 
-/** My skills in big type, drifting left to right in an endless loop, a rust sparkle between each. */
+/** A wall of my skills filling the screen, one huge row each, drifting in turn left and right. */
 export function SkillsMarquee() {
   return (
-    <section className={styles.marquee} aria-label="Skills">
+    <section className={styles.marquee} data-panel="Skills" aria-label="Skills">
       <ul className="visually-hidden">
         {site.services.map((skill) => (
           <li key={skill}>{skill}</li>
         ))}
       </ul>
-      <div className={styles.track} aria-hidden="true">
-        {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
-          <div key={copy} className={styles.set}>
-            {site.services.map((skill) => (
-              <span key={skill} className={styles.skill}>
-                {skill}
-                <Sparkle className={styles.sparkle} />
-              </span>
-            ))}
+      <div className={styles.rows} style={{ "--rows": site.services.length } as CSSProperties} aria-hidden="true">
+        {site.services.map((skill) => (
+          <div key={skill} className={styles.row}>
+            <div className={styles.travel}>
+              <div className={styles.track}>
+                {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
+                  <span key={copy} className={styles.skill}>
+                    {skill}
+                    <Sparkle className={styles.sparkle} />
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -45,9 +50,8 @@ const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => li
  * hand, between the avatar and a sparkle, then the email and the socials.
  */
 export function SayHello() {
-  const reduceMotion = useReducedMotion();
   return (
-    <section id="contact" className={`container ${styles.hello}`} aria-labelledby="hello-title">
+    <section id="contact" className={`container ${styles.hello}`} data-panel="Contact" aria-labelledby="hello-title">
       <Reveal className={styles.lines}>
         <h2 id="hello-title" className={styles.title}>
           <span className={styles.avatar} aria-hidden="true">
@@ -59,17 +63,7 @@ export function SayHello() {
           <br />
           <span className={styles.keeping}>
             <em>keeping</em>
-            <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
-              <motion.path
-                d="M3 11C50 4 96 14 148 8S250 3 297 9"
-                fill="none"
-                vectorEffect="non-scaling-stroke"
-                initial={{ pathLength: reduceMotion ? 1 : 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                transition={{ delay: 0.3, duration: 0.8, ease: "easeInOut" }}
-              />
-            </svg>
+            <HandUnderline delay={0.5} />
           </span>
           <Sparkle className={styles.sparkle} />
         </h2>
@@ -80,6 +74,9 @@ export function SayHello() {
         <a href={`mailto:${site.email}`} className={styles.email}>
           {site.email}
         </a>
+        <Link href="/contact" className="text-link">
+          Or use the contact form ›
+        </Link>
         <ul className={styles.socials}>
           {SOCIALS.map((link) => (
             <li key={link.href}>
@@ -90,10 +87,6 @@ export function SayHello() {
           ))}
         </ul>
       </Reveal>
-
-      <p className={styles.place}>
-        {site.location} · <LocalTime timeZone={site.timeZone} />
-      </p>
     </section>
   );
 }

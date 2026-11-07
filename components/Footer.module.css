@@ -1,163 +1,125 @@
-/* The closing scene: the spinning totem beside the services, then the name cropped huge. */
-/* The loud scene, in either theme: the shared colour tokens flip inside it, which also recolours the totem. */
+/* A quiet footer on light grey, in small type, with a hairline above and one more over the last line. */
 .footer {
-  --scallop: clamp(1rem, 2vw, 1.75rem);
-  --fg: var(--quiet-dark);
-  --fg-2: var(--quiet-dark);
-  --line: rgba(29, 29, 31, 0.3);
-  position: relative;
-  overflow: clip;
-  padding-top: var(--scallop);
-  color: var(--fg);
-  background: var(--loud);
-}
-
-/* The paper above bites a scalloped edge into the top. */
-.footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--scallop);
-  background: radial-gradient(circle at 50% 0, var(--bg) calc(var(--scallop) - 0.5px), transparent var(--scallop)) 0 0 / calc(var(--scallop) * 2) 100% repeat-x;
-}
-
-/* ---------- Totem on the left, services on the right ---------- */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(2rem, 4vw, 3rem) 2rem;
-}
-
-.stage {
-  flex: 1 1 22rem;
-  max-width: 36rem;
-}
-
-.totem {
-  display: block;
-  width: 100%;
-  height: clamp(18rem, 40vh, 26rem);
-}
-
-/* Pushed to the right edge, with or without the totem beside it. */
-.columns {
-  display: grid;
-  grid-template-columns: minmax(10rem, 14rem);
-  margin-left: auto;
-}
-
-.caption {
-  margin-bottom: 1.25rem;
-  font-size: 1rem;
-  font-weight: 500;
+  border-top: 1px solid var(--line);
   color: var(--fg-2);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-.group ul {
+.inner {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3rem) var(--gutter) clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.name {
+  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.heading {
+  margin-bottom: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.column ul {
+  display: grid;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.service {
-  padding-block: 0.55rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.125rem;
-}
-
-/* ---------- Local time and back to top ---------- */
-.credit {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 0.75rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-  margin-top: 1.25rem;
-  color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.top {
+.column a,
+.backLink {
   transition: color 150ms ease;
 }
 
-.top:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .column a:hover,
+  .backLink:hover {
+    color: var(--fg);
+  }
 }
 
-/* ---------- The name, huge and cropped by the page edge ---------- */
-.wordmark {
-  margin: clamp(1rem, 2.5vw, 2rem) 0 -0.24em;
-  font-size: 15.2vw;
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--fg);
-  user-select: none;
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Phones ---------- */
+.backLink {
+  color: var(--accent);
+}
+
+.backAcross {
+  display: none;
+}
+
+/* ---------- As the last panel of a sideways page: a slim closing column, its text at the foot ---------- */
+:global(:root:has([data-scroll-axis="x"])) .footer {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  width: min(100vw, 30rem);
+  height: 100svh;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+:global(:root:has([data-scroll-axis="x"])) .top {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Clear of the scroll handle and its section label along the bottom edge. */
+:global(:root:has([data-scroll-axis="x"])) .inner {
+  padding-bottom: 3.5rem;
+}
+
+:global(:root:has([data-scroll-axis="x"])) .brand {
+  grid-column: 1 / -1;
+}
+
+:global(:root:has([data-scroll-axis="x"])) .backUp {
+  display: none;
+}
+
+:global(:root:has([data-scroll-axis="x"])) .backAcross {
+  display: inline;
+}
+
+/* ---------- Phones: the name across the top, the two lists side by side ---------- */
 @media (max-width: 760px) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
+  /* Room for the floating Projects pill at the foot of the screen. */
+  .inner {
+    padding-bottom: 5rem;
   }
 
-  .stage {
-    max-width: none;
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .totem {
-    height: 16rem;
-  }
-}
-
-/* ---------- A wave runs through the name's letters, lifting and brightening each in turn ---------- */
-.wordmarkLetter {
-  display: inline-block;
-  opacity: 0.2;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .wordmarkLetter {
-    animation: letter-wave 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 0.11s);
-  }
-}
-
-@keyframes letter-wave {
-  0%,
-  55%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.2;
-  }
-
-  25% {
-    transform: translateY(-16%);
-    opacity: 0.85;
-  }
-}
-
-/* ---------- The name rises into place as the footer scrolls up ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .wordmark {
-      animation: wordmark-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-  }
-}
-
-@keyframes wordmark-rise {
-  from {
-    transform: translateY(45%);
-    opacity: 0.2;
+  .brand {
+    grid-column: 1 / -1;
   }
 }

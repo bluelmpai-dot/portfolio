@@ -5,18 +5,20 @@ import "lenis/dist/lenis.css";
 import { useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { scrollPageTo, setSmoothScroll } from "@/lib/smoothScroll";
+import { isHorizontalPage, nudgePageBy, pagePositionOf, pageScrollLimit, scrollPageTo, setSmoothScroll } from "@/lib/smoothScroll";
 
-/** Fraction of the remaining distance covered each frame: lower is smoother and slower. */
-const LERP = 0.075;
-/** Each wheel or trackpad tick moves the page a little less than the browser default. */
-const WHEEL_MULTIPLIER = 0.8;
+/** Fraction of the remaining distance covered each frame: smooth, but quick to answer and to settle. */
+const LERP = 0.1;
+/** What one arrow-key press moves a sideways page (px). */
+const ARROW_STEP_PX = 160;
+/** What Space or Page Down moves a sideways page, as a share of the screen. */
+const PAGE_STEP_SHARE = 0.9;
 
 /** Page position (px) of the element a hash like "#about" points to, or null if it isn't here. */
-function anchorTop(hash: string): number | null {
+function anchorPosition(hash: string): number | null {
   const id = decodeURIComponent(hash.replace(/^#/, ""));
   const target = id ? document.getElementById(id) : null;
-  return target ? target.getBoundingClientRect().top + window.scrollY : null;
+  return target ? pagePositionOf(target) : null;
 }
 
 /** Drops "#section" from the address so a refresh never lands mid-page. */
@@ -26,12 +28,39 @@ function clearHash() {
   }
 }
 
+/** How far a key moves a sideways page: a distance, or an end to jump to. Null for other keys. */
+function sidewaysKeyMove(event: KeyboardEvent): { by: number } | { to: number } | null {
+  const page = window.innerWidth * PAGE_STEP_SHARE;
+  switch (event.key) {
+    case "ArrowRight":
+    case "ArrowDown":
+      return { by: ARROW_STEP_PX };
+    case "ArrowLeft":
+    case "ArrowUp":
+      return { by: -ARROW_STEP_PX };
+    case "PageDown":
+      return { by: page };
+    case "PageUp":
+      return { by: -page };
+    case " ":
+      return { by: event.shiftKey ? -page : page };
+    case "Home":
+      return { to: 0 };
+    case "End":
+      return { to: pageScrollLimit() };
+    default:
+      return null;
+  }
+}
+
 /**
- * Smooth, slightly slower wheel and trackpad scrolling via Lenis (touch stays native; reduced
+ * Smooth wheel and trackpad scrolling via Lenis (touch stays native; reduced
  * motion turns it off), plus predictable positions:
  * - a refresh or first visit always starts at the top;
  * - in-page links ("#work", "/#work" on the home page) glide there without changing the address;
  * - moving to another page starts at its top, or at its section when the link names one.
+ * On a sideways page both wheel axes move it across. Reduced motion keeps that, without the glide,
+ * since a mouse wheel could not move the page otherwise.
  */
 export function SmoothScroll() {
   const reduceMotion = useReducedMotion();
@@ -39,11 +68,12 @@ export function SmoothScroll() {
   const firstLoad = useRef(true);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    const horizontal = isHorizontalPage();
+    if (reduceMotion && !horizontal) return;
     const lenis = new Lenis({
-      lerp: LERP,
-      wheelMultiplier: WHEEL_MULTIPLIER,
-      gestureOrientation: "vertical",
+      lerp: reduceMotion ? 1 : LERP,
+      orientation: horizontal ? "horizontal" : "vertical",
+      gestureOrientation: horizontal ? "both" : "vertical",
       autoRaf: true,
     });
     setSmoothScroll(lenis);
@@ -51,7 +81,7 @@ export function SmoothScroll() {
       setSmoothScroll(null);
       lenis.destroy();
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, pathname]);
 
   // The browser's own scroll restoring fights the smooth scroller, so the site decides instead.
   useEffect(() => {
@@ -69,8 +99,7 @@ export function SmoothScroll() {
     }
     // Wait a frame so the new page's sections exist before measuring.
     const frame = requestAnimationFrame(() => {
-      const top = anchorTop(hash);
-      scrollPageTo(top ?? 0, { immediate: true });
+      scrollPageTo(anchorPosition(hash) ?? 0, { immediate: true });
       clearHash();
     });
     return () => cancelAnimationFrame(frame);
@@ -84,15 +113,33 @@ export function SmoothScroll() {
       if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
       const url = new URL(link.href, window.location.href);
       if (!url.hash || url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
-      const top = anchorTop(url.hash);
-      if (top === null) return;
+      const position = anchorPosition(url.hash);
+      if (position === null) return;
       event.preventDefault();
-      scrollPageTo(top);
+      scrollPageTo(position);
     };
     // Capture phase, so this runs before Next's Link handles the click.
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, []);
+
+  // The usual scrolling keys all move a sideways page across, unless they're doing another job.
+  useEffect(() => {
+    if (!isHorizontalPage()) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as Element | null;
+      if (target?.closest?.("input, textarea, select, [contenteditable]")) return;
+      if (event.key === " " && target?.closest?.("a, button")) return;
+      const move = sidewaysKeyMove(event);
+      if (!move) return;
+      event.preventDefault();
+      if ("by" in move) nudgePageBy(move.by);
+      else scrollPageTo(move.to);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pathname]);
 
   return null;
 }

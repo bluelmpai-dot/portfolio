@@ -1,161 +1,137 @@
-/* Pinned side column (count + intro) beside a masonry of experiments. */
-.page {
-  display: grid;
-  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 3fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+/* The desk: a full screen of the page, with prints tossed across it. */
+.desk {
+  position: relative;
   min-height: 100svh;
-  padding: 0 clamp(1rem, 2vw, 1.75rem) clamp(3rem, 6vw, 5rem);
-  background: var(--bg);
+  overflow: clip;
+  touch-action: pan-y;
 }
 
-/* ---------- Side: the count and intro ---------- */
-.sticky {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100vh;
-  height: 100svh;
-  padding-block: 40vh 2rem;
-}
-
-/* Huge, faint numerals: a lighter shade of the page so they read as embossed. */
-.count {
-  margin: 0;
-  font-size: clamp(9rem, 19vw, 20rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: var(--tint);
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-}
-
+/* ---------- The intro, under the top bar: always above the prints, however high they're stacked ---------- */
 .intro {
+  position: relative;
+  z-index: 10000;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 5rem var(--gutter) 0;
+}
+
+.lede,
+.controls {
+  pointer-events: auto;
+}
+
+.lede {
   display: grid;
-  gap: 1rem;
-  max-width: 22rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  gap: 0.5rem;
+  max-width: 30rem;
 }
 
-.more {
-  justify-self: start;
+.blurb {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
   font-weight: 500;
-  transition: color 150ms ease;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--fg-2);
 }
 
-.more:hover {
-  color: var(--accent);
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  white-space: nowrap;
 }
 
-/* ---------- Grid: every piece keeps its own proportions ---------- */
-.grid {
-  margin: 0;
-  padding: 40vh 0 0;
-  list-style: none;
-  columns: 4 13rem;
-  column-gap: clamp(1rem, 1.6vw, 1.5rem);
-}
-
-.item {
-  break-inside: avoid;
-  margin-bottom: clamp(1rem, 1.6vw, 1.5rem);
-}
-
-.card {
-  position: relative;
-  display: block;
-}
-
-.frame {
-  position: relative;
-  display: block;
+/* ---------- The prints ---------- */
+.print {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 0;
   overflow: hidden;
-  background: var(--bg);
-  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms ease;
+  border: 0;
+  border-radius: 0.9rem;
+  background: var(--tint);
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 18px 40px -14px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 250ms ease;
+}
+
+.print:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .image {
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
 }
 
-/* A small frosted label that appears on hover or focus (always shown on touch screens). */
-.label {
+/* A frosted name tag that slides up on hover or focus. */
+.tag {
   position: absolute;
-  left: 0.6rem;
-  bottom: 0.6rem;
-  max-width: calc(100% - 1.2rem);
-  padding: 0.35rem 0.7rem;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  max-width: calc(100% - 1rem);
+  padding: 0.3rem 0.65rem;
+  overflow: hidden;
   border-radius: 999px;
-  font-size: 0.75rem;
-  color: var(--quiet-dark);
-  background: rgba(233, 230, 220, 0.8);
-  backdrop-filter: blur(12px) saturate(160%);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  color: var(--fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   opacity: 0;
   translate: 0 6px;
   transition: opacity 200ms ease, translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.label strong {
-  font-weight: 600;
-}
-
 @media (hover: hover) {
-  .card:hover .frame {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+  .print:hover {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 32px 60px -18px rgba(0, 0, 0, 0.45);
   }
-}
 
-.card:hover .label,
-.card:focus-visible .label {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.card:active .frame {
-  transform: scale(0.985);
-  transition-duration: 100ms;
-}
-
-@media (hover: none) {
-  .label {
+  .print:hover .tag {
     opacity: 1;
     translate: 0 0;
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .label {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--quiet-light);
-  }
+.print:focus-visible .tag {
+  opacity: 1;
+  translate: 0 0;
 }
 
-/* ---------- Phones and tablets: count and intro on top, two-column grid below ---------- */
-@media (max-width: 900px) {
-  .page {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 6rem;
+/* ---------- Phones: intro stacked, the controls on their own line ---------- */
+@media (max-width: 700px) {
+  .intro {
+    padding-top: 5.25rem;
   }
 
-  .sticky {
-    position: static;
-    height: auto;
-    padding-block: 0;
-    gap: 1.5rem;
+  .blurb {
+    font-size: 1rem;
   }
 
-  .count {
-    font-size: 42vw;
+  .controls {
+    width: 100%;
+    justify-content: space-between;
   }
 
-  .grid {
-    padding-top: 0;
-    columns: 2;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tag {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

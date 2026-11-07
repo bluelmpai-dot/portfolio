@@ -17,9 +17,9 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.14), 0 6px 14px rgba(29, 29, 31, 0.22);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 6px 14px rgba(0, 0, 0, 0.2);
   color: var(--quiet-dark);
-  background: #fff;
+  background: var(--quiet-light);
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1;

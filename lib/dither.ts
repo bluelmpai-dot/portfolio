@@ -14,11 +14,13 @@ type DitherOptions = {
   paper: Rgb;
   /** Tones darker than this print as solid ink, so outlines and dark fills stay bold. */
   solidInk: number;
+  /** Leave fully transparent source pixels clear instead of printing them as paper. */
+  clearOutside?: boolean;
 };
 
 /** Dithers `src` (RGBA, `width` pixels wide) into `dst`, which must be the same size. */
 export function dither(src: Uint8ClampedArray, dst: Uint8ClampedArray, width: number, options: DitherOptions) {
-  const { ink, paper, solidInk } = options;
+  const { ink, paper, solidInk, clearOutside = false } = options;
   const height = src.length / 4 / width;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -30,7 +32,7 @@ export function dither(src: Uint8ClampedArray, dst: Uint8ClampedArray, width: nu
       dst[i] = colour[0];
       dst[i + 1] = colour[1];
       dst[i + 2] = colour[2];
-      dst[i + 3] = 255;
+      dst[i + 3] = clearOutside && alpha === 0 ? 0 : 255;
     }
   }
 }

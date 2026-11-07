@@ -91,8 +91,8 @@ export function CaseShowcase({ project }: { project: Project }) {
     <section className={styles.showcase} aria-labelledby="case-title">
       <aside className={styles.info}>
         <div className={styles.sticky}>
-          <Link href="/#work" className={styles.back}>
-            ← All work
+          <Link href="/work" className={`text-link ${styles.back}`}>
+            ‹ All work
           </Link>
           <div>
             <p className="eyebrow">{project.category}</p>
@@ -109,7 +109,7 @@ export function CaseShowcase({ project }: { project: Project }) {
             ))}
           </dl>
           {project.link && (
-            <a href={project.link.href} target="_blank" rel="noreferrer" className={styles.visit}>
+            <a href={project.link.href} target="_blank" rel="noreferrer" className={`button ${styles.visit}`}>
               {project.link.label} <span aria-hidden="true">→</span>
             </a>
           )}

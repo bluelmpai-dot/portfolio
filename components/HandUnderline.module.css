@@ -1,0 +1,14 @@
+/* Sits just below the descenders of the word it underlines, in the accent colour. */
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.26em;
+  width: 100%;
+  height: 0.16em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: clamp(2.5px, 0.28vw, 4px);
+  stroke-linecap: round;
+  pointer-events: none;
+}

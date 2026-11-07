@@ -23,7 +23,6 @@
 
 .name,
 .link,
-.barTheme,
 .menuButton,
 .menu {
   pointer-events: auto;
@@ -34,19 +33,68 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.25rem;
-  padding: 0.75rem clamp(1rem, 2vw, 2rem);
-  font-size: 1rem;
+  min-height: 3.5rem;
+  padding: 0.5rem clamp(1rem, 2vw, 2rem);
+  font-size: 0.875rem;
   line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* Frosted glass, like Apple's global nav, at every width. Each half takes the tone of what's beneath
+   its own text (light over the page, dark over the clock), so the bar never goes grey across a panel edge. */
+.bar {
+  position: relative;
+  isolation: isolate;
+}
+
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--glass);
+  box-shadow: inset 0 -1px 0 var(--glass-edge);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  transition: background-color 300ms ease;
+}
+
+.bar::before {
+  left: 0;
+}
+
+.bar::after {
+  right: 0;
+}
+
+.bar:has(.name[data-surface="dark"])::before,
+.bar:has(.links [data-surface="dark"])::after {
+  background: rgba(29, 29, 31, 0.8);
+  box-shadow: inset 0 -1px 0 var(--glass-edge);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar::before,
+  .bar::after {
+    background: var(--bg);
+  }
+
+  .bar:has(.name[data-surface="dark"])::before,
+  .bar:has(.links [data-surface="dark"])::after {
+    background: var(--quiet-dark);
+  }
 }
 
 /* ---------- The name ---------- */
 .name {
   position: relative;
   z-index: 2;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--nav-fg);
   transition: color 200ms ease, opacity 150ms ease, scale 100ms ease-out;
 }
@@ -127,16 +175,6 @@
   width: calc(100% + 1.4rem);
   height: calc(100% + 0.9rem);
   stroke-width: 1.75;
-}
-
-.barTheme {
-  color: var(--nav-fg);
-  vertical-align: middle;
-}
-
-.barTheme:hover,
-.barTheme:focus-visible {
-  opacity: 0.6;
 }
 
 /* ---------- The menu button: two lines that cross into a close mark ---------- */
@@ -235,6 +273,10 @@
   justify-self: end;
 }
 
+.menuItem:nth-child(5) {
+  justify-self: start;
+}
+
 .menuLink {
   display: block;
   font-size: clamp(3.25rem, 17vw, 5.5rem);
@@ -242,23 +284,15 @@
   letter-spacing: -0.045em;
 }
 
-.menuTheme {
-  min-height: 2.75rem;
-  margin-top: clamp(1rem, 4svh, 2.5rem);
-  font-size: 1.125rem;
-  color: var(--bar-fg);
-}
-
 .menuLink[aria-current="page"] {
-  color: var(--loud);
+  color: var(--blue-text);
   text-decoration: underline;
   text-decoration-thickness: 0.04em;
   text-underline-offset: 0.12em;
 }
 
-/* ---------- Phones: only the menu button stays in the bar ---------- */
+/* ---------- Phones: the name (the way home) on the left, the menu button on the right ---------- */
 @media (max-width: 760px) {
-  .name,
   .links {
     display: none;
   }
@@ -266,6 +300,14 @@
   .menuButton {
     display: grid;
     margin-left: auto;
+  }
+
+  /* Over Home's hero, which shows the name itself, the bar's copy and its glass step aside. */
+  .wrap[data-hidden="true"] .name,
+  .wrap[data-hidden="true"] .bar::before,
+  .wrap[data-hidden="true"] .bar::after {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 

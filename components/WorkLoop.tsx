@@ -14,15 +14,19 @@ import styles from "./WorkLoop.module.css";
 export function WorkLoop() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollXProgress } = useScroll({ target: ref, axis: "x", offset: ["start start", "end end"] });
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+  useMotionValueEvent(scrollXProgress, "change", (progress) => {
     setActive(Math.min(projects.length - 1, Math.floor(progress * projects.length)));
   });
 
   return (
-    <section ref={ref} id="work" className={styles.work} style={{ "--count": projects.length } as React.CSSProperties} aria-label="Selected work">
+    <section ref={ref} id="work" data-panel="Work" className={styles.work} style={{ "--count": projects.length } as React.CSSProperties} aria-label="Selected work">
       <div className={styles.pin}>
+        {/* Outside the project links: an anchor can't sit inside another. */}
+        <Link href="/work" className={`text-link ${styles.all}`}>
+          All projects ›
+        </Link>
         <ol className={styles.list}>
           {projects.map((project, index) => (
             <li key={project.slug} className={styles.item} data-active={index === active}>
@@ -49,8 +53,8 @@ export function WorkLoop() {
                     </p>
                     <p className={styles.category}>{project.category}</p>
                     <p className={styles.summary}>{project.summary}</p>
-                    <span className={styles.view}>
-                      View project <span aria-hidden="true">→</span>
+                    <span className={`button ${styles.view}`}>
+                      View project <span aria-hidden="true">›</span>
                     </span>
                   </div>
                 </div>

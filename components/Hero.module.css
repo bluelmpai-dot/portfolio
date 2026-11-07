@@ -1,10 +1,10 @@
 /* Paper and ink, like a 1-bit print. --ink / --paper also colour the dithered avatar (hex only: the
    canvas reads them). */
 .hero {
-  --paper: #e9e6dc;
+  --paper: #ffffff;
   --ink: #1d1d1f;
   --fg: var(--ink);
-  --fg-2: rgba(29, 29, 31, 0.62);
+  --fg-2: #6e6e73;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -13,18 +13,9 @@
      scroll-linked animations inside it. */
   overflow: clip;
   color: var(--fg);
-  background: var(--paper);
 }
 
-/* The two quiet colours swap: the print turns into its own negative. */
-:global([data-theme="dark"]) .hero {
-  --paper: #1d1d1f;
-  --ink: #e9e6dc;
-  --fg: #e9e6dc;
-  --fg-2: rgba(233, 230, 220, 0.72);
-}
-
-/* ---------- The dithered avatar: a close-up filling the whole hero ---------- */
+ /* ---------- The dithered avatar: a close-up filling the whole hero ---------- */
 .art {
   position: absolute;
   z-index: 0;
@@ -40,8 +31,7 @@
 .tagline,
 .contact,
 .scroll,
-.time,
-.theme {
+.time {
   padding: 0.1em 0.35em;
   background-color: var(--paper);
 }
@@ -117,15 +107,6 @@
   color: var(--fg-2);
 }
 
-.theme {
-  grid-column: 1;
-  justify-self: start;
-}
-
-.theme:hover {
-  color: var(--fg);
-}
-
 .scroll {
   grid-column: 2;
   transition: color 150ms ease;
@@ -185,19 +166,20 @@
 }
 
 /* ---------- Scrolling away ----------
-   As the hero leaves the screen, the face sinks and grows a touch (parallax) and the text line
-   lifts and fades, tied to the scroll position. Browsers without scroll timelines skip it. */
+   As the hero slides off to the left, the face lags behind and grows a touch (parallax), so the
+   next panel passes over it, and the text line lifts and fades. Tied to the scroll position;
+   browsers without scroll timelines skip it. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .art {
       animation: face-away linear both;
-      animation-timeline: view();
+      animation-timeline: view(inline);
       animation-range: exit 0% exit 100%;
     }
 
     .line {
       animation: line-away linear both;
-      animation-timeline: view();
+      animation-timeline: view(inline);
       animation-range: cover 50% cover 85%;
     }
   }
@@ -205,7 +187,7 @@
 
 @keyframes face-away {
   to {
-    transform: translateY(22%) scale(1.08);
+    transform: translateX(45%) scale(1.08);
   }
 }
 

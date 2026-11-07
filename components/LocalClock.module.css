@@ -1,0 +1,158 @@
+/* A graphite panel: off-white numbers around a blue dial, a full screen tall. */
+.clock {
+  min-height: 100svh;
+  --edge: clamp(0.75rem, 1.5vw, 1.5rem);
+  --ink: var(--quiet-light);
+  --hand: var(--quiet-light);
+  position: relative;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--quiet-dark);
+}
+
+/* Light weight and a little air: quieter than heavy numerals, still the size of the screen. */
+.big {
+  position: absolute;
+  z-index: 1;
+  font-size: min(17vw, 28svh);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The top pair clears the top bar; the bottom pair clears the scrollbar. */
+.topLeft {
+  top: 5rem;
+  left: var(--edge);
+}
+
+.topRight {
+  top: 5rem;
+  right: var(--edge);
+}
+
+.bottomLeft {
+  bottom: 2.5rem;
+  left: var(--edge);
+}
+
+.bottomRight {
+  bottom: 2.5rem;
+  right: var(--edge);
+}
+
+.where {
+  position: absolute;
+  z-index: 1;
+  top: 5rem;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 34vw;
+  translate: -50% 0;
+  font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.city {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+/* ---------- The dial ---------- */
+.dial {
+  /* Always clears the label above it, whatever the screen's shape. */
+  --size: min(calc(100svh - 17rem), 88vw);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+}
+
+.print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  image-rendering: pixelated;
+}
+
+/* Each mark is a full-height strip turned about the centre, with its dot at the top. */
+.tick {
+  position: absolute;
+  top: 19%;
+  bottom: 19%;
+  left: 50%;
+  width: 0;
+}
+
+.tick::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.175rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--hand);
+}
+
+/* Hands stand on the centre and turn about their foot. */
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+  background: var(--hand);
+  translate: -50% 0;
+}
+
+.hour {
+  width: 0.4rem;
+  height: 17%;
+}
+
+.minute {
+  width: 0.25rem;
+  height: 27%;
+}
+
+/* A thin blue second hand, turning about the centre. */
+.second {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 36%;
+  border-radius: 999px;
+  background: var(--blue-text);
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+
+.pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--hand);
+  translate: -50% -50%;
+}
+
+@media (max-width: 760px) {
+  .big {
+    font-size: min(24vw, 24svh);
+  }
+}

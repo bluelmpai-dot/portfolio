@@ -1,0 +1,141 @@
+/* Above the top bar and scrollbar: the desk blurs away behind one piece. */
+.overlay {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(4rem, 8svh, 5rem) clamp(1rem, 7vw, 6rem);
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: auto minmax(13rem, 18rem);
+  align-items: end;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  max-width: 100%;
+  margin: 0;
+}
+
+.image {
+  width: auto;
+  max-width: min(62vw, 100%);
+  height: auto;
+  max-height: calc(100svh - 10rem);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55);
+}
+
+.caption {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  color: var(--quiet-light);
+}
+
+.count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.category {
+  font-size: 0.9375rem;
+  opacity: 0.72;
+}
+
+/* The blue pill, as everywhere. */
+.visit.visit {
+  margin-top: 1rem;
+}
+
+/* ---------- Round glass buttons ---------- */
+.close,
+.step {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--quiet-light);
+  background: rgba(244, 242, 238, 0.14);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, scale 100ms ease-out;
+}
+
+.close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.step {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.prev {
+  left: 1rem;
+}
+
+.next {
+  right: 1rem;
+}
+
+@media (hover: hover) {
+  .close:hover,
+  .step:hover {
+    background: rgba(244, 242, 238, 0.26);
+  }
+}
+
+.close:active,
+.step:active {
+  scale: 0.92;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .overlay {
+    background: rgba(0, 0, 0, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Phones: caption under the piece, buttons along the foot ---------- */
+@media (max-width: 760px) {
+  .figure {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .image {
+    max-width: 100%;
+    max-height: 58svh;
+  }
+
+  .caption {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .step {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+}

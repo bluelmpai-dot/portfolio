@@ -4,7 +4,6 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { DitherAvatar } from "./DitherAvatar";
 import { LocalTime } from "./LocalTime";
-import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Hero.module.css";
 
 const links = [
@@ -19,7 +18,7 @@ const links = [
  */
 export function Hero() {
   return (
-    <section id="hero" className={styles.hero} aria-labelledby="hero-title">
+    <section id="hero" className={styles.hero} data-panel="Start" aria-labelledby="hero-title">
       <DitherAvatar className={styles.art} />
 
       <nav className={styles.line} aria-label="Introduction">
@@ -41,15 +40,14 @@ export function Hero() {
         <p className={styles.tagline}>
           {site.title.toLowerCase()}, {site.location.toLowerCase()}
         </p>
-        <a href="#contact" className={styles.contact}>
+        <Link href="/contact" className={styles.contact}>
           contact
-        </a>
+        </Link>
       </nav>
 
       <div className={styles.footer}>
-        <ThemeToggle className={styles.theme} withLabel />
         <a href="#work" className={styles.scroll}>
-          Scroll ↓
+          Scroll →
         </a>
         <span className={styles.time}>
           {site.location} · <LocalTime timeZone={site.timeZone} />

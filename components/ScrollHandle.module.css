@@ -1,0 +1,148 @@
+/* Desktop pointers only; touch screens keep their native overlay scrollbar. */
+.rail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rail {
+    position: fixed;
+    z-index: 60;
+    /* Starts below the top bar, so the handle never covers its links. */
+    top: 4.75rem;
+    bottom: 0.75rem;
+    right: 0.35rem;
+    display: block;
+    width: 1.4rem;
+  }
+}
+
+/* A dotted line the handle travels along, shown on hover. */
+.track {
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  translate: -50% 0;
+  background-image: radial-gradient(circle, rgba(41, 151, 255, 0.6) 1px, transparent 1.4px);
+  background-size: 2px 7px;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.rail:hover .track::before {
+  opacity: 1;
+}
+
+.grip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.grip:active {
+  cursor: grabbing;
+}
+
+/* ---------- On a sideways page: along the bottom edge, the tip pointing the way it travels ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .rail[data-axis="x"] {
+    top: auto;
+    bottom: 0.35rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    height: 1.4rem;
+  }
+}
+
+.rail[data-axis="x"] .track::before {
+  inset: 50% 0 auto;
+  width: auto;
+  height: 2px;
+  translate: 0 -50%;
+  background-size: 7px 2px;
+}
+
+.rail[data-axis="x"] .grip {
+  top: 0;
+  left: auto;
+  width: auto;
+  height: 100%;
+}
+
+/* White with a dark hairline, so it shows on every panel alike. Down the side on a page that
+   scrolls down; along the bottom (below) on one that scrolls sideways. */
+.handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0.3rem;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  translate: -50% 0;
+  transition: width 150ms ease-out, height 150ms ease-out;
+}
+
+.rail[data-axis="x"] .handle {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0.3rem;
+  translate: 0 -50%;
+}
+
+/* It thickens under the pointer, inviting a grab. */
+.grip:hover .handle,
+.grip:active .handle {
+  width: 0.5rem;
+}
+
+.rail[data-axis="x"] .grip:hover .handle,
+.rail[data-axis="x"] .grip:active .handle {
+  width: 100%;
+  height: 0.5rem;
+}
+
+/* The name of the panel on screen, riding above the handle. */
+.label {
+  position: absolute;
+  bottom: calc(100% + 0.2rem);
+  left: 50%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 4px 14px rgba(0, 0, 0, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  color: var(--fg);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  translate: -50% 0.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease, translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.label[data-shown="true"] {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.count {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}

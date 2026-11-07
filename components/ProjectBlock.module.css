@@ -1,0 +1,236 @@
+/* One project: two rows of tiles on an 18-column grid (8 + 5 + 5 on top, 5 + 5 + 8 below). */
+.block {
+  --row: clamp(13rem, 38svh, 28rem);
+  --gap: clamp(0.5rem, 0.9vw, 0.875rem);
+  transform-origin: 50% 50%;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  gap: var(--gap);
+  border-radius: 1.1rem;
+}
+
+.grid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.full .tile:nth-child(1),
+.single .tile:nth-child(1),
+.full .tile:nth-child(6) {
+  grid-column: span 8;
+}
+
+.full .tile:nth-child(n + 2):nth-child(-n + 5),
+.single .tile:nth-child(n + 2) {
+  grid-column: span 5;
+}
+
+/* ---------- Tiles ---------- */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--c1);
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  transition: scale 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A hairline edge, so artwork on a white ground still reads as a tile against the white page. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tile:hover .media {
+    scale: 1.045;
+  }
+}
+
+/* Cover brings its own corners and frame; inside a tile it just fills. */
+.fill.fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  height: 100%;
+  padding: 7% 6%;
+  background:
+    radial-gradient(90% 80% at 30% 15%, color-mix(in srgb, var(--c2) 45%, transparent) 0%, transparent 60%),
+    var(--c1);
+}
+
+.screen {
+  width: auto;
+  height: 100%;
+  max-width: 30%;
+  object-fit: contain;
+  border-radius: clamp(0.6rem, 1.2vw, 1.1rem);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* A lone phone may take more of its tile. */
+.tile[data-kind="phone"] .screen {
+  max-width: 80%;
+}
+
+/* The project's name on its own colour, like a brand card. */
+.tile[data-kind="title"] .media {
+  display: flex;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(1rem, 1.8vw, 1.6rem);
+  color: var(--title-ink);
+  background: var(--c1);
+}
+
+.number,
+.meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--c2);
+  color: var(--c1);
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Washed out away from the middle of the screen (opacity set from scroll) ---------- */
+.wash {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* ---------- The hover tag: a dark pill running the project's tools ---------- */
+.tag {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 15rem;
+  margin: 0.9rem 0 0 0.9rem;
+  padding: 0.45rem 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 200ms ease, scale 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tag[data-shown="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  white-space: pre;
+  animation: ticker 9s linear infinite;
+}
+
+.ticker span {
+  padding-left: 0.9rem;
+}
+
+@keyframes ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (hover: none) {
+  .tag {
+    display: none;
+  }
+}
+
+/* The site-wide rule shortens animations; a looping one must stop outright instead of flickering. */
+@media (prefers-reduced-motion: reduce) {
+  /* Set here, not in script, so the server and browser render the same first frame. */
+  .block {
+    transform: none !important;
+  }
+
+  .ticker {
+    animation: none;
+  }
+
+  .media {
+    transition: none;
+  }
+}
+
+/* ---------- Phones: two columns, the wide tiles across both ---------- */
+@media (max-width: 760px) {
+  .block {
+    --row: clamp(10rem, 26svh, 15rem);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .full .tile:nth-child(1),
+  .single .tile:nth-child(1),
+  .full .tile:nth-child(6) {
+    grid-column: span 2;
+  }
+
+  .full .tile:nth-child(n + 2):nth-child(-n + 5),
+  .single .tile:nth-child(n + 2) {
+    grid-column: span 1;
+  }
+}

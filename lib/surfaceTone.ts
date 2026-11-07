@@ -3,7 +3,7 @@
 
 export type SurfaceTone = "light" | "dark";
 
-/** Where the dark quiet colour starts to out-contrast the light one. The loud orange lands above it. */
+/** Where the dark quiet colour starts to out-contrast the light one. Sage and ink land below it, so they take light text. */
 const LIGHT_SURFACE_LUMINANCE = 0.18;
 /** Anything more see-through than this doesn't decide the tone: what's behind it does. */
 const MIN_OPAQUE_ALPHA = 0.5;

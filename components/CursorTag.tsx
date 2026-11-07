@@ -12,6 +12,11 @@ const DRIFT = { stiffness: 70, damping: 11, mass: 0.8 };
 const LEAN_SPEED = 1500;
 const LEAN_DEGREES = 14;
 
+/** Over these, the page shows its own label at the pointer, so the bubble steps aside. */
+const OWN_CURSOR = "[data-own-cursor]";
+
+const overOwnCursor = (event: PointerEvent) => event.target instanceof Element && event.target.closest(OWN_CURSOR) !== null;
+
 /** A white "L" bubble floating just above the visitor's normal arrow, bobbing as it follows. */
 export function CursorTag() {
   const reduceMotion = useReducedMotion();
@@ -35,11 +40,12 @@ export function CursorTag() {
         y.jump(event.clientY);
         followX.jump(event.clientX);
         followY.jump(event.clientY);
-        setShown(true);
+        setShown(!overOwnCursor(event));
         return;
       }
       x.set(event.clientX);
       y.set(event.clientY);
+      setShown(!overOwnCursor(event));
     };
     const onLeave = () => {
       inside = false;

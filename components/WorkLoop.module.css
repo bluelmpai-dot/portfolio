@@ -2,14 +2,24 @@
 .work {
   --spine: clamp(2.75rem, 4vw, 4rem);
   --gap: clamp(0.5rem, 1vw, 1rem);
-  height: calc(var(--count) * 100svh);
+  --panel-width: calc(var(--count) * 100vw);
 }
 
 .pin {
   position: sticky;
-  top: 0;
+  left: 0;
+  width: 100vw;
   height: 100svh;
-  padding: 5.5rem var(--gutter) clamp(1rem, 2vw, 2rem);
+  padding: 5.5rem var(--gutter) 4.5rem;
+}
+
+/* In the strip between the top bar and the stage, so it shows whichever project is open. */
+.all {
+  position: absolute;
+  z-index: 1;
+  top: 3.85rem;
+  right: var(--gutter);
+  font-size: 0.875rem;
 }
 
 .list {
@@ -25,7 +35,7 @@
   position: relative;
   flex: 0 0 var(--spine);
   overflow: hidden;
-  transition: flex-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1), flex-basis 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: flex-grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1), flex-basis 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .item[data-active="true"] {
@@ -73,12 +83,21 @@
   transition-delay: 150ms;
 }
 
+/* Like a product tile: a soft deep shadow, and it settles up to full size as its project opens. */
 .cover {
   height: 100%;
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 30px 70px -20px rgba(0, 0, 0, 0.28);
+  scale: 0.94;
+  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Artwork with a tall version swaps to it on phones. */
-.tallOnly {
+.item[data-active="true"] .cover {
+  scale: 1;
+}
+
+/* Artwork with a tall version swaps to it on phones. Doubled classes so these beat Cover's own
+   display, whichever stylesheet happens to load last. */
+.tallOnly.tallOnly {
   display: none;
 }
 
@@ -89,11 +108,11 @@
 }
 
 @media (max-width: 600px) {
-  .wideOnly {
+  .wideOnly.wideOnly {
     display: none;
   }
 
-  .tallOnly {
+  .tallOnly.tallOnly {
     display: grid;
   }
 }
@@ -114,26 +133,36 @@
 }
 
 .summary {
-  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
-.view {
-  margin-top: 0.5rem;
-  padding-bottom: 0.1em;
-  border-bottom: 1px solid currentColor;
-  transition: color 150ms ease;
+/* Apple's solid blue pill. It's part of the card's link (a link can't hold another), so the
+   whole card presses it. */
+.view.view {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9375rem;
 }
 
-.link:hover .view {
-  color: var(--accent);
+@media (hover: hover) {
+  .link:hover .view {
+    border-color: var(--blue-hover);
+    background: var(--blue-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .item,
-  .panel {
+  .panel,
+  .cover {
     transition: none;
+  }
+
+  .cover {
+    scale: 1;
   }
 }
 

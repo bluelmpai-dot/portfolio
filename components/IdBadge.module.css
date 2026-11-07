@@ -1,0 +1,204 @@
+/* A full screen with the badge hanging in it, from above the top edge. */
+.pass {
+  --card-height: min(calc(100svh - 17rem), 36rem);
+  --card-width: min(calc(var(--card-height) * 5 / 7), 84vw);
+  --clip-height: 4.6rem;
+  /* Extra strap hidden above the screen, for when it's pulled down or swung aside. */
+  --strap-above: 40svh;
+  --holder: var(--quiet-dark);
+  --strap: var(--blue);
+  position: relative;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: clip;
+}
+
+.arrive {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: badge-drop 950ms cubic-bezier(0.2, 1.25, 0.4, 1) both;
+  }
+}
+
+@keyframes badge-drop {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+/* A zero-width point at the top of the screen: everything turns about it. */
+.pivot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  width: 0;
+  transform-origin: 50% 0;
+}
+
+.hanger {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- The lanyard ---------- */
+.strap {
+  width: clamp(2rem, 2.8vw, 2.75rem);
+  height: calc(100svh - var(--card-height) - var(--clip-height) - 5.5rem + var(--strap-above));
+  margin-top: calc(var(--strap-above) * -1);
+  overflow: hidden;
+  background: var(--strap);
+  color: var(--quiet-light);
+}
+
+.strap span {
+  display: block;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: clamp(2rem, 2.8vw, 2.75rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.clip {
+  display: block;
+  width: auto;
+  height: var(--clip-height);
+  margin-bottom: -1px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.clamp {
+  fill: var(--fg);
+}
+
+.wire {
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+
+.tab {
+  fill: var(--holder);
+}
+
+/* ---------- The badge ---------- */
+.card {
+  width: var(--card-width);
+  aspect-ratio: 5 / 7;
+  padding: calc(var(--card-width) * 0.055);
+  border-radius: calc(var(--card-width) * 0.075);
+  background: var(--holder);
+  box-shadow: var(--shadow-lg);
+  transform-origin: 50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  container-type: inline-size;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* Everything inside is sized to the card, so it stays one object at any size. */
+.paper {
+  --fg: var(--quiet-dark);
+  --fg-2: rgba(28, 28, 28, 0.72);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 3.6cqw;
+  height: 100%;
+  padding: 4.5cqw;
+  border-radius: 2.5cqw;
+  color: var(--fg);
+  background: var(--quiet-light);
+}
+
+.head,
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: max(3cqw, 0.5625rem);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.foot {
+  padding-top: 3.2cqw;
+  border-top: 1px solid rgba(28, 28, 28, 0.3);
+}
+
+.photo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 2cqw;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Crops to the hat and face, leaving out the room and the cup. */
+  object-position: 60% 12%;
+  scale: 1.5;
+  transform-origin: 60% 22%;
+  pointer-events: none;
+}
+
+.name {
+  margin: 0;
+  font-size: 10.6cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.role {
+  margin: 1.2cqw 0 0;
+  font-size: 4.4cqw;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--fg-2);
+}
+
+.hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  margin: 0;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    cursor: default;
+  }
+
+  .hint {
+    display: none;
+  }
+}

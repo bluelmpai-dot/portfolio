@@ -78,25 +78,6 @@
   mix-blend-mode: multiply;
 }
 
-/* Multiply would sink the ink into dark paper, so the drawing sits on a light disc, as on Home. */
-:global([data-theme="dark"]) .face {
-  isolation: isolate;
-}
-
-/* Past the disc there's nothing to multiply against, so the drawing's white corners are clipped. */
-:global([data-theme="dark"]) .avatar {
-  border-radius: 50%;
-}
-
-:global([data-theme="dark"]) .face::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--quiet-light);
-}
-
 /* A black speech box pointing at the face. */
 .bubble {
   position: absolute;
@@ -134,25 +115,7 @@
   border-left: 12px solid var(--bubble-bg);
 }
 
-/* ---------- Bottom: the photo beside the statement, bio and lists ---------- */
-.bottom {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  align-items: end;
-}
-
-/* Cropped from the bottom to leave out the cup at the photo's edge. */
-.photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 15 / 17;
-  object-fit: cover;
-  object-position: top;
-  border-radius: var(--radius);
-}
-
+/* ---------- Bottom: the statement, bio and lists ---------- */
 .details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -263,9 +226,5 @@
     border-inline: 10px solid transparent;
     border-block: 0;
     border-top: 12px solid var(--bubble-bg);
-  }
-
-  .bottom {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

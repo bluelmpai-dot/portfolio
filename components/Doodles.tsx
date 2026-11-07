@@ -47,24 +47,6 @@ export function Sparkle({ className }: DoodleProps) {
   );
 }
 
-/** The pencil from the avatar: halftone body, sharpened tip. */
-export function Pencil({ className }: DoodleProps) {
-  const body = "M34 14H112a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H34Z";
-  return (
-    <Ink viewBox="0 0 130 50" className={className}>
-      {({ dots }) => (
-        <g transform="rotate(-14 65 25)">
-          <path d={body} className={styles.paper} stroke="none" />
-          <path d={body} fill={`url(#${dots})`} />
-          <path d="M100 14v22" />
-          <path d="M34 14 8 25l26 11Z" className={styles.paper} />
-          <path d="M8 25l8.5-3.6v7.2Z" fill="currentColor" stroke="none" />
-        </g>
-      )}
-    </Ink>
-  );
-}
-
 const RING_X = [30, 44, 58, 72, 86, 100];
 
 /** A spiral sketchbook with colour swatches and a squiggle. */

@@ -4,11 +4,9 @@ import { Nav } from "@/components/Nav";
 import { CursorTag } from "@/components/CursorTag";
 import { Footer } from "@/components/Footer";
 import { FooterGate } from "@/components/FooterGate";
-import { ScrollPencil } from "@/components/ScrollPencil";
+import { ScrollHandle } from "@/components/ScrollHandle";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { ThemeSync } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,17 +17,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e9e6dc",
-  colorScheme: "light dark",
+  // Without this, phones zoom out to fit a sideways page, which caps how far it can scroll.
+  width: "device-width",
+  initialScale: 1,
+  minimumScale: 1,
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The script sets the theme on <html> before React arrives, which React would otherwise flag.
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
+    <html lang="en">
       <body>
         <a className="skip-link" href="#main">
           Skip to content
@@ -40,8 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
         </FooterGate>
         <SmoothScroll />
-        <ScrollPencil />
-        <ThemeSync />
+        <ScrollHandle />
         <CursorTag />
       </body>
     </html>

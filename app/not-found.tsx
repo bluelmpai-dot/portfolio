@@ -16,8 +16,8 @@ export default function NotFound() {
         This page wandered <span className="serif">off.</span>
       </h1>
       <p className="muted" style={{ marginTop: "1rem" }}>
-        <Link href="/" style={{ color: "var(--accent)" }}>
-          Head back home →
+        <Link href="/" className="text-link">
+          Head back home ›
         </Link>
       </p>
     </section>
