@@ -1,100 +1,150 @@
-/* ---------- Skills: a wall of ruled rows filling the panel, each looping its own way ---------- */
-.marquee {
-  /* Clears the top bar above and the scroll handle below. */
-  --rows-top: 4.75rem;
-  --rows-bottom: 2.25rem;
-  overflow: clip;
-  padding-block: var(--rows-top) var(--rows-bottom);
-  view-timeline: --skills-panel inline;
-}
-
-.rows {
+/* The index page: title down the left, the skills as ruled lines, the tools on the right. */
+.index {
   display: grid;
-  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-  height: 100%;
-  border-bottom: 1px solid var(--line);
+  align-content: center;
+  padding-block: clamp(5rem, 9vw, 7rem) clamp(3.5rem, 5vw, 4.5rem);
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  min-height: 0;
-  overflow: clip;
-  border-top: 1px solid var(--line);
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 3.4fr) minmax(0, 1.3fr);
+  gap: 2rem clamp(1.5rem, 3.5vw, 4rem);
+  align-items: start;
 }
 
-/* The words slide as the panel crosses the screen, on top of their own drift. */
-.travel {
-  flex: none;
-  margin-left: -28vw;
+.head,
+.tools {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--fg);
 }
 
-.row:nth-child(even) .travel,
-.row:nth-child(even) .track {
-  animation-direction: reverse;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .travel {
-      animation: skills-travel linear both;
-      animation-timeline: --skills-panel;
-    }
-  }
-}
-
-@keyframes skills-travel {
-  from {
-    transform: translateX(-14vw);
-  }
-  to {
-    transform: translateX(14vw);
-  }
-}
-
-/* Identical sets side by side. Starting half a track to the left and sliding back to 0
-   moves the words rightward, and the jump at the end lands on an identical frame. */
-.track {
-  display: flex;
-  width: max-content;
-  animation: drift-right 120s linear infinite;
-}
-
-.marquee:hover .track {
-  animation-play-state: paused;
-}
-
-@keyframes drift-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.skill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding-right: 0.35em;
-  /* Sized to its row, so the rows fill the screen whatever its shape. */
-  font-size: calc((100svh - var(--rows-top) - var(--rows-bottom)) / var(--rows) * 0.9);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-
-/* Scoped under .skill so it outranks the doodle's own ink colour. */
-.skill .sparkle {
-  width: 0.45em;
-  height: 0.45em;
+.folio {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.9;
   color: var(--accent);
 }
 
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+/* ---------- The entries ---------- */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--fg);
+}
+
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.12em 0.2em;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  /* Sized by height as well, so five entries always fit one screen. */
+  font-size: min(5.6vw, 10.5svh, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  transition: padding-left 350ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease;
+}
+
+.skill {
+  white-space: nowrap;
+}
+
+/* Dots running from the skill out to its number, as in a printed contents page. */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--fg-3);
+  translate: 0 -0.2em;
+}
+
+.number {
+  font-style: italic;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .entry:hover {
+    padding-left: 0.3em;
+    font-style: italic;
+    color: var(--accent);
+  }
+}
+
+/* ---------- Tools ---------- */
+.tools ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.tools li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 3.4fr);
+  }
+
+  .tools {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .head {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 0.9rem;
+  }
+
+  .folio {
+    grid-row: span 2;
+    font-size: 3.25rem;
+  }
+
+  .entry {
+    font-size: min(9.4vw, 8svh);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
+  .entry {
+    transition: none;
   }
 }

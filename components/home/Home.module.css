@@ -1,0 +1,563 @@
+/* Home: centred sections that alternate between paper and ink, each opened by a huge capital headline. */
+
+/* ---------- The two section tones ---------- */
+.paper,
+.ink {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+  text-align: center;
+}
+
+.paper {
+  background: var(--home-paper, #f4f4f2);
+  color: var(--fg);
+}
+
+:global(:root[data-theme="dark"]) .paper {
+  --home-paper: var(--bg);
+}
+
+/* Ink sections are black in both themes, with their own light text colours. */
+.ink {
+  --fg: #f5f5f7;
+  --fg-2: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.16);
+  background: #0c0c0e;
+  color: var(--fg);
+}
+
+:global(:root[data-theme="dark"]) .ink {
+  border-block: 1px solid var(--line);
+}
+
+/* ---------- The headline block ---------- */
+.display {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+.kicker {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.headline {
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: clamp(2.6rem, 7.4vw, 6.75rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+/* Capped by height too, so four lines always fit the first screen. */
+.headlineHero {
+  font-size: clamp(3.25rem, min(12.5vw, 16svh), 12rem);
+}
+
+.thin {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+/* A serif link on a wavy blue line, with a small blue arrow tile. */
+.wavy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  transition: scale 100ms ease-out;
+}
+
+.wavyText {
+  text-decoration: underline wavy var(--blue) 2px;
+  text-underline-offset: 0.35em;
+}
+
+.arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--blue);
+  transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .wavy:hover .arrow {
+    translate: 0.2rem 0;
+  }
+}
+
+.wavy:active {
+  scale: 0.97;
+}
+
+/* ---------- 1. Opening screen ---------- */
+.hero {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+  min-height: 100svh;
+  padding: 4.5rem 0 0;
+  overflow: clip;
+}
+
+.heroBody {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  padding: 1.5rem var(--gutter) 2.5rem;
+}
+
+/* A round badge that turns slowly in the corner. */
+.badge {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 5.25rem;
+  width: clamp(4.75rem, 8vw, 7rem);
+  animation: spin 16s linear infinite;
+}
+
+.badge circle {
+  fill: var(--blue);
+}
+
+.badge text {
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: 11.6px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  fill: #ffffff;
+}
+
+.badgeStar {
+  fill: #ffffff;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* What I do and what I use, drifting along the foot of the screen. */
+.ticker {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: ticker 36s linear infinite;
+}
+
+.tickerTrack ul {
+  display: flex;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0 clamp(2rem, 4vw, 3.5rem) 0 0;
+  list-style: none;
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tickerTrack li:nth-child(even) {
+  color: var(--blue-text);
+}
+
+@keyframes ticker {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* ---------- 2. Who I am ---------- */
+.about {
+  grid-template-columns: auto minmax(0, 34rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+/* The dithered face, printed on white in a thick blue frame, hung a little crooked. */
+.portrait {
+  --paper: #ffffff;
+  --ink: #1d1d1f;
+  position: relative;
+  width: clamp(15rem, 26vw, 23rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 12px solid var(--blue);
+  background: var(--paper);
+  rotate: -4deg;
+}
+
+.portraitArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.aboutText {
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  text-align: left;
+}
+
+.aboutText .display {
+  justify-items: start;
+}
+
+.lede {
+  max-width: 28em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+/* ---------- 3. Recent work: framed cards that pile up ---------- */
+.work {
+  /* Sticky cards need a scrolling ancestor that doesn't clip. */
+  overflow: visible;
+}
+
+.stack {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  /* Never taller than the screen, so a stuck card always shows whole. */
+  width: min(100%, 62rem, calc((100svh - 12rem) * 16 / 9));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card sticks a little lower than the one before, leaving the earlier frames peeking out above. */
+.card {
+  position: sticky;
+  top: calc(5rem + var(--i) * 0.9rem);
+}
+
+.cardLink {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: clamp(8px, 1vw, 14px) solid var(--frame);
+  background: var(--frame);
+}
+
+/* Doubled class so these beat Cover's own position and corners, whichever stylesheet loads last. */
+.cardCover.cardCover {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+  pointer-events: none;
+}
+
+.cardMeta {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.25em 0.65em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d1d1f;
+  background: #ffffff;
+}
+
+.cardTitle {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 clamp(0.6rem, 1.6vw, 1.25rem);
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: clamp(1.75rem, 5.4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .cardLink:hover .cardCover {
+    scale: 1.04;
+  }
+}
+
+.cardLink:active {
+  scale: 0.99;
+}
+
+/* ---------- 4. What I do: three tilted cards ---------- */
+.tiltRow {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 1.5rem 0;
+  list-style: none;
+}
+
+.tiltSlot + .tiltSlot {
+  margin-left: -1rem;
+}
+
+.tilt {
+  display: grid;
+  gap: 0.3rem;
+  width: clamp(13rem, 24vw, 21rem);
+  padding: clamp(8px, 1vw, 12px) clamp(8px, 1vw, 12px) 1.1rem;
+  color: var(--frame-ink);
+  background: var(--frame);
+  transition: rotate 450ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tiltSlot:nth-child(1) .tilt {
+  rotate: -5deg;
+}
+
+.tiltSlot:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  translate: 0 -1.5rem;
+}
+
+.tiltSlot:nth-child(2) .tilt {
+  rotate: 2deg;
+}
+
+.tiltSlot:nth-child(3) .tilt {
+  rotate: 6deg;
+}
+
+@media (hover: hover) {
+  .tiltSlot:hover {
+    position: relative;
+    z-index: 2;
+  }
+
+  .tiltSlot .tilt:hover {
+    rotate: 0deg;
+    scale: 1.04;
+  }
+}
+
+.tiltImage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.tiltImage img {
+  object-fit: cover;
+}
+
+.tiltTitle {
+  margin-top: 0.6rem;
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.tiltLine {
+  max-width: 13em;
+  margin-inline: auto;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  line-height: 1.12;
+}
+
+/* ---------- 5. Playground: pieces pinned to a wall ---------- */
+.play {
+  padding-top: 0;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  width: min(100%, 80rem);
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+}
+
+.pin:nth-child(1) { margin-top: 1rem; }
+.pin:nth-child(2) { margin-top: 6rem; }
+.pin:nth-child(3) { margin-top: 0; }
+.pin:nth-child(4) { margin-top: 7.5rem; }
+.pin:nth-child(5) { margin-top: 3rem; }
+
+.pinLink {
+  position: relative;
+  display: block;
+  transition: rotate 450ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pin:nth-child(odd) .pinLink { rotate: -2.5deg; }
+.pin:nth-child(even) .pinLink { rotate: 2.5deg; }
+
+.pinLink img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
+}
+
+/* The piece's name as a chunky sticker with a white edge. */
+.sticker {
+  position: absolute;
+  top: -0.9rem;
+  left: -0.5rem;
+  max-width: 110%;
+  font-family: var(--font-heavy), var(--font-sans);
+  font-size: clamp(1.1rem, 1.9vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+  -webkit-text-stroke: 7px #ffffff;
+  paint-order: stroke fill;
+  rotate: -7deg;
+}
+
+.pin:nth-child(even) .sticker {
+  top: auto;
+  bottom: -0.7rem;
+  left: auto;
+  right: -0.5rem;
+  color: #1d1d1f;
+  rotate: 6deg;
+}
+
+@media (hover: hover) {
+  .pinLink:hover {
+    rotate: 0deg;
+    scale: 1.05;
+  }
+}
+
+/* ---------- 6. The closing ask ---------- */
+.cta {
+  padding-block: clamp(7rem, 15vw, 12rem);
+}
+
+.ctaLine {
+  margin-top: -1rem;
+  color: var(--fg-2);
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 900px) {
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pin:nth-child(4) { margin-top: 1rem; }
+  .pin:nth-child(5) { margin-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .aboutText,
+  .aboutText .display {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .stack {
+    width: 100%;
+  }
+
+  .cardLink {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tiltRow {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .tiltSlot + .tiltSlot {
+    margin-left: 0;
+  }
+
+  .tiltSlot:nth-child(2) {
+    translate: none;
+  }
+
+  .tilt {
+    width: min(72vw, 19rem);
+  }
+
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .pin:nth-child(n) { margin-top: 0; }
+  .pin:nth-child(even) { margin-top: 2.5rem; }
+
+  .badge {
+    bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .tickerTrack {
+    animation: none;
+  }
+
+  .tilt,
+  .pinLink,
+  .cardCover,
+  .arrow {
+    transition: none;
+  }
+}

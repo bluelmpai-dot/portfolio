@@ -83,6 +83,11 @@ function mediaLuminance(element: HTMLImageElement | HTMLCanvasElement, x: number
 function luminanceAt(x: number, y: number, ignored: Element) {
   for (const element of document.elementsFromPoint(x, y)) {
     if (ignored.contains(element)) continue;
+    // Inside a marked zone the zone's own background answers, whatever pictures sit on it: a bar
+    // over a busy section then keeps one steady tone instead of flickering with each image.
+    const zone = element.closest("[data-surface-zone]");
+    const zoneLuminance = zone ? backgroundLuminance(zone) : null;
+    if (zoneLuminance !== null) return zoneLuminance;
     const isMedia = element instanceof HTMLImageElement || element instanceof HTMLCanvasElement;
     const luminance = (isMedia ? mediaLuminance(element, x, y) : null) ?? backgroundLuminance(element);
     if (luminance !== null) return luminance;

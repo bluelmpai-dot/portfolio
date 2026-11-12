@@ -4,8 +4,8 @@ export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
-/** The browser bar matches the page: white in light mode, black in dark. */
-const BROWSER_BAR_COLOURS: Record<Theme, string> = { light: "#ffffff", dark: "#000000" };
+/** The browser bar matches the page: paper in light mode, black in dark. */
+const BROWSER_BAR_COLOURS: Record<Theme, string> = { light: "#ecece4", dark: "#000000" };
 
 /** Runs before the first paint, so a dark-mode visitor never sees a flash of light. */
 export const THEME_INIT_SCRIPT = `(function(){var t;try{t=localStorage.getItem("${STORAGE_KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("${DARK_QUERY}").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
@@ -61,4 +61,23 @@ export function followDeviceTheme() {
   };
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
+}
+
+const INTRO_KEY = "intro";
+
+/** Runs before the first paint: marks the page when this session has already seen the intro, so it never flashes. */
+export const INTRO_INIT_SCRIPT = `(function(){try{if(sessionStorage.getItem("${INTRO_KEY}"))document.documentElement.dataset.intro="seen"}catch(e){}})()`;
+
+export function introSeen() {
+  return document.documentElement.dataset.intro === "seen";
+}
+
+/** Remembers, for this browser session, that the intro has played. */
+export function markIntroSeen() {
+  document.documentElement.dataset.intro = "seen";
+  try {
+    sessionStorage.setItem(INTRO_KEY, "1");
+  } catch {
+    // Storage blocked: the intro just plays again next time.
+  }
 }

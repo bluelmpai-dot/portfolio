@@ -45,7 +45,8 @@ export function WorkLoop() {
                   )}
                   <div className={styles.details}>
                     <p className={styles.number}>
-                      ({String(index + 1).padStart(2, "0")}) · {project.year}
+                      <em>{String(index + 1).padStart(2, "0")}</em>
+                      <span>Feature · {project.year}</span>
                     </p>
                     <p className={styles.category}>{project.category}</p>
                     <p className={styles.summary}>{project.summary}</p>

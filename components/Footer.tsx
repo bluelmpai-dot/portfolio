@@ -78,7 +78,10 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <p>
-            © {new Date().getFullYear()} {site.name} · {site.location} <LocalTime timeZone={site.timeZone} />
+            © {new Date().getFullYear()} {site.name} · {site.location} <LocalTime timeZone={site.timeZone} /> ·{" "}
+            <Link href="/privacy" className={styles.legal}>
+              Privacy
+            </Link>
           </p>
           <a href="#main" className={styles.backLink}>
             <span className={styles.backUp}>Back to top ↑</span>

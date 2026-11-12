@@ -8,6 +8,15 @@ import styles from "./Intro.module.css";
 
 /** How faint a word is before the scroll reaches it. */
 const UNREAD = 0.14;
+/** This page's number in the issue: the cover is 01. */
+const FOLIO = "02";
+/** The short facts printed beside the letter. */
+const AT_A_GLANCE = [
+  { term: "From", detail: site.location },
+  { term: "Studying", detail: site.now.slice(1).join(", ") },
+  { term: "Loves", detail: site.likes.join(", ") },
+  { term: "Works in", detail: site.tools.join(", ") },
+];
 
 /** One word, darkening as the scroll reaches it. Reduced motion shows it fully (in CSS, so server and browser agree). */
 function Word({ word, start, end, progress }: { word: string; start: number; end: number; progress: MotionValue<number> }) {
@@ -21,7 +30,7 @@ function Word({ word, start, end, progress }: { word: string; start: number; end
   );
 }
 
-/** A short hello whose words darken one by one as the page scrolls past. */
+/** The editor's letter: a short hello whose words darken as the page turns to it, with the facts in a sidebar. */
 export function Intro() {
   const ref = useRef<HTMLParagraphElement>(null);
   // Every word is dark by the time the whole paragraph has come on screen from the right.
@@ -32,18 +41,22 @@ export function Intro() {
   let index = 0;
 
   return (
-    <section className={styles.intro} data-panel="Who I am" aria-labelledby="intro-title">
+    <section className={styles.letter} data-panel="Who I am" aria-labelledby="intro-title">
       <div className={`container ${styles.grid}`}>
-        <h2 id="intro-title" className={`eyebrow ${styles.label}`}>
-          Who I am
-        </h2>
+        <header className={styles.head}>
+          <p className={styles.folio} aria-hidden="true">
+            {FOLIO}
+          </p>
+          <h2 id="intro-title" className={styles.kicker}>
+            Who I am
+          </h2>
+          <p className={styles.dek}>A letter from the designer</p>
+        </header>
+
         <div className={styles.body}>
           <p ref={ref} className={styles.text}>
             {sentences.map((words, sentence) => (
-              <span
-                key={sentence}
-                className={sentence === sentences.length - 1 ? styles.closing : undefined}
-              >
+              <span key={sentence} className={sentence === sentences.length - 1 ? styles.closing : undefined}>
                 {words.map((word) => {
                   const at = index++;
                   return <Word key={at} word={word} start={at / total} end={(at + 1) / total} progress={scrollXProgress} />;
@@ -51,10 +64,25 @@ export function Intro() {
               </span>
             ))}
           </p>
+          <p className={styles.sign}>— {site.name.split(" ")[0]}</p>
           <Link href="/about" className="text-link">
-            More about me
+            More about me ›
           </Link>
         </div>
+
+        <aside className={styles.glance} aria-labelledby="glance-title">
+          <h3 id="glance-title" className={styles.kicker}>
+            At a glance
+          </h3>
+          <dl>
+            {AT_A_GLANCE.map((fact) => (
+              <div key={fact.term} className={styles.fact}>
+                <dt>{fact.term}</dt>
+                <dd>{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );

@@ -45,10 +45,11 @@
   writing-mode: vertical-rl;
   rotate: 180deg;
   text-align: right;
-  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 400;
   line-height: var(--spine);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--fg-3);
   transition: color 300ms ease;
 }
@@ -123,11 +124,36 @@
   font-variant-numeric: tabular-nums;
 }
 
-.summary {
-  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+/* The feature's number, as large as a magazine folio, over its small label. */
+.number {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.number em {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--accent);
+}
+
+/* The standfirst: the project's one line, set like a magazine headline. */
+.summary {
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--fg);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 /* Apple's solid blue pill. It's part of the card's link (a link can't hold another), so the
@@ -169,7 +195,11 @@
   }
 
   .spine {
-    font-size: 1rem;
+    font-size: 1.15rem;
+  }
+
+  .number em {
+    font-size: 2.5rem;
   }
 
   .panel {
@@ -183,6 +213,6 @@
   }
 
   .summary {
-    font-size: 1.0625rem;
+    font-size: 1.3rem;
   }
 }

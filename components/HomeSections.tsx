@@ -1,38 +1,46 @@
-"use client";
-
-import type { CSSProperties } from "react";
 import { site } from "@/data/site";
-import { Sparkle } from "./Doodles";
 import styles from "./HomeSections.module.css";
 
-/** Copies of a skill in its moving row. A row slides by half its width, so this must be even,
-    and half a row of even the shortest skill must be wider than the widest screen. */
-const MARQUEE_COPIES = 16;
+/** This page's number in the issue. */
+const FOLIO = "04";
 
-/** A wall of my skills filling the screen, one huge row each, drifting in turn left and right. */
-export function SkillsMarquee() {
+/** The skills as a magazine index: each one a ruled line with a dotted leader out to its number. */
+export function IssueIndex() {
   return (
-    <section className={styles.marquee} data-panel="Skills" aria-label="Skills">
-      <ul className="visually-hidden">
-        {site.services.map((skill) => (
-          <li key={skill}>{skill}</li>
-        ))}
-      </ul>
-      <div className={styles.rows} style={{ "--rows": site.services.length } as CSSProperties} aria-hidden="true">
-        {site.services.map((skill) => (
-          <div key={skill} className={styles.row}>
-            <div className={styles.travel}>
-              <div className={styles.track}>
-                {Array.from({ length: MARQUEE_COPIES }, (_, copy) => (
-                  <span key={copy} className={styles.skill}>
-                    {skill}
-                    <Sparkle className={styles.sparkle} />
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
+    <section className={styles.index} data-panel="Skills" aria-labelledby="index-title">
+      <div className={`container ${styles.grid}`}>
+        <header className={styles.head}>
+          <p className={styles.folio} aria-hidden="true">
+            {FOLIO}
+          </p>
+          <p className={styles.kicker}>Index</p>
+          <h2 id="index-title" className={styles.title}>
+            What I <em>do</em>
+          </h2>
+        </header>
+
+        <ol className={styles.list}>
+          {site.services.map((skill, index) => (
+            <li key={skill} className={styles.entry}>
+              <span className={styles.skill}>{skill}</span>
+              <span className={styles.leader} aria-hidden="true" />
+              <span className={styles.number} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <aside className={styles.tools} aria-labelledby="tools-title">
+          <h3 id="tools-title" className={styles.kicker}>
+            Made with
+          </h3>
+          <ul>
+            {site.tools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );

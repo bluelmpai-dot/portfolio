@@ -46,12 +46,14 @@
 }
 
 .column a,
+.legal,
 .backLink {
   transition: color 150ms ease;
 }
 
 @media (hover: hover) {
   .column a:hover,
+  .legal:hover,
   .backLink:hover {
     color: var(--fg);
   }

@@ -1,44 +1,135 @@
-.intro {
+/* The editor's letter: page number and title down the left, the letter in large serif, facts on the right. */
+.letter {
   display: grid;
   align-content: center;
-  gap: clamp(3.5rem, 8vw, 7rem);
-  padding-block: clamp(5rem, 11vw, 10rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 11vw, 8rem) clamp(3.5rem, 5vw, 4.5rem);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 3.4fr) minmax(0, 1.3fr);
+  gap: 2rem clamp(1.5rem, 3.5vw, 4rem);
+  align-items: start;
 }
 
-.label {
-  padding-top: 0.6em;
+.head {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--fg);
+}
+
+/* The page number, huge and italic, like a magazine folio. */
+.folio {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.dek {
+  font-size: 0.8125rem;
+  color: var(--fg-2);
 }
 
 .body {
   display: grid;
   justify-items: start;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .text {
-  max-width: 24em;
-  font-size: clamp(1.75rem, 3.7vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  max-width: 19em;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.1vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
 
 .closing {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.sign {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  color: var(--fg-2);
+}
+
+/* ---------- The sidebar of facts, ruled like a table ---------- */
+.glance {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--fg);
+}
+
+.glance dl {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.fact dt {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--fg-2);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+/* ---------- Narrower screens: the facts drop away first, then the columns stack ---------- */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 3.4fr);
+  }
+
+  .glance {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .head {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 0.9rem;
+  }
+
+  .folio {
+    grid-row: span 2;
+    font-size: 3.25rem;
+  }
+
+  .text {
+    font-size: clamp(1.9rem, 8.6vw, 2.6rem);
   }
 }
 

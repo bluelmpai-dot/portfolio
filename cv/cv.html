@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lwin Min Paing — CV</title>
+<!-- One A4 page in the portfolio's style: the source of public/lwin-min-paing-cv.pdf. After editing,
+     from the project folder run:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=public/lwin-min-paing-cv.pdf "file://$PWD/cv/cv.html" -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #86868b;
+    --line: rgba(0, 0, 0, 0.12);
+    --blue: #0066cc;
+    --surface: #f5f5f7;
+    --sans: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "New York", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 15mm 13mm;
+    font: 400 9pt/1.45 var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: flex;
+    flex-direction: column;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  .head { display: flex; align-items: center; gap: 7mm; }
+  .avatar {
+    flex: none; width: 24mm; height: 24mm; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid var(--ink); background: #fff; rotate: -6deg;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; scale: 1.18; mix-blend-mode: multiply; }
+  h1 { font-size: 28pt; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .role { margin-top: 2mm; font-size: 12pt; font-weight: 500; letter-spacing: -0.015em; }
+  .role em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blue); }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; margin-top: 3mm; font-size: 8.5pt; color: var(--ink-2); }
+  .contact a { color: var(--blue); }
+
+  .intro {
+    margin-top: 7mm; padding: 4.5mm 5mm; border-radius: 3mm; background: var(--surface);
+    font-size: 10.5pt; line-height: 1.45; letter-spacing: -0.01em;
+  }
+
+  /* ---------- Body: work on the left, the rest on the right ---------- */
+  .cols { flex: 1; display: grid; grid-template-columns: 1fr 52mm; gap: 9mm; margin-top: 7mm; }
+  h2 {
+    padding-bottom: 1.6mm; margin-bottom: 3mm; border-bottom: 1px solid var(--line);
+    font-size: 8pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .side section + section { margin-top: 6.5mm; }
+
+  .project { display: grid; gap: 0.6mm; padding-bottom: 3.4mm; margin-bottom: 3.4mm; border-bottom: 1px solid var(--line); }
+  .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .project .top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .project h3 { font-size: 11pt; font-weight: 600; letter-spacing: -0.015em; }
+  .project .meta { font-size: 8pt; color: var(--ink-3); white-space: nowrap; }
+  .project .kind { font-size: 8.5pt; color: var(--ink-2); }
+  .project p { color: var(--ink); }
+  .project .tools { font-size: 8pt; color: var(--ink-3); }
+
+  .list { list-style: none; display: grid; gap: 1.2mm; }
+  .side p { color: var(--ink); }
+  .side .muted { color: var(--ink-2); font-size: 8.5pt; }
+  .side .strong { font-weight: 600; }
+
+  .foot {
+    display: flex; justify-content: space-between; margin-top: 6mm; padding-top: 3mm;
+    border-top: 1px solid var(--line); font-size: 7.5pt; color: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+  <header class="head">
+    <div class="avatar"><img src="../public/avatar.png" alt=""></div>
+    <div>
+      <h1>Lwin Min Paing</h1>
+      <p class="role">Brand &amp; UI <em>Designer</em></p>
+      <p class="contact">
+        <a href="mailto:bluelmpai@gmail.com">bluelmpai@gmail.com</a>
+        <a href="https://lwinminpaing.vercel.app">lwinminpaing.vercel.app</a>
+        <span>Myanmar</span>
+      </p>
+    </div>
+  </header>
+
+  <p class="intro">
+    Design student at Multimedia University, Cyberjaya. I design brand identities and interfaces that carry a
+    little of Myanmar's warmth — calm, clear and made with care. I love working on logos, branding and UI design.
+  </p>
+
+  <div class="cols">
+    <main>
+      <h2>Selected work</h2>
+
+      <article class="project">
+        <div class="top"><h3>Offwego</h3><span class="meta">2026 · Personal project</span></div>
+        <p class="kind">Travel iOS app · UI designer</p>
+        <p>A group-trip planner where friends collect stays, food, activities and photos in one shared place.</p>
+        <p class="tools">Figma, SwiftUI</p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Tinto</h3><span class="meta">2026 · Personal project · Live</span></div>
+        <p class="kind">Colour tool web app · Designer &amp; builder</p>
+        <p>Pulls the palette out of any photo and tests the colours on real designs.</p>
+        <p class="tools">Figma, HTML, CSS, JavaScript · tintocolors.netlify.app</p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Mya Thida</h3><span class="meta">2026 · Concept project</span></div>
+        <p class="kind">Brand identity for a creative institute · Brand designer</p>
+        <p>A corporate identity written in hand-crafted Myanmar script.</p>
+        <p class="tools">Adobe Illustrator, Adobe Photoshop</p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Red Tsunami</h3><span class="meta">2026 · Concept project</span></div>
+        <p class="kind">Logo for a film production company · Logo designer</p>
+        <p>A lowercase r and t built on a grid, beside a colon of two squares.</p>
+        <p class="tools">Adobe Illustrator</p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Elements of Burma</h3><span class="meta">2026 · Personal project</span></div>
+        <p class="kind">Illustration series · Illustrator</p>
+        <p>Four flat illustrations celebrating the quiet beauty of everyday Myanmar.</p>
+        <p class="tools">Adobe Illustrator</p>
+      </article>
+
+      <article class="project">
+        <div class="top"><h3>Late Set</h3><span class="meta">2026 · Personal project</span></div>
+        <p class="kind">Music illustration · Illustrator</p>
+        <p>A guitarist mid-song in a blue room, with a cold drink waiting on the side.</p>
+        <p class="tools">Adobe Illustrator</p>
+      </article>
+    </main>
+
+    <aside class="side">
+      <section>
+        <h2>Education</h2>
+        <p class="strong">Multimedia University</p>
+        <p class="muted">Cyberjaya, Malaysia</p>
+        <p style="margin-top: 1mm">Design student, currently studying</p>
+      </section>
+
+      <section>
+        <h2>What I do</h2>
+        <ul class="list">
+          <li>Brand identity</li>
+          <li>Logo design</li>
+          <li>UI design</li>
+          <li>Illustration</li>
+          <li>Interactive prototypes</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tools</h2>
+        <ul class="list">
+          <li>Figma</li>
+          <li>Adobe Illustrator</li>
+          <li>Adobe Photoshop</li>
+          <li>Adobe After Effects</li>
+          <li>HTML, CSS, JavaScript</li>
+          <li>SwiftUI</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Also</h2>
+        <ul class="list">
+          <li>Atonement, movie poster</li>
+          <li>Old &amp; New, Formula 1 concept</li>
+          <li>MacBook Pro M5 brochure</li>
+          <li>Vintage Macintosh icon</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Online</h2>
+        <ul class="list">
+          <li><a href="https://www.behance.net/lwinminpaing1">behance.net/lwinminpaing1</a></li>
+          <li><a href="https://dribbble.com/bluelmpai">dribbble.com/bluelmpai</a></li>
+          <li><a href="https://www.instagram.com/bluelmpai/">instagram.com/bluelmpai</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>Full case studies at lwinminpaing.vercel.app</span>
+    <span>Available for projects now</span>
+  </footer>
+</body>
+</html>

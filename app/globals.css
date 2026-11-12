@@ -1,30 +1,33 @@
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
-  /* Apple's light palette (dark mode below): white pages, light grey panels, near-black text, and one blue. */
+  /* Paper and ink (dark mode below): a warm off-white page, black text, and one yellow for the current thing. */
   --black: #000000;
   --graphite: #1d1d1f;
   --white: #f5f5f7;
   /* Filled buttons (#0071e3), and links on white (#0066cc). */
-  --blue: #0071e3;
-  --blue-hover: #0077ed;
-  --blue-text: #0066cc;
+  --blue: #0b0b0c;
+  --blue-hover: #2b2b2e;
+  --blue-text: #0b0b0c;
+  --paper: #ecece4;
+  --ink: #000000;
+  --yellow: #fff27a;
   /* Older names, kept so pieces read as "the light colour" and "the dark colour". */
   --quiet-light: var(--white);
   --quiet-dark: var(--graphite);
 
-  --bg: #ffffff;
-  --fg: var(--graphite);
-  --fg-2: #6e6e73;
-  --fg-3: #86868b;
+  --bg: var(--paper);
+  --fg: #0b0b0c;
+  --fg-2: #55554f;
+  --fg-3: #7d7d75;
   --line: rgba(0, 0, 0, 0.12);
   /* Light grey panels (the footer, the form card), and cards that sit on them. */
-  --surface: var(--white);
-  --card: #ffffff;
+  --surface: #e2e2d8;
+  --card: #f5f5ef;
   /* Faint surfaces: image placeholders and the huge background numerals. */
   --tint: rgba(0, 0, 0, 0.04);
-  --accent: var(--blue-text);
-  --accent-contrast: #ffffff;
+  --accent: var(--fg);
+  --accent-contrast: var(--bg);
   /* Frosted light glass, like Apple's nav: content blurs underneath. */
   --glass: rgba(255, 255, 255, 0.72);
   --glass-edge: rgba(0, 0, 0, 0.08);
@@ -41,7 +44,7 @@
 
   --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  --font-serif: var(--font-display), ui-serif, "New York", "Iowan Old Style", Georgia, serif;
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 90rem;
@@ -51,14 +54,16 @@
 /* ---------- Dark mode: Apple's dark palette, chosen with the switch in the top bar ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --blue-text: #2997ff;
+  --blue: #ecece4;
+  --blue-hover: #ffffff;
+  --blue-text: #ecece4;
   --bg: #000000;
-  --fg: var(--white);
+  --fg: #ecece4;
   --fg-2: #a1a1a6;
   --fg-3: #86868b;
   --line: rgba(255, 255, 255, 0.14);
-  --surface: var(--graphite);
-  --card: #2c2c2e;
+  --surface: #121212;
+  --card: #1c1c1c;
   --tint: rgba(255, 255, 255, 0.06);
   --glass: rgba(29, 29, 31, 0.72);
   --glass-edge: rgba(255, 255, 255, 0.1);
@@ -102,7 +107,7 @@ html {
   }
 }
 
-/* Clean white, like Apple's pages: depth comes from light and panels, not texture. */
+/* Paper and ink: flat colour, loud type. */
 body {
   margin: 0;
   background-color: var(--bg);
@@ -208,7 +213,7 @@ img {
 }
 
 .button {
-  color: #ffffff;
+  color: var(--bg);
   background: var(--blue);
 }
 
@@ -236,7 +241,7 @@ img {
   }
 
   .button-outline:hover {
-    color: #ffffff;
+    color: var(--bg);
     background: var(--blue);
     border-color: var(--blue);
   }
@@ -346,4 +351,33 @@ img {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
   }
+}
+
+/* ---------- The new shell's shared type ---------- */
+/* Small capital labels, as on a spec sheet. */
+.label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* The heavy capital display face. */
+.mega {
+  font-family: var(--font-heavy), var(--font-sans);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* Room at the foot of every page for the fixed footer bar. */
+main {
+  padding-bottom: 3.5rem;
+}
+
+/* The intro only plays on a visitor's first page of a session; after that it never paints. */
+:root[data-intro="seen"] [data-intro-loader] {
+  display: none;
 }
