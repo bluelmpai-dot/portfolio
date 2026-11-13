@@ -381,3 +381,83 @@ main {
 :root[data-intro="seen"] [data-intro-loader] {
   display: none;
 }
+
+/* ---------- Page transitions (React view transitions on every navigation) ---------- */
+/* The new page rises over the old one behind a curved edge, like the intro curtain in reverse,
+   while the old page sinks a little and dims. */
+::view-transition {
+  /* Clicks during the animation reach the live page instead of being swallowed. */
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out 760ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in 760ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+::view-transition-group(.page-in) {
+  z-index: 2;
+}
+
+@keyframes page-out {
+  to {
+    transform: translateY(-8%) scale(0.94);
+    filter: brightness(0.35);
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: ellipse(160% 0% at 50% 100%);
+    transform: translateY(12%);
+  }
+  to {
+    clip-path: ellipse(160% 150% at 50% 100%);
+    transform: none;
+  }
+}
+
+/* The open project's image on the index grows into the project's cover, above everything else. */
+::view-transition-group(.cover-morph) {
+  z-index: 3;
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* The mark, footer bar and menu hold still: the page moves, not the frame around it. */
+::view-transition-group(site-mark),
+::view-transition-group(site-bar),
+::view-transition-group(site-menu) {
+  z-index: 10;
+  animation: none;
+}
+
+::view-transition-old(site-mark),
+::view-transition-old(site-bar),
+::view-transition-old(site-menu) {
+  display: none;
+}
+
+::view-transition-new(site-mark),
+::view-transition-new(site-bar),
+::view-transition-new(site-menu) {
+  animation: none;
+}
+
+/* The rest of the frame (body colour) does not crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

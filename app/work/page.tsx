@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTransition } from "@/components/shell/PageTransition";
 import { WorksIndex } from "@/components/works/WorksIndex";
 
 export const metadata: Metadata = {
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return <WorksIndex />;
+  return (
+    <PageTransition>
+      <WorksIndex />
+    </PageTransition>
+  );
 }

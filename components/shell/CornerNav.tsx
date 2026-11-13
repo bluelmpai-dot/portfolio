@@ -43,6 +43,7 @@ export function CornerNav() {
   return (
     <nav
       className={styles.corner}
+      style={{ viewTransitionName: "site-menu" }}
       aria-label="Primary"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") setOpen(true);

@@ -15,7 +15,7 @@ export function FooterBar() {
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (
-    <footer className={`label ${styles.bar}`}>
+    <footer className={`label ${styles.bar}`} style={{ viewTransitionName: "site-bar" }}>
       <ul className={styles.barGroup}>
         <li>
           <span>© {new Date().getFullYear()}</span>

@@ -110,7 +110,7 @@
   aspect-ratio: 16 / 10;
   translate: -50% -50%;
   overflow: hidden;
-  background: var(--surface);
+  /* No fill of its own: when the open image flies off into a project's cover, nothing is left behind. */
 }
 
 .stageSlide {

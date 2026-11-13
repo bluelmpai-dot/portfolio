@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { PageTransition } from "@/components/shell/PageTransition";
 import type { CSSProperties } from "react";
 import { AvatarSticker } from "@/components/AvatarSticker";
 import { site } from "@/data/site";
 
 export default function NotFound() {
   return (
+    <PageTransition>
     <section className="container section" style={{ paddingTop: "8rem", minHeight: "70svh" }}>
       <div style={{ "--sticker-size": "12rem" } as CSSProperties}>
         <AvatarSticker name={site.name} greeting="Hmm?" sizes="12rem" />
@@ -21,5 +23,6 @@ export default function NotFound() {
         </Link>
       </p>
     </section>
+    </PageTransition>
   );
 }

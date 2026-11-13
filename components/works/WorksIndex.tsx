@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { Cover } from "../Cover";
@@ -179,7 +179,14 @@ export function WorksIndex({ intro = false }: { intro?: boolean }) {
             tabIndex={-1}
             aria-hidden="true"
           >
-            <Cover project={project} image={project.image} className={styles.stageCover} sizes="(max-width: 760px) 80vw, 42vw" priority={index === 0} />
+            {/* Only the open project carries the shared name, so only it grows into the cover it opens. */}
+            {index === active ? (
+              <ViewTransition name={`cover-${project.slug}`} share="cover-morph" default="none">
+                <Cover project={project} image={project.image} className={styles.stageCover} sizes="(max-width: 760px) 80vw, 42vw" priority={index === 0} />
+              </ViewTransition>
+            ) : (
+              <Cover project={project} image={project.image} className={styles.stageCover} sizes="(max-width: 760px) 80vw, 42vw" priority={index === 0} />
+            )}
           </Link>
         ))}
       </div>
