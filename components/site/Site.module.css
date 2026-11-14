@@ -132,7 +132,7 @@
   margin-top: clamp(7rem, 14vw, 12rem);
   padding: clamp(5rem, 10vw, 8rem) var(--gutter) var(--gutter);
   color: var(--fg);
-  background: #171717;
+  background: var(--closing);
 }
 
 .contact[data-tall="true"] {

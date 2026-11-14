@@ -58,6 +58,9 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-serif: var(--font-display), ui-serif, "New York", "Iowan Old Style", Georgia, serif;
 
+  /* The dark closing panels (Contact and the footer), the same in both themes. */
+  --closing: #171717;
+
   --gutter: clamp(1rem, 2.3vw, 1.5rem);
   --max: 90rem;
   --radius: 1.75rem;
@@ -107,8 +110,15 @@
   box-sizing: border-box;
 }
 
+/* The canvas behind the page shows when a phone over-scrolls and under its see-through browser bars:
+   the page colour, then the closing panels' dark once the footer is on screen (FooterBar sets it). */
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+}
+
+html[data-at-foot] {
+  background-color: var(--closing);
 }
 
 /* Mouse and trackpad users get the slim scroll handle (ScrollHandle) instead of the native one. */
@@ -131,7 +141,9 @@ body {
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
-  overflow-x: hidden;
+  /* Clip, not hidden: hidden can turn the body into its own scroller on phones, which loses the
+     browser's momentum scrolling and keeps its bars from tucking away. */
+  overflow-x: clip;
 }
 
 h1,

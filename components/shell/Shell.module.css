@@ -1,6 +1,13 @@
 /* The frame around every page: the top bar, the page pills and the contact pill at the foot of the
    screen, and the small-print footer at the end of each page. */
 
+/* One row of pills: a 2.6rem pill inside 0.3rem of bar on each side. */
+.top,
+.pages,
+.corner {
+  --pill-row: 3.2rem;
+}
+
 /* ---------- Top bar: sits at the top of the page and scrolls away with it ---------- */
 .top {
   position: absolute;
@@ -177,7 +184,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-weight: 400;
   color: var(--fg);
-  background: #171717;
+  background: var(--closing);
 }
 
 .footerGroup {
@@ -226,15 +233,32 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
+  /* The bar is as tall as the mode switch and portrait, so the name lines up with their middle. */
   .top {
     grid-template-columns: 1fr auto;
+    height: calc(2 * var(--gutter) + var(--pill-row));
+    padding-block: 0;
+  }
+
+  /* Mode switch and portrait move up to the top right and stay there, which leaves the whole
+     bottom edge to the section pills. */
+  .corner {
+    top: var(--gutter);
+    bottom: auto;
   }
 
   .topRole {
     display: none;
   }
 
+  /* The section pills span the whole bottom edge, sharing out the width between them. */
+  .pages {
+    right: var(--gutter);
+  }
+
   .page {
+    flex: 1 1 auto;
+    justify-content: center;
     padding-inline: 0.7rem;
   }
 
@@ -245,6 +269,15 @@
   .footer {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
+  }
+}
+
+/* On touch screens the frosting is redrawn on every scrolled frame, so it's lighter there. */
+@media (hover: none) and (pointer: coarse) {
+  .pages,
+  .corner {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 }
 

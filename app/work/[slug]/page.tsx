@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
 import { PageTransition } from "@/components/shell/PageTransition";
 import { ScreenGrid } from "@/components/works/ScreenGrid";
 import { projectTags } from "@/components/works/WorkGrid";
 import { site } from "@/data/site";
-import { findProject, projects, type Project, type ProjectImage } from "@/data/projects";
+import { findProject, nextProject, projects, type Project, type ProjectImage } from "@/data/projects";
 import styles from "./page.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -76,6 +77,29 @@ function Passage({ label, children }: { label: string; children: ReactNode }) {
       <h2 className={styles.label}>{label}</h2>
       {children}
     </section>
+  );
+}
+
+/** The way on at the end of a project: the next one's name and picture, as one link. */
+function NextProject({ project }: { project: Project }) {
+  const hero = heroOf(project);
+  return (
+    <nav className={styles.next} aria-label="Next project" data-reveal>
+      <Link href={`/work/${project.slug}`} className={styles.nextLink}>
+        <span className={styles.nextText}>
+          <span className={styles.label}>Next project</span>
+          <span className={styles.nextTitle}>
+            {project.title} <span aria-hidden="true">→</span>
+          </span>
+        </span>
+        <Cover
+          project={{ title: project.title, palette: hero.palette }}
+          image={hero.image}
+          className={styles.nextCover}
+          sizes="(max-width: 760px) 100vw, 44rem"
+        />
+      </Link>
+    </nav>
   );
 }
 
@@ -164,6 +188,8 @@ export default async function ProjectPage({ params }: Params) {
             </dl>
           )}
         </Passage>
+
+        <NextProject project={nextProject(project.slug)} />
       </article>
     </PageTransition>
   );

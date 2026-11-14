@@ -19,7 +19,7 @@ const RATTLE = { delay: 0.009, seconds: 0.004, bandHz: 7200, loudness: 0.12 } as
 const KEY_VARIANCE = 0.12;
 
 /** The welcome on the first click: two soft rising notes, a fifth apart, ringing out gently. */
-const WELCOME = { notesHz: [523.25, 783.99], gapSeconds: 0.09, attack: 0.012, release: 0.9, loudness: 0.22 } as const;
+const WELCOME = { notesHz: [523.25, 783.99], gapSeconds: 0.09, attack: 0.012, release: 0.9, loudness: 0.14 } as const;
 
 const HOVER_LOUDNESS = 0.3;
 const RELEASE_LOUDNESS = 0.38;

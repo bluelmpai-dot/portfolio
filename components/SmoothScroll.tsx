@@ -15,6 +15,8 @@ const ARROW_STEP_PX = 160;
 const PAGE_STEP_SHARE = 0.9;
 /** On a fresh visit to a section, when to check the landing again once images have loaded (ms). */
 const SETTLE_MS = 600;
+/** Phones and tablets: a finger, no mouse. Their own momentum scrolling is already smooth. */
+const TOUCH_ONLY = "(hover: none) and (pointer: coarse)";
 
 /** Page position (px) of the element a hash like "#about" points to, or null if it isn't here. */
 function anchorPosition(hash: string): number | null {
@@ -56,8 +58,8 @@ function sidewaysKeyMove(event: KeyboardEvent): { by: number } | { to: number } 
 }
 
 /**
- * Smooth wheel and trackpad scrolling via Lenis (touch stays native; reduced
- * motion turns it off), plus predictable positions:
+ * Smooth wheel and trackpad scrolling via Lenis (phones and tablets keep the browser's own scrolling;
+ * reduced motion turns it off), plus predictable positions:
  * - a refresh starts at the top, an address naming a section (an old page redirecting) at that section;
  * - in-page links ("#work", "/#work" on the home page) glide there without changing the address;
  * - moving to another page starts at its top, or at its section when the link names one.
@@ -71,7 +73,10 @@ export function SmoothScroll() {
 
   useEffect(() => {
     const horizontal = isHorizontalPage();
-    if (reduceMotion && !horizontal) return;
+    // Lenis only smooths wheels and trackpads; on a touch screen it would just run a frame loop
+    // beside the browser's own scrolling, so phones are left entirely to the browser.
+    const touchOnly = window.matchMedia(TOUCH_ONLY).matches;
+    if ((reduceMotion || touchOnly) && !horizontal) return;
     const lenis = new Lenis({
       lerp: reduceMotion ? 1 : LERP,
       orientation: horizontal ? "horizontal" : "vertical",
