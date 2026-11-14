@@ -13,6 +13,8 @@ const LERP = 0.1;
 const ARROW_STEP_PX = 160;
 /** What Space or Page Down moves a sideways page, as a share of the screen. */
 const PAGE_STEP_SHARE = 0.9;
+/** On a fresh visit to a section, when to check the landing again once images have loaded (ms). */
+const SETTLE_MS = 600;
 
 /** Page position (px) of the element a hash like "#about" points to, or null if it isn't here. */
 function anchorPosition(hash: string): number | null {
@@ -56,7 +58,7 @@ function sidewaysKeyMove(event: KeyboardEvent): { by: number } | { to: number } 
 /**
  * Smooth wheel and trackpad scrolling via Lenis (touch stays native; reduced
  * motion turns it off), plus predictable positions:
- * - a refresh or first visit always starts at the top;
+ * - a refresh starts at the top, an address naming a section (an old page redirecting) at that section;
  * - in-page links ("#work", "/#work" on the home page) glide there without changing the address;
  * - moving to another page starts at its top, or at its section when the link names one.
  * On a sideways page both wheel axes move it across. Reduced motion keeps that, without the glide,
@@ -88,21 +90,28 @@ export function SmoothScroll() {
     window.history.scrollRestoration = "manual";
   }, []);
 
-  // On every page change: start at the top, or at the named section after a link from another page.
+  // On every page change: start at the top, or at the named section, whether that came from a link
+  // or from an old page address that now redirects to its section ("/contact" → "/#contact").
   useEffect(() => {
     const hash = window.location.hash;
-    if (firstLoad.current || !hash) {
-      firstLoad.current = false;
-      clearHash();
+    const first = firstLoad.current;
+    firstLoad.current = false;
+    if (!hash) {
       scrollPageTo(0, { immediate: true });
       return;
     }
-    // Wait a frame so the new page's sections exist before measuring.
+    // Wait a frame so the new page's sections exist before measuring; on a fresh visit, check again
+    // once images have had a moment to set the page's height.
+    const land = () => scrollPageTo(anchorPosition(hash) ?? 0, { immediate: true });
     const frame = requestAnimationFrame(() => {
-      scrollPageTo(anchorPosition(hash) ?? 0, { immediate: true });
+      land();
       clearHash();
     });
-    return () => cancelAnimationFrame(frame);
+    const settle = first ? window.setTimeout(land, SETTLE_MS) : 0;
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+    };
   }, [pathname]);
 
   // In-page links glide to their section and leave the address alone.

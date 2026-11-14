@@ -1,0 +1,216 @@
+/* The building blocks of every page: the opening statement, the image band, labelled sections,
+   the grey lists, and the dark contact block. */
+
+/* ---------- Opening statement: low on the first screen ---------- */
+.statement {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 62svh, 40rem);
+  padding: 6rem var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.statementText {
+  max-width: 21em;
+}
+
+/* ---------- Image band: full bleed, a screen tall ---------- */
+.band {
+  position: relative;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--fg-3);
+}
+
+.bandImage {
+  object-fit: cover;
+}
+
+/* Settles from a slight zoom as it scrolls into view, where the browser can tie motion to scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bandImage {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* ---------- Labelled sections: a label in the first column, content across the other two ---------- */
+.section {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+  padding: clamp(7rem, 14vw, 12rem) var(--gutter) 0;
+}
+
+.sectionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem var(--gutter);
+  align-items: start;
+}
+
+.sectionRow > .mega {
+  max-width: 20em;
+}
+
+.sectionNote {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.bio {
+  display: grid;
+  gap: 1em;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.portrait {
+  width: min(100%, 26rem);
+  height: auto;
+  border-radius: var(--card-radius);
+}
+
+/* ---------- Grey lists: label, then the items in two columns ---------- */
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem var(--gutter);
+}
+
+.listLabel {
+  grid-column: 1;
+  justify-self: end;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.listItems {
+  columns: 2;
+  column-gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-2);
+}
+
+.listItems li {
+  break-inside: avoid;
+}
+
+.listLink {
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) {
+  .listLink:hover {
+    color: var(--fg);
+  }
+}
+
+/* ---------- Contact: always dark ---------- */
+.contact {
+  --fg: #e8e8e8;
+  --fg-2: #7a7a7a;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(5rem, 10vw, 9rem);
+  margin-top: clamp(7rem, 14vw, 12rem);
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) var(--gutter);
+  color: var(--fg);
+  background: #171717;
+}
+
+.contact[data-tall="true"] {
+  min-height: 100svh;
+  margin-top: 0;
+  padding-top: 7rem;
+}
+
+.contactBody {
+  display: grid;
+  gap: 2rem;
+}
+
+.contactBody .mega {
+  max-width: 20em;
+}
+
+.contactQuiet {
+  color: var(--fg-2);
+}
+
+.email {
+  justify-self: start;
+  padding-bottom: 0.08em;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  transition: background-size 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .email:hover {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+}
+
+.contactFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+  margin: 0;
+  padding-bottom: 1rem;
+  font-weight: 400;
+}
+
+.contactFacts dt {
+  margin-bottom: 0.35rem;
+  color: var(--fg-2);
+}
+
+.contactFacts dd {
+  margin: 0;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .sectionRow,
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listLabel {
+    justify-self: start;
+  }
+
+  .contactFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email,
+  .listLink {
+    transition: none;
+  }
+}

@@ -4,8 +4,8 @@ export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
-/** The browser bar matches the page: paper in light mode, black in dark. */
-const BROWSER_BAR_COLOURS: Record<Theme, string> = { light: "#ecece4", dark: "#000000" };
+/** The browser bar matches the page: off-white in light mode, near-black in dark. */
+const BROWSER_BAR_COLOURS: Record<Theme, string> = { light: "#f8f8f8", dark: "#131313" };
 
 /** Runs before the first paint, so a dark-mode visitor never sees a flash of light. */
 export const THEME_INIT_SCRIPT = `(function(){var t;try{t=localStorage.getItem("${STORAGE_KEY}")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("${DARK_QUERY}").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;

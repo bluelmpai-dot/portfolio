@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import styles from "./page.module.css";
 
 /** Change this whenever the page's content changes. */
-const LAST_UPDATED = "10 November 2026";
+const LAST_UPDATED = "13 November 2026";
 
 export const metadata: Metadata = {
   title: `Privacy · ${site.name}`,
@@ -17,9 +17,9 @@ export default function PrivacyPage() {
     <PageTransition>
       <article className={`container ${styles.page}`}>
         <header className={styles.head}>
-          <p className="eyebrow">Privacy</p>
-          <h1 className="h2">
-            Your visit stays <span className="serif">yours.</span>
+          <p className="label">Privacy</p>
+          <h1 className="mega">
+            <span className="quiet">Your visit</span> stays yours.
           </h1>
           <p className={styles.lede}>
             This is a personal portfolio. It doesn&apos;t track you, show ads or sell anything, and here is exactly
@@ -35,9 +35,10 @@ export default function PrivacyPage() {
             trackers, so there is nothing to accept or decline.
           </p>
           <p>
-            If you switch between light and dark mode, that choice is saved in your own browser (local storage,
-            under the name <code>theme</code>) so the site remembers it next time. It never leaves your device,
-            and clearing your browser&apos;s site data removes it.
+            If you switch between light and dark mode, or turn the click sounds on or off, that choice is saved
+            in your own browser (local storage, under the names <code>theme</code> and <code>sound</code>) so the
+            site remembers it next time. It never leaves your device, and clearing your browser&apos;s site data
+            removes it.
           </p>
         </section>
 

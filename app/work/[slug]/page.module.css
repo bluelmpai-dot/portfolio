@@ -1,233 +1,114 @@
-/* A project page: a huge title, the cover edge to edge, a spec sheet, the stills, the story, the next one. */
-.project {
+/*
+ * A project page as a quiet case study: one centred column of rounded pictures, with short
+ * passages in a narrower reading column between them, and plenty of air around each.
+ */
+.page {
+  --column: min(100% - 2 * var(--gutter), max(60rem, 65vw));
+  --reading: min(100% - 2 * var(--gutter), 34rem);
+  --frame-radius: clamp(0.75rem, 1.4vw, 1.25rem);
   display: grid;
-  /* minmax(0, …) so the swipe row of screens can't widen the page. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(3.5rem, 9vw, 8rem);
+  justify-items: center;
+  gap: clamp(6rem, 11vw, 10rem);
+  padding: clamp(6rem, 9vw, 7.5rem) 0 clamp(7rem, 12vw, 10rem);
 }
 
-/* ---------- Title ---------- */
-.head {
-  display: grid;
-  gap: 1.5rem;
-  padding: clamp(6rem, 14vw, 10rem) var(--gutter) 0;
-}
-
-.title {
-  display: grid;
-  font-size: clamp(3.25rem, 14.5vw, 15rem);
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
+/* ---------- Hero: one rounded frame ---------- */
 /* Doubled class so these beat Cover's own corners, whichever stylesheet loads last. */
-.cover.cover {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 92svh;
-  border-radius: 0;
+.hero.hero {
+  width: var(--column);
+  aspect-ratio: 16 / 10;
+  border-radius: var(--frame-radius);
 }
 
-/* ---------- Spec sheet: features left, description right ---------- */
-.spec {
+/* Tall photos (the Mya Thida portrait) keep their upper part in the wide frame: the face, not the waist. */
+.hero.hero img {
+  object-position: 50% 30%;
+}
+
+/* ---------- Passages: small text in a narrow column ---------- */
+.text {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
-  padding-inline: var(--gutter);
+  gap: 1.1em;
+  width: var(--reading);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.spec h2,
-.block h2,
-.screens h2 {
-  margin-bottom: 1.1rem;
+.text p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.label {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.text > h1.label {
+  color: var(--fg-strong);
+  font-weight: 500;
+}
+
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6em 0 0;
+  font-size: 0.8125rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.facts dt {
   color: var(--fg-2);
 }
 
-.features {
+.facts dd {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1.0625rem;
-  line-height: 1.5;
 }
 
-.big {
-  max-width: 24em;
-  font-size: clamp(1.4rem, 2.7vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+/* Outcome numbers lead; what they count follows in grey. */
+.metrics dt {
+  color: var(--fg-strong);
+}
+
+.metrics dd {
+  color: var(--fg-2);
 }
 
 .out {
-  display: inline-block;
-  margin-top: 1.5rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
 }
 
-/* ---------- Stills: two across, wide ones full width ---------- */
-.gallery {
+/* ---------- Stills: wide ones across the column, tall ones narrower or in pairs ---------- */
+.still,
+.pair,
+.tall {
+  width: var(--column);
+}
+
+.tall {
+  width: min(var(--column), 36rem);
+}
+
+.pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.5rem, 1.2vw, 1rem);
-  margin: 0;
-  padding: 0 var(--gutter);
-  list-style: none;
+  gap: var(--gutter);
+  align-items: start;
 }
 
-.gallery .wide {
-  grid-column: 1 / -1;
-}
-
-.gallery img {
+.still img,
+.pair img,
+.tall img {
+  display: block;
   width: 100%;
   height: auto;
-}
-
-/* ---------- App screens: a row to swipe through ---------- */
-.screens {
-  padding-left: var(--gutter);
-}
-
-.screens ul {
-  display: flex;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
-  margin: 0;
-  padding: 0 var(--gutter) 0.5rem 0;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.screens ul::-webkit-scrollbar {
-  display: none;
-}
-
-.screens li {
-  flex: none;
-  display: grid;
-  gap: 0.6rem;
-  width: clamp(11rem, 18vw, 17rem);
-}
-
-.screens img {
-  width: 100%;
-  height: auto;
-  border-radius: 1.5rem;
-}
-
-/* ---------- The story ---------- */
-.story {
-  display: grid;
-  gap: clamp(3rem, 7vw, 6rem);
-  padding-inline: var(--gutter);
-}
-
-.block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  column-gap: clamp(1.5rem, 4vw, 4rem);
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.block > :not(h2) {
-  grid-column: 2;
-}
-
-.steps {
-  display: grid;
-  gap: 0.9rem;
-  max-width: 38rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
-  line-height: 1.35;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: "(" counter(step, decimal-leading-zero) ")";
-  font-size: 0.75rem;
-  line-height: 2;
-  color: var(--fg-2);
-}
-
-.metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem clamp(2rem, 6vw, 5rem);
-  margin: 2.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.metrics li {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.metrics :global(.mega) {
-  font-size: clamp(3rem, 7vw, 6.5rem);
-}
-
-/* ---------- Next project: an ink block with the next title, as loud as this one ---------- */
-.next {
-  display: grid;
-  gap: 1.25rem;
-  margin-bottom: -3.5rem;
-  padding: clamp(4rem, 10vw, 8rem) var(--gutter) clamp(6rem, 12vw, 9rem);
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.nextTitle {
-  display: grid;
-  font-size: clamp(3rem, 12vw, 12rem);
-  transition: translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@media (hover: hover) {
-  .next:hover .nextTitle {
-    translate: 1.5rem 0;
-  }
-}
-
-@media (max-width: 760px) {
-  .spec,
-  .block {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .block > :not(h2) {
-    grid-column: 1;
-  }
-
-  .gallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .meta > span:nth-child(2) {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nextTitle {
-    transition: none;
-  }
+  border-radius: var(--frame-radius);
+  background: var(--fg-3);
 }

@@ -1,0 +1,40 @@
+/* The Play grid borrows the project grid's layout (WorkGrid.module.css); these are its own touches. */
+
+/* The cards are buttons that open the piece large, styled like the project links. */
+.card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+/* A soft mat behind each piece, so posters and icons of any shape sit evenly. */
+.media {
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.image {
+  object-fit: cover;
+  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .card:hover .image {
+    scale: 1.04;
+  }
+}
+
+.more {
+  color: var(--fg);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

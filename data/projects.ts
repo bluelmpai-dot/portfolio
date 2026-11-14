@@ -63,11 +63,6 @@ const offwegoCover: ProjectImage = {
   fit: "contain",
 };
 
-const offwegoIcons: ProjectImage[] = [
-  { src: "/work/offwego-icon-light.png", width: 900, height: 900, alt: "Offwego app icon, light", fit: "contain" },
-  { src: "/work/offwego-icon-dark.png", width: 900, height: 900, alt: "Offwego app icon, dark", fit: "contain" },
-];
-
 const offwegoScreens: AppScreen[] = [
   { src: "/work/offwego/welcome.jpg", label: "Welcome", alt: "Offwego welcome screen: Good trips start with your people, with log in and sign up buttons" },
   { src: "/work/offwego/profile.jpg", label: "Onboarding", alt: "Meet your travel crew: choose an avatar colour and enter your name" },
@@ -98,12 +93,21 @@ export const projects: Project[] = [
     featured: true,
     awards: [],
     image: offwegoCover,
-    gallery: offwegoIcons,
+    /** The thumbnail on the work cards: the welcome screen on an iPhone, held in a hand. */
+    portrait: {
+      image: {
+        src: "/work/offwego-hand.jpg",
+        width: 2000,
+        height: 1500,
+        alt: "A hand holding an iPhone showing the Offwego welcome screen with its travel characters",
+        fit: "cover",
+      },
+      palette: ["#ececec", "#ff785e"],
+    },
+    // Below the hero the page shows only the app screens: no stills, no icons.
     showcase: [
-      { kind: "image", image: offwegoCover },
       { kind: "phones", label: "Getting started", screens: offwegoScreens.slice(0, 3) },
       { kind: "phones", label: "Planning a trip", screens: offwegoScreens.slice(3, 6) },
-      ...offwegoIcons.map((image): ShowcaseSlide => ({ kind: "image", image })),
     ],
     screens: offwegoScreens,
     screensCaption: "Captured from the working iOS prototype.",
@@ -137,15 +141,16 @@ export const projects: Project[] = [
     palette: ["#ff8a7a", "#b9a4ff"],
     featured: true,
     awards: [],
+    /** The thumbnail on the work cards: the live site on a laptop in a dark room. */
     portrait: {
       image: {
-        src: "/work/tinto-story.png",
-        width: 787,
-        height: 1400,
-        alt: "Tinto poster: Every photo has a palette, with colours picked from a sunset illustration",
-        fit: "contain",
+        src: "/work/tinto-laptop.jpg",
+        width: 2000,
+        height: 1500,
+        alt: "A laptop on dark shelving showing the Tinto site: Every photo has a palette, beside a warm five-colour palette card",
+        fit: "cover",
       },
-      palette: ["#000000", "#000000"],
+      palette: ["#111111", "#111111"],
     },
     image: {
       src: "/work/tinto/desktop/welcome.jpg",
@@ -210,6 +215,11 @@ export const projects: Project[] = [
       alt: "Green Mya Thida signage cube with the Myanmar-script logo mounted on a concrete wall",
       fit: "cover",
     },
+    /** The thumbnail on the work cards: the T-shirt photo, against a blue sky. */
+    portrait: {
+      image: { src: "/work/mya-thida-tshirt.jpg", width: 1200, height: 1600, alt: "Person wearing a green Mya Thida T-shirt against a blue sky", fit: "cover" },
+      palette: ["#1f4fa0", "#e9e4cc"],
+    },
     gallery: [
       { src: "/work/mya-thida-logos.jpg", width: 1800, height: 958, alt: "Mya Thida primary logo in Myanmar script and the owl icon mark", fit: "cover" },
       { src: "/work/mya-thida-cards.jpg", width: 1600, height: 1200, alt: "Mya Thida business cards on a green cutting mat", fit: "cover" },
@@ -246,18 +256,25 @@ export const projects: Project[] = [
     palette: ["#ff4b50", "#242424"],
     featured: true,
     awards: [],
+    /** The card thumbnail and the project page's hero: the mark framed on a living-room wall. */
     image: {
-      src: "/work/red-tsunami/logo.jpg",
-      width: 900,
-      height: 900,
-      alt: "Red Tsunami logo: a grey r and t mark with a colon, above the wordmark RED TSUNAMI and the line Film Production Company",
+      src: "/work/red-tsunami/poster.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Framed poster of the Red Tsunami mark in a dark circle, hanging above a brown leather sofa",
       fit: "cover",
     },
     gallery: [
+      {
+        src: "/work/red-tsunami/logo.jpg",
+        width: 900,
+        height: 900,
+        alt: "Red Tsunami logo: a grey r and t mark with a colon, above the wordmark RED TSUNAMI and the line Film Production Company",
+        fit: "cover",
+      },
       { src: "/work/red-tsunami/grid.jpg", width: 900, height: 900, alt: "Construction of the Red Tsunami mark on a square grid, with the curves drawn from circles", fit: "cover" },
       { src: "/work/red-tsunami/mark.jpg", width: 900, height: 900, alt: "The Red Tsunami mark alone: an r and t in two greys beside a colon", fit: "cover" },
       { src: "/work/red-tsunami/badge.jpg", width: 900, height: 900, alt: "The Red Tsunami mark in light greys inside a dark circle", fit: "cover" },
-      { src: "/work/red-tsunami/lockup.jpg", width: 900, height: 900, alt: "Horizontal Red Tsunami lockup: the mark beside the wordmark and Film Production Company", fit: "cover" },
     ],
     challenge: "Give a film production company a mark that feels bold and cinematic, yet simple enough for a title card, a slate or a social avatar.",
     approach: [

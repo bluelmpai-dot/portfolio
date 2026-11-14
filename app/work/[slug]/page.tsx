@@ -1,13 +1,13 @@
-import { PageTransition } from "@/components/shell/PageTransition";
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
-import { Reveal } from "@/components/Reveal";
-import { Scramble } from "@/components/shell/Scramble";
-import { findProject, nextProject, projects, type Project, type ProjectImage } from "@/data/projects";
+import { PageTransition } from "@/components/shell/PageTransition";
+import { ScreenGrid } from "@/components/works/ScreenGrid";
+import { projectTags } from "@/components/works/WorkGrid";
+import { site } from "@/data/site";
+import { findProject, projects, type Project, type ProjectImage } from "@/data/projects";
 import styles from "./page.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -18,150 +18,152 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? { title: `${project.title} · Lwin Min Paing`, description: project.summary } : {};
+  return project ? { title: `${project.title} · ${site.name}`, description: project.summary } : {};
 }
 
-/** A title on two lines, broken before its last word. */
-function titleLines(title: string): string[] {
-  const words = title.split(" ");
-  return words.length === 1 ? [title] : [words.slice(0, -1).join(" "), words[words.length - 1]];
+/** The page's hero: the photo used on the project's card where there is one, else its cover. */
+function heroOf(project: Project): { image?: ProjectImage; palette: readonly [string, string] } {
+  return project.portrait ?? { image: project.image, palette: project.palette };
 }
 
-/** Every still of the project after its cover, each once: the showcase's images, or the gallery. */
-function stills(project: Project): ProjectImage[] {
+/**
+ * Every picture of the project except the hero, each once: the showcase's images, or the cover
+ * then the gallery. When the card photo is the hero, the cover becomes the first of these.
+ */
+function stills(project: Project, heroSrc: string | undefined): ProjectImage[] {
   const fromShowcase = project.showcase?.flatMap((slide) => (slide.kind === "image" ? [slide.image] : []));
-  const all = fromShowcase ?? project.gallery ?? [];
-  const seen = new Set([project.image?.src]);
-  return all.filter((image) => !seen.has(image.src) && seen.add(image.src));
+  const fromGallery = [...(project.image ? [project.image] : []), ...(project.gallery ?? [])];
+  const seen = new Set([heroSrc]);
+  return (fromShowcase ?? fromGallery).filter((image) => !seen.has(image.src) && seen.add(image.src));
 }
 
+const isTall = (image: ProjectImage) => image.height > image.width * 1.05;
+
+/** Groups the stills into rows: two tall pictures in a row side by side, anything else alone. */
+function toRows(images: ProjectImage[]): ProjectImage[][] {
+  return images.reduce<ProjectImage[][]>((rows, image) => {
+    const last = rows.at(-1);
+    return last?.length === 1 && isTall(last[0]) && isTall(image)
+      ? [...rows.slice(0, -1), [last[0], image]]
+      : [...rows, [image]];
+  }, []);
+}
+
+/** One row of stills: a pair side by side, a wide picture across the column, a lone tall one narrower. */
+function Stills({ row }: { row: ProjectImage[] }) {
+  const single = row.length === 1;
+  const className = single ? (isTall(row[0]) ? styles.tall : styles.still) : styles.pair;
+  return (
+    <div className={className} data-reveal>
+      {row.map((image) => (
+        <Image
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={single ? "(max-width: 760px) 100vw, 65vw" : "(max-width: 760px) 50vw, 33vw"}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** A short passage in the narrow reading column, with a quiet label above it. */
+function Passage({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <section className={styles.text} data-reveal>
+      <h2 className={styles.label}>{label}</h2>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * A project, shown like a quiet case study: the hero in one rounded frame, a short introduction
+ * with the facts, then the pictures one at a time with the story between them in a narrow column.
+ */
 export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) notFound();
-  const next = nextProject(slug);
-  const gallery = stills(project);
-  const number = String(projects.indexOf(project) + 1).padStart(3, "0");
+  const hero = heroOf(project);
+  const [firstRow, ...otherRows] = toRows(stills(project, hero.image?.src));
+  const facts = [
+    { label: "Year", value: String(project.year) },
+    { label: "Services", value: projectTags(project).join(", ") },
+    { label: "Role", value: project.role },
+    { label: "Tools", value: project.tools.join(", ") },
+    { label: "Context", value: `${project.client}, ${project.team.toLowerCase()}` },
+  ];
 
   return (
     <PageTransition>
-      <article className={styles.project}>
-        <header className={styles.head}>
-          <h1 className={`mega ${styles.title}`}>
-            {titleLines(project.title).map((line) => (
-              <span key={line}>{line}</span>
+      <article className={styles.page}>
+        <Cover
+          project={{ title: project.title, palette: hero.palette }}
+          image={hero.image}
+          className={styles.hero}
+          sizes="(max-width: 760px) 100vw, 65vw"
+          priority
+        />
+
+        <header className={styles.text} data-reveal>
+          <h1 className={styles.label}>{project.title}</h1>
+          <p>{project.summary}</p>
+          <dl className={styles.facts}>
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
             ))}
-          </h1>
-          <div className={`label ${styles.meta}`}>
-            <Scramble text={project.category} />
-            <span>({number})</span>
-            <span>©{project.year}</span>
-          </div>
+            {project.link && (
+              <div>
+                <dt>Live</dt>
+                <dd>
+                  <a href={project.link.href} target="_blank" rel="noreferrer" className={styles.out}>
+                    {project.link.label} ↗
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
         </header>
 
-        <ViewTransition name={`cover-${project.slug}`} share="cover-morph" default="none">
-          <Cover project={project} image={project.image} className={styles.cover} sizes="100vw" priority />
-        </ViewTransition>
+        {firstRow && <Stills row={firstRow} />}
 
-        <section className={styles.spec}>
-          <div>
-            <h2 className="label">
-              <Scramble text="Features" />
-            </h2>
-            <ul className={styles.features}>
-              <li>{project.role}</li>
-              <li>{project.client}</li>
-              <li>{project.team}</li>
-              {project.tools.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="label">
-              <Scramble text="Description" />
-            </h2>
-            <p className={styles.big}>{project.summary}</p>
-            {project.link && (
-              <a href={project.link.href} target="_blank" rel="noreferrer" className={`label ${styles.out}`}>
-                {project.link.label} ↗
-              </a>
-            )}
-          </div>
-        </section>
-
-        {gallery.length > 0 && (
-          <ul className={styles.gallery}>
-            {gallery.map((image) => (
-              <Reveal as="li" key={image.src} className={image.width > image.height * 1.2 ? styles.wide : undefined}>
-                <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 760px) 100vw, 50vw" />
-              </Reveal>
-            ))}
-          </ul>
-        )}
+        <Passage label="Challenge">
+          <p>{project.challenge}</p>
+        </Passage>
 
         {project.screens && project.screens.length > 0 && (
-          <section className={styles.screens} aria-label="App screens">
-            <h2 className="label">
-              <Scramble text="App screens" />
-            </h2>
-            <ul>
-              {project.screens.map((screen) => (
-                <li key={screen.src}>
-                  <Image src={screen.src} alt={screen.alt} width={1170} height={2532} sizes="(max-width: 760px) 60vw, 18rem" />
-                  <span className="label">{screen.label}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ScreenGrid screens={project.screens} caption={project.screensCaption} />
         )}
 
-        <section className={styles.story}>
-          <Reveal className={styles.block}>
-            <h2 className="label">
-              <Scramble text="Challenge" />
-            </h2>
-            <p className={styles.big}>{project.challenge}</p>
-          </Reveal>
-          <Reveal className={styles.block}>
-            <h2 className="label">
-              <Scramble text="Solution" />
-            </h2>
-            <ol className={styles.steps}>
-              {project.approach.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </Reveal>
-          <Reveal className={styles.block}>
-            <h2 className="label">
-              <Scramble text="Outcome" />
-            </h2>
-            <p className={styles.big}>{project.outcome}</p>
-            {project.metrics.length > 0 && (
-              <ul className={styles.metrics}>
-                {project.metrics.map((metric) => (
-                  <li key={metric.label}>
-                    <span className="mega">{metric.value}</span>
-                    <span className="label">{metric.label}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Reveal>
-        </section>
+        {otherRows.map((row) => (
+          <Stills key={row[0].src} row={row} />
+        ))}
 
-        <Link href={`/work/${next.slug}`} className={styles.next}>
-          <span className="label">
-            <Scramble text="Next project" />
-          </span>
-          <span className={`mega ${styles.nextTitle}`}>
-            {titleLines(next.title).map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </span>
-          <span className="label">{next.category}</span>
-        </Link>
+        <Passage label="Solution">
+          {project.approach.map((step) => (
+            <p key={step}>{step}</p>
+          ))}
+        </Passage>
+
+        <Passage label="Outcome">
+          <p>{project.outcome}</p>
+          {project.metrics.length > 0 && (
+            <dl className={`${styles.facts} ${styles.metrics}`}>
+              {project.metrics.map((metric) => (
+                <div key={metric.label}>
+                  <dt>{metric.value}</dt>
+                  <dd>{metric.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </Passage>
       </article>
     </PageTransition>
   );

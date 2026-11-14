@@ -1,0 +1,48 @@
+/* App screens: side by side in the page's column, each lifted off the page by a soft shadow. */
+.screens {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  width: var(--column);
+}
+
+/* Wrapping flex rather than a grid, so a short last row sits centred under the others. */
+.grid {
+  --per-row: 4;
+  --gap-x: clamp(1.25rem, 3.5vw, 3.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3.5rem) var(--gap-x);
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(0rem, 3vw, 3rem);
+  list-style: none;
+}
+
+.grid li {
+  width: calc((100% - (var(--per-row) - 1) * var(--gap-x)) / var(--per-row));
+}
+
+.grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13% / 6%;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.75rem 3rem -1.25rem color-mix(in srgb, #000 35%, transparent);
+}
+
+.caption {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    --per-row: 2;
+  }
+}

@@ -128,9 +128,9 @@ export function Playground() {
     <section ref={deskRef} className={styles.desk} style={{ minHeight: deskHeight }} aria-labelledby="playground-title">
       <header ref={introRef} className={styles.intro}>
         <div className={styles.lede}>
-          <h1 id="playground-title" className="eyebrow">
+          <h2 id="playground-title" className="eyebrow">
             Playground · {String(shots.length).padStart(2, "0")} pieces
-          </h1>
+          </h2>
           <p className={styles.blurb}>
             Posters, icons and small experiments, made for the joy of it. Throw them around, or tap one for a closer look.
           </p>
