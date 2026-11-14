@@ -56,6 +56,12 @@ project to appear, then change the details:
 - Projects show on the site in the order they appear in this list.
 - For an app project, you can also add `screens`. These are phone screenshots at 1170×2532; the
   Offwego entry is a full example.
+- For a website project, copy the **OrangeColor** entry. It keeps its pictures in its own folder
+  (`public/work/orange-color/`): a cover photo, a `desktop/` folder of browser screenshots
+  (2000×1250) shown one after another under `showcase`, and a `phone/` folder of the same pages at
+  phone size under `screens`. Name each pair the same, like `desktop/export.jpg` and
+  `phone/export.jpg`, and the two small helpers above the list (`orangeColorDesktop` and
+  `orangeColorPhone`) fill in the paths for you. Copy and rename those helpers for a new site.
 
 ## 3. Preview it
 
