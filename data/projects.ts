@@ -358,6 +358,11 @@ export function nextProject(slug: string): Project {
   return projects[(index + 1) % projects.length];
 }
 
+export function previousProject(slug: string): Project {
+  const index = projects.findIndex((project) => project.slug === slug);
+  return projects[(index - 1 + projects.length) % projects.length];
+}
+
 export function launchOf(project: Project): string {
   return project.launch ?? String(project.year);
 }

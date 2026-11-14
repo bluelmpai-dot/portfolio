@@ -8,7 +8,7 @@ import { PageTransition } from "@/components/shell/PageTransition";
 import { ScreenGrid } from "@/components/works/ScreenGrid";
 import { projectTags } from "@/components/works/WorkGrid";
 import { site } from "@/data/site";
-import { findProject, nextProject, projects, type Project, type ProjectImage } from "@/data/projects";
+import { findProject, nextProject, previousProject, projects, type Project, type ProjectImage } from "@/data/projects";
 import styles from "./page.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -80,25 +80,36 @@ function Passage({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** The way on at the end of a project: the next one's name and picture, as one link. */
-function NextProject({ project }: { project: Project }) {
+/** One way on from a project: the neighbour's name and picture, as one link. */
+function Neighbour({ project, direction }: { project: Project; direction: "previous" | "next" }) {
   const hero = heroOf(project);
+  const previous = direction === "previous";
   return (
-    <nav className={styles.next} aria-label="Next project" data-reveal>
-      <Link href={`/work/${project.slug}`} className={styles.nextLink}>
-        <span className={styles.nextText}>
-          <span className={styles.label}>Next project</span>
-          <span className={styles.nextTitle}>
-            {project.title} <span aria-hidden="true">→</span>
-          </span>
+    <Link href={`/work/${project.slug}`} className={styles.nextLink} data-direction={direction}>
+      <Cover
+        project={{ title: project.title, palette: hero.palette }}
+        image={hero.image}
+        className={styles.nextCover}
+        sizes="(max-width: 760px) 50vw, 22rem"
+      />
+      <span className={styles.nextText}>
+        <span className={styles.label}>{previous ? "Previous project" : "Next project"}</span>
+        <span className={styles.nextTitle}>
+          {previous && <span aria-hidden="true">← </span>}
+          {project.title}
+          {!previous && <span aria-hidden="true"> →</span>}
         </span>
-        <Cover
-          project={{ title: project.title, palette: hero.palette }}
-          image={hero.image}
-          className={styles.nextCover}
-          sizes="(max-width: 760px) 100vw, 44rem"
-        />
-      </Link>
+      </span>
+    </Link>
+  );
+}
+
+/** The end of a project: the one before on the left, the one after on the right. */
+function MoreProjects({ slug }: { slug: string }) {
+  return (
+    <nav className={styles.next} aria-label="More projects" data-reveal>
+      <Neighbour project={previousProject(slug)} direction="previous" />
+      <Neighbour project={nextProject(slug)} direction="next" />
     </nav>
   );
 }
@@ -189,7 +200,7 @@ export default async function ProjectPage({ params }: Params) {
           )}
         </Passage>
 
-        <NextProject project={nextProject(project.slug)} />
+        <MoreProjects slug={project.slug} />
       </article>
     </PageTransition>
   );
