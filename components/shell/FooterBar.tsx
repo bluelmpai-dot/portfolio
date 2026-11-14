@@ -7,7 +7,7 @@ import { chooseSound, playTick, soundOn, subscribeToSound } from "@/lib/sound";
 import { chooseTheme, currentTheme, subscribeToTheme, type Theme } from "@/lib/theme";
 import styles from "./Shell.module.css";
 
-const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "Tinto");
+const SOCIALS = site.socials.flatMap((group) => group.links).filter((link) => link.label !== "OrangeColor");
 const serverTheme = (): Theme => "light";
 const serverSound = () => true;
 

@@ -73,9 +73,14 @@ const offwegoScreens: AppScreen[] = [
   { src: "/work/offwego/chat.jpg", label: "Group chat", alt: "Penang Weekend group chat with messages from friends" },
 ];
 
-/** Tinto pages captured at desktop size (1440×900 @2x, saved 2000px wide). */
-function tintoDesktop(page: string, alt: string): ShowcaseSlide {
-  return { kind: "image", image: { src: `/work/tinto/desktop/${page}.jpg`, width: 2000, height: 1250, alt, fit: "cover" } };
+/** OrangeColor pages captured at desktop size (1440×900 @2x, saved 2000px wide). */
+function orangeColorDesktop(page: string, alt: string): ShowcaseSlide {
+  return { kind: "image", image: { src: `/work/orange-color/desktop/${page}.jpg`, width: 2000, height: 1250, alt, fit: "cover" } };
+}
+
+/** The same pages captured at iPhone size (390×844 @3x). */
+function orangeColorPhone(page: string, label: string, alt: string): AppScreen {
+  return { src: `/work/orange-color/phone/${page}.jpg`, label, alt };
 }
 
 export const projects: Project[] = [
@@ -129,69 +134,66 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "tinto",
-    title: "Tinto",
+    slug: "orange-color",
+    title: "OrangeColor",
     category: "Colour tool — web app",
     year: 2026,
     role: "Designer & builder",
     client: "Personal project",
     team: "Solo",
-    summary: "Every photo has a palette. Tinto pulls the colours out of any image and tests them on real designs.",
+    summary: "Colour palettes and gradients, made simple. A redesign of Tinto that finds what goes with your colours and turns them into gradients.",
     tools: ["Figma", "HTML", "CSS", "JavaScript"],
-    palette: ["#ff8a7a", "#b9a4ff"],
+    palette: ["#e8553e", "#f6a04d"],
     featured: true,
     awards: [],
-    /** The thumbnail on the work cards: the live site on a laptop in a dark room. */
+    /** The thumbnail on the work cards: the Gradient page on a desk monitor in a bright room. */
     portrait: {
       image: {
-        src: "/work/tinto-laptop.jpg",
+        src: "/work/orange-color/desk.jpg",
         width: 2000,
-        height: 1500,
-        alt: "A laptop on dark shelving showing the Tinto site: Every photo has a palette, beside a warm five-colour palette card",
+        height: 1116,
+        alt: "A desk monitor in a bright room showing the OrangeColor Gradient page, a warm orange-to-maroon gradient, beside a keyboard and colour swatches",
         fit: "cover",
       },
-      palette: ["#111111", "#111111"],
+      palette: ["#f4f2ee", "#e8553e"],
     },
     image: {
-      src: "/work/tinto/desktop/welcome.jpg",
+      src: "/work/orange-color/desktop/gradient.jpg",
       width: 2000,
       height: 1250,
-      alt: "Tinto home page: Every photo has a palette, beside a stack of palette cards",
+      alt: "OrangeColor Gradient page: a warm five-colour palette turned into a linear gradient, with shape and blending controls",
       fit: "cover",
     },
-    gallery: [
-      { src: "/work/tinto-story.png", width: 787, height: 1400, alt: "Tinto social story graphic", fit: "contain" },
+    showcase: [
+      orangeColorDesktop("matches", "Matches for your palette: eight colour harmonies built from #E8553E, from analogous to deep tones"),
+      orangeColorDesktop("ideas", "Palette ideas: a searchable set of named palettes, filtered by colour and by mood"),
+      orangeColorDesktop("gradient", "Gradient maker: the palette as a linear gradient, with shape, angle and blending controls"),
+      orangeColorDesktop("blending", "How blending changes things: the same colours blended in sRGB, OKLab and OKLCH"),
+      orangeColorDesktop("export", "Export palette: the colours as CSS variables, with SCSS, Tailwind, JSON, PNG and Adobe swatch options"),
     ],
     screens: [
-      { src: "/work/tinto/welcome.jpg", label: "Welcome", alt: "Tinto welcome page with a stack of palette cards and the headline Every photo has a palette" },
-      { src: "/work/tinto/maker.jpg", label: "Palette maker", alt: "Pull a palette from any photo: upload area and the first extracted colour, Salmon #FF8A7A" },
-      { src: "/work/tinto/preview.jpg", label: "In action", alt: "See it in action: the palette applied to a sample website" },
-      { src: "/work/tinto/gradient.jpg", label: "Gradient", alt: "Gradient maker blending the palette from salmon to lavender" },
-      { src: "/work/tinto/contrast.jpg", label: "Contrast", alt: "Contrast check: pick text and background colours and test readability" },
+      orangeColorPhone("matches", "Matches", "Matches for your palette: colour harmonies built from #E8553E"),
+      orangeColorPhone("ideas", "Ideas", "Palette ideas with search, colour dots and mood filters"),
+      orangeColorPhone("gradient", "Gradient", "Gradient page: the palette strip and a warm linear gradient"),
+      orangeColorPhone("blending", "Blending", "The same gradient blended three ways"),
+      orangeColorPhone("export", "Export", "Export sheet with CSS, SCSS, Tailwind and JSON code and download options"),
     ],
     screensCaption: "Captured from the live site at iPhone size.",
-    showcase: [
-      tintoDesktop("welcome", "Tinto welcome page: Every photo has a palette, beside a stack of palette cards"),
-      tintoDesktop("maker", "Palette maker: pull a palette from any photo, with five colour tiles and hex codes"),
-      tintoDesktop("preview", "See it in action: the palette applied to real designs"),
-      tintoDesktop("gradient", "Gradient maker blending the palette"),
-      tintoDesktop("contrast", "Contrast check for text and background pairs"),
-    ],
-    flows: ["Pull a palette", "Lock & shuffle", "Matches & ideas", "See it in action", "Gradients", "Contrast check", "Export & share"],
-    link: { label: "Visit the live site", href: "https://tintocolors.netlify.app" },
+    flows: ["Shuffle", "Harmonies", "Palette ideas", "Save & share", "Export", "Gradients", "Wallpapers"],
+    link: { label: "Visit the live site", href: "https://orange-color.vercel.app" },
     challenge:
-      "Palette tools stop at a row of swatches. Designers still have to guess how those colours hold up in sunlight, at night, in print, or for people who see colour differently.",
+      "Tinto did a lot on one long page. The redesign narrows it to the two things most people come for, a palette and a gradient, and makes each one quicker to use.",
     approach: [
-      "Pull a palette from any photo, then lock favourites and shuffle the rest into new harmonies.",
-      "Preview the palette on a website, app, social post and business card under 11 real-world viewing conditions.",
-      "Add a gradient maker and a contrast checker with WCAG and APCA scores and one-click fixes.",
-      "Make every page keyboard friendly, with light and dark themes and reduced-motion support.",
+      "Split the tool into two pages, Palettes and Gradient, with the palette carried between them in the address so it can be shared as a link.",
+      "Put the everyday controls in one bar at the foot of the screen: shuffle with the space bar, pick 3, 5 or 8 colours, undo, save, share and export.",
+      "Show eight harmonies built from your colours, and palette ideas you can search and filter by colour and mood.",
+      "Build gradients in four shapes and three blending modes, compared side by side, then copy the CSS or download a wallpaper in six sizes.",
     ],
-    outcome: "A free, live tool with no sign-up, where nothing leaves your device.",
+    outcome: "A free, live tool with no sign-up, in light and dark, that exports to CSS, SCSS, Tailwind, JSON, PNG and Adobe swatches.",
     metrics: [
-      { value: "5", label: "tools in one" },
-      { value: "11", label: "viewing conditions" },
       { value: "8", label: "colour harmonies" },
+      { value: "4", label: "gradient shapes" },
+      { value: "7", label: "export formats" },
     ],
   },
   {

@@ -49,7 +49,7 @@ export const site = {
     },
     {
       caption: "Live projects",
-      links: [{ label: "Tinto", href: "https://tintocolors.netlify.app" }],
+      links: [{ label: "OrangeColor", href: "https://orange-color.vercel.app" }],
     },
     {
       caption: "Life & design updates",

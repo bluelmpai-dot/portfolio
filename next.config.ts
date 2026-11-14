@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
       { source: "/playground", destination: "/#play", permanent: false },
       { source: "/about", destination: "/#about", permanent: false },
       { source: "/contact", destination: "/#contact", permanent: false },
+      // Tinto was redesigned and renamed OrangeColor.
+      { source: "/work/tinto", destination: "/work/orange-color", permanent: true },
     ];
   },
   async headers() {
