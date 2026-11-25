@@ -83,6 +83,18 @@ function orangeColorPhone(page: string, label: string, alt: string): AppScreen {
   return { src: `/work/orange-color/phone/${page}.jpg`, label, alt };
 }
 
+/** Haaa in its demo mode, captured in the iOS Simulator (iPhone 17). */
+const haaaScreens: AppScreen[] = [
+  { src: "/work/haaa/welcome.jpg", label: "Welcome", alt: "Haaa welcome screen: the name in chunky black letters among 3D objects on teal, with a Let's go button" },
+  { src: "/work/haaa/today.jpg", label: "Today", alt: "Morning Run done for today: a 3D runner on orange, with the week's days arched over a dial" },
+  { src: "/work/haaa/journey.jpg", label: "Journey", alt: "The Read 20 Minutes journey at 57 of 60: a 3D lighthouse nearly filled in, with three other buildings to choose from" },
+  { src: "/work/haaa/year.jpg", label: "Year", alt: "Meditate's year as a wheel of dots on purple, with 45 days done in 2026" },
+  { src: "/work/haaa/new-habit.jpg", label: "New habit", alt: "New habit screen: start or break a habit, name it and choose its 3D icon" },
+  { src: "/work/haaa/edit.jpg", label: "Edit", alt: "Editing Drink Water: a grid of twenty icons and a strip of eight colours" },
+  { src: "/work/haaa/chalk.jpg", label: "Chalk skin", alt: "Read 20 Minutes in the pale Chalk skin, with a blue 3D book" },
+  { src: "/work/haaa/settings.jpg", label: "Settings", alt: "Settings with appearance, sound, skins and five app icons" },
+];
+
 export const projects: Project[] = [
   {
     slug: "offwego",
@@ -194,6 +206,49 @@ export const projects: Project[] = [
       { value: "8", label: "colour harmonies" },
       { value: "4", label: "gradient shapes" },
       { value: "7", label: "export formats" },
+    ],
+  },
+  {
+    slug: "haaa",
+    title: "Haaa",
+    category: "Habit tracker — iOS app",
+    year: 2026,
+    role: "Designer & builder",
+    client: "Personal project",
+    team: "Solo",
+    summary: "A playful habit tracker where every habit is a chunky 3D object, and sixty good days build a tower.",
+    tools: ["SwiftUI", "SceneKit", "WidgetKit"],
+    palette: ["#33ccb8", "#ff9938"],
+    featured: true,
+    awards: [],
+    image: {
+      src: "/work/haaa/cover.jpg",
+      width: 2000,
+      height: 1500,
+      alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
+      fit: "cover",
+    },
+    // Below the hero the page shows only the app screens.
+    showcase: [
+      { kind: "phones", label: "Every day", screens: haaaScreens.slice(0, 4) },
+      { kind: "phones", label: "Making it yours", screens: haaaScreens.slice(4) },
+    ],
+    screens: haaaScreens,
+    screensCaption: "Captured from the working app with sample habits.",
+    flows: ["Welcome", "Today", "Journey", "Year", "New habit", "Skins & icons", "Widgets"],
+    challenge:
+      "Most habit trackers are lists of checkboxes, and one missed day can wipe out a streak. Haaa is meant to be fun to open and kinder about the days you miss.",
+    approach: [
+      "Gave each habit the whole screen: one 3D object, its name in big letters, and a press and hold to mark the day done.",
+      "Put everything on one dial at the foot of the screen, which turns between Today, Journey, Year and Edit.",
+      "Made progress something you build: sixty completions, at any pace, fill in a lighthouse, windmill, temple or skyscraper. Missed days never take any of it away.",
+      "Added seven skins, five app icons, sounds, and widgets with a mascot that gets more nervous as the day runs out.",
+    ],
+    outcome: "A working iPhone app for starting habits and breaking them, with Home Screen and Lock Screen widgets.",
+    metrics: [
+      { value: "20", label: "3D habit icons" },
+      { value: "4", label: "buildings to complete" },
+      { value: "7", label: "skins" },
     ],
   },
   {
