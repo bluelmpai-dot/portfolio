@@ -95,6 +95,11 @@ const haaaScreens: AppScreen[] = [
   { src: "/work/haaa/settings.jpg", label: "Settings", alt: "Settings with appearance, sound, skins and five app icons" },
 ];
 
+/** Haaa opened out on the iPhone Duo's wide inner screen (951×669 pt @3x), saved 2000px wide. */
+function haaaDuo(page: string, alt: string): ShowcaseSlide {
+  return { kind: "image", image: { src: `/work/haaa/duo/${page}.jpg`, width: 2000, height: 1407, alt, fit: "cover" } };
+}
+
 export const projects: Project[] = [
   {
     slug: "offwego",
@@ -228,13 +233,17 @@ export const projects: Project[] = [
       alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
       fit: "cover",
     },
-    // Below the hero the page shows only the app screens.
+    // Below the hero: the iPhone Duo screens as large frames, and the iPhone screens in their grid.
     showcase: [
       { kind: "phones", label: "Every day", screens: haaaScreens.slice(0, 4) },
       { kind: "phones", label: "Making it yours", screens: haaaScreens.slice(4) },
+      haaaDuo("welcome", "Haaa on the iPhone Duo's wide screen: the HAAA welcome among 3D objects on yellow, with a Let's go button"),
+      haaaDuo("today", "Read 20 Minutes on the iPhone Duo: a blue 3D book above the week's days and the dial"),
+      haaaDuo("year", "Meditate's year on the iPhone Duo: a purple wheel of dots with 45 days done in 2026"),
+      haaaDuo("new-habit", "Starting a new habit on the iPhone Duo: a 3D tick on pink, the name field and a full row of icons"),
     ],
     screens: haaaScreens,
-    screensCaption: "Captured from the working app with sample habits.",
+    screensCaption: "Captured from the working app with sample habits, on iPhone 17 and iPhone Duo.",
     flows: ["Welcome", "Today", "Journey", "Year", "New habit", "Skins & icons", "Widgets"],
     challenge:
       "Most habit trackers are lists of checkboxes, and one missed day can wipe out a streak. Haaa is meant to be fun to open and kinder about the days you miss.",
