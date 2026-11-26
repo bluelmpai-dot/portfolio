@@ -173,8 +173,8 @@ export const projects: Project[] = [
       image: {
         src: "/work/orange-color/desk.jpg",
         width: 2000,
-        height: 1116,
-        alt: "A desk monitor in a bright room showing the OrangeColor Gradient page, a warm orange-to-maroon gradient, beside a keyboard and colour swatches",
+        height: 1499,
+        alt: "A clean desk mockup with a Dell display showing the OrangeColor Gradient page",
         fit: "cover",
       },
       palette: ["#f4f2ee", "#e8553e"],
