@@ -238,8 +238,18 @@ export const projects: Project[] = [
       alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
       fit: "cover",
     },
-    // Below the hero: the iPhone Duo and iPad screens as large frames, and the iPhone screens in their grid.
+    // Below the hero: the website, then the iPhone Duo and iPad screens as large frames, and the iPhone screens in their grid.
     showcase: [
+      {
+        kind: "image",
+        image: {
+          src: "/work/haaa/website.jpg",
+          width: 2000,
+          height: 1250,
+          alt: "The Haaa website: the HAAA name in chunky black letters among 3D objects on teal, with Get the app and Let's go buttons",
+          fit: "cover",
+        },
+      },
       { kind: "phones", label: "Every day", screens: haaaScreens.slice(0, 4) },
       { kind: "phones", label: "Making it yours", screens: haaaScreens.slice(4) },
       haaaDuo("welcome", "Haaa on the iPhone Duo's wide screen: the HAAA welcome among 3D objects on yellow, with a Let's go button"),
@@ -255,6 +265,7 @@ export const projects: Project[] = [
     ],
     screens: haaaScreens,
     screensCaption: "Captured from the working app with sample habits, on iPhone 17, iPhone Duo and iPad.",
+    link: { label: "Visit the website", href: "https://haaa-umber.vercel.app" },
     flows: ["Welcome", "Today", "Journey", "Year", "New habit", "Skins & icons", "Widgets"],
     challenge:
       "Most habit trackers are lists of checkboxes, and one missed day can wipe out a streak. Haaa is meant to be fun to open and kinder about the days you miss.",
