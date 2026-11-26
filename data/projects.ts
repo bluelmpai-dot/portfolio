@@ -168,13 +168,13 @@ export const projects: Project[] = [
     palette: ["#e8553e", "#f6a04d"],
     featured: true,
     awards: [],
-    /** The thumbnail on the work cards: the Gradient page on a desk monitor in a bright room. */
+    /** The thumbnail on the work cards: the Gradient page on an iMac mockup. */
     portrait: {
       image: {
         src: "/work/orange-color/desk.jpg",
         width: 2000,
-        height: 1499,
-        alt: "A clean desk mockup with a Dell display showing the OrangeColor Gradient page",
+        height: 1333,
+        alt: "An iMac mockup with rocky textures showing the OrangeColor Gradient page",
         fit: "cover",
       },
       palette: ["#f4f2ee", "#e8553e"],
