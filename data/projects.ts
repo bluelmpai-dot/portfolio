@@ -100,6 +100,11 @@ function haaaDuo(page: string, alt: string): ShowcaseSlide {
   return { kind: "image", image: { src: `/work/haaa/duo/${page}.jpg`, width: 2000, height: 1407, alt, fit: "cover" } };
 }
 
+/** Haaa on the iPad Pro 11-inch, portrait (834×1210 pt @2x), saved 1200px wide. */
+function haaaIpad(page: string, alt: string): ShowcaseSlide {
+  return { kind: "image", image: { src: `/work/haaa/ipad/${page}.jpg`, width: 1200, height: 1741, alt, fit: "cover" } };
+}
+
 export const projects: Project[] = [
   {
     slug: "offwego",
@@ -233,7 +238,7 @@ export const projects: Project[] = [
       alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
       fit: "cover",
     },
-    // Below the hero: the iPhone Duo screens as large frames, and the iPhone screens in their grid.
+    // Below the hero: the iPhone Duo and iPad screens as large frames, and the iPhone screens in their grid.
     showcase: [
       { kind: "phones", label: "Every day", screens: haaaScreens.slice(0, 4) },
       { kind: "phones", label: "Making it yours", screens: haaaScreens.slice(4) },
@@ -241,9 +246,15 @@ export const projects: Project[] = [
       haaaDuo("today", "Read 20 Minutes on the iPhone Duo: a blue 3D book above the week's days and the dial"),
       haaaDuo("year", "Meditate's year on the iPhone Duo: a purple wheel of dots with 45 days done in 2026"),
       haaaDuo("new-habit", "Starting a new habit on the iPhone Duo: a 3D tick on pink, the name field and a full row of icons"),
+      haaaIpad("welcome", "Haaa on iPad: the HAAA welcome among 3D objects on purple"),
+      haaaIpad("today", "Read 20 Minutes on iPad: a large blue 3D book above the week's days and the dial"),
+      haaaIpad("journey", "Morning Run's journey on iPad: a lighthouse filling with colour on orange"),
+      haaaIpad("year", "Meditate's year on iPad: a purple wheel of dots with 45 days done in 2026"),
+      haaaIpad("edit", "Editing Read 20 Minutes on iPad: the book above a grid of icons and a strip of colours"),
+      haaaIpad("new-habit", "Starting a new habit on iPad: a 3D tick on teal, the name field and a row of icons"),
     ],
     screens: haaaScreens,
-    screensCaption: "Captured from the working app with sample habits, on iPhone 17 and iPhone Duo.",
+    screensCaption: "Captured from the working app with sample habits, on iPhone 17, iPhone Duo and iPad.",
     flows: ["Welcome", "Today", "Journey", "Year", "New habit", "Skins & icons", "Widgets"],
     challenge:
       "Most habit trackers are lists of checkboxes, and one missed day can wipe out a streak. Haaa is meant to be fun to open and kinder about the days you miss.",
