@@ -171,9 +171,9 @@ export const projects: Project[] = [
     /** The thumbnail on the work cards: the Gradient page on an iMac mockup. */
     portrait: {
       image: {
-        src: "/work/orange-color/desk.jpg",
-        width: 2000,
-        height: 1333,
+        src: "/work/orange-color/Mockuuups Free iMac mockup with rocky textures and dynamic shadows.png",
+        width: 4500,
+        height: 3000,
         alt: "An iMac mockup with rocky textures showing the OrangeColor Gradient page",
         fit: "cover",
       },
