@@ -43,6 +43,9 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   // The dev badge would sit on top of the section label riding the scroll handle.
   devIndicators: false,
   reactStrictMode: true,

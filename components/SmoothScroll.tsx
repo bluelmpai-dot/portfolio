@@ -7,8 +7,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { isHorizontalPage, nudgePageBy, pagePositionOf, pageScrollLimit, scrollPageTo, setSmoothScroll } from "@/lib/smoothScroll";
 
-/** Fraction of the remaining distance covered each frame: smooth, but quick to answer and to settle. */
-const LERP = 0.1;
 /** What one arrow-key press moves a sideways page (px). */
 const ARROW_STEP_PX = 160;
 /** What Space or Page Down moves a sideways page, as a share of the screen. */
@@ -78,7 +76,7 @@ export function SmoothScroll() {
     const touchOnly = window.matchMedia(TOUCH_ONLY).matches;
     if ((reduceMotion || touchOnly) && !horizontal) return;
     const lenis = new Lenis({
-      lerp: reduceMotion ? 1 : LERP,
+      ...(reduceMotion ? { lerp: 1 } : {}),
       orientation: horizontal ? "horizontal" : "vertical",
       gestureOrientation: horizontal ? "both" : "vertical",
       autoRaf: true,
