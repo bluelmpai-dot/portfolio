@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { isHorizontalPage, nudgePageBy, pagePositionOf, pageScrollLimit, scrollPageTo, setSmoothScroll } from "@/lib/smoothScroll";
 
-/** A quick, smooth response for mouse wheels and trackpads. */
-const LERP = 0.16;
-const WHEEL_MULTIPLIER = 1.25;
+/** A softer glide without sacrificing wheel distance. */
+const LERP = 0.08;
+const WHEEL_MULTIPLIER = 1.35;
 /** What one arrow-key press moves a sideways page (px). */
 const ARROW_STEP_PX = 160;
 /** What Space or Page Down moves a sideways page, as a share of the screen. */
