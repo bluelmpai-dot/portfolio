@@ -29,8 +29,10 @@
   /* The floating pills at the foot of the screen: frosted grey, a lighter pill for where you are. */
   --pill-bar: rgba(92, 92, 92, 0.62);
   --pill: rgba(255, 255, 255, 0.1);
-  --pill-current: rgba(255, 255, 255, 0.24);
-  --pill-fg: #ffffff;
+  --pill-current: rgba(255, 255, 255, 0.18);
+  /* A calm, warm off-white for light text, instead of pure white. */
+  --soft-white: #dcd9d2;
+  --pill-fg: var(--soft-white);
   --card-radius: 6px;
   --accent-text: var(--fg-2);
   /* Light grey panels (the footer, the form card), and cards that sit on them. */
@@ -56,7 +58,8 @@
 
   --font-sans: var(--font-grotesk), system-ui, -apple-system, "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-serif: var(--font-display), ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+  /* One family everywhere: the old serif spots fall back to the same sans. */
+  --font-serif: var(--font-sans);
 
   /* The dark closing panels (Contact and the footer), the same in both themes. */
   --closing: #171717;
@@ -70,13 +73,13 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --mark: var(--accent-text);
-  --fg-strong: #ffffff;
+  --fg-strong: #e4e1da;
   --pill-bar: rgba(70, 70, 70, 0.7);
   --blue: #ecece4;
   --blue-hover: #ffffff;
   --blue-text: #ecece4;
   --bg: #131313;
-  --fg: #e6e6e6;
+  --fg: #cfccc5;
   --fg-2: #7d7d7d;
   --fg-3: #5a5a5a;
   --line: rgba(255, 255, 255, 0.14);
@@ -422,13 +425,13 @@ img {
   }
 }
 
-:root[data-text-motion="on"] :is(.mega:not([data-no-reveal], [data-in]):not(:has(> span)), .mega:not([data-no-reveal], [data-in]) > span, [data-reveal]:not([data-in])) {
+:root[data-text-motion="on"] :is(.mega:not([data-no-reveal], [data-in]):not(:has(> span)), .mega:not([data-no-reveal], [data-in]) > span, [data-reveal]:not([data-in], [data-reveal="words"], [data-reveal="picture"])) {
   opacity: 0;
 }
 
 /* "backwards" holds the start until the delay is up, then hands back to the element's own styles
    (so hover moves and dimming still work once it has arrived). */
-:root[data-text-motion="on"] :is(.mega[data-in]:not(:has(> span)), .mega[data-in] > span, [data-reveal][data-in]) {
+:root[data-text-motion="on"] :is(.mega[data-in]:not(:has(> span)), .mega[data-in] > span, [data-reveal][data-in]:not([data-reveal="words"], [data-reveal="picture"])) {
   animation: text-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
@@ -518,4 +521,56 @@ main {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* ---------- Words rising one after another (page openings) ---------- */
+[data-w] {
+  display: inline-block;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(6px);
+  }
+}
+
+:root[data-text-motion="on"] [data-reveal="words"]:not([data-in]) [data-w] {
+  opacity: 0;
+}
+
+:root[data-text-motion="on"] [data-reveal="words"][data-in] [data-w] {
+  animation: word-in 1000ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--w, 0) * 45ms + 120ms);
+}
+
+/* ---------- Pictures uncovered from the bottom up as they arrive ---------- */
+@keyframes picture-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes picture-settle {
+  from {
+    scale: 1.15;
+  }
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"]:not([data-in]) {
+  clip-path: inset(100% 0 0 0);
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"][data-in] {
+  animation: picture-in 1100ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"][data-in] img {
+  animation: picture-settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
 }

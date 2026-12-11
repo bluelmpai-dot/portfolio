@@ -5,6 +5,15 @@ export type SocialGroup = {
   links: { label: string; href: string }[];
 };
 
+/** The site's pages, in the order the nav pills list them. */
+export const PAGES = [
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
+  { href: "/play", label: "Play" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
 export type RecognitionItem = { label: string; detail: string };
 
 export const site = {

@@ -2,7 +2,8 @@
 .work {
   display: grid;
   gap: clamp(2.5rem, 5vw, 4rem);
-  padding: clamp(6rem, 12vw, 10rem) var(--gutter) 0;
+  /* Room above, and a calm gap before the footer. */
+  padding: clamp(6rem, 12vw, 10rem) var(--gutter) clamp(7rem, 14vw, 12rem);
 }
 
 .head {
@@ -83,4 +84,35 @@
   .cover.cover {
     transition: none;
   }
+}
+
+/* "See all projects" under a preview grid. */
+.all {
+  margin: 0;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--fg-strong, var(--fg));
+  color: var(--bg);
+  font-weight: 500;
+  text-decoration: none;
+  transition: scale 200ms, opacity 200ms;
+}
+
+.allLink span {
+  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.allLink:hover span {
+  translate: 0.2rem 0;
+}
+
+.allLink:active {
+  scale: 0.97;
 }

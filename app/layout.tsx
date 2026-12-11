@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import type { ReactNode } from "react";
 import { FooterBar } from "@/components/shell/FooterBar";
 import { SiteNav } from "@/components/shell/SiteNav";
@@ -12,17 +12,8 @@ import { TEXT_MOTION_INIT_SCRIPT } from "@/lib/motion";
 import { INTRO_INIT_SCRIPT, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-/** The display serif for headlines and italics. Downloaded at build time and served from this site. */
-const displaySerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-/** The one neutral grotesk the whole site is set in, at regular and medium. Served from this site. */
-const grotesk = Inter({
+/** Geist: one plain, even sans for the whole site, at regular and medium. Served from this site. */
+const grotesk = Geist({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-grotesk",
@@ -48,7 +39,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The script sets the theme on <html> before React arrives, which React would otherwise flag.
-    <html lang="en" className={`${displaySerif.variable} ${grotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={grotesk.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `${THEME_INIT_SCRIPT};${INTRO_INIT_SCRIPT};${TEXT_MOTION_INIT_SCRIPT}` }} />
       </head>

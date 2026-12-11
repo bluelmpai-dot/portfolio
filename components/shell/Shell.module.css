@@ -21,6 +21,11 @@
   pointer-events: none;
 }
 
+/* On the Contact page, which opens on the dark closing colour. */
+.top[data-on-dark] {
+  color: var(--soft-white);
+}
+
 .top a {
   pointer-events: auto;
 }
@@ -52,17 +57,39 @@
   left: var(--gutter);
 }
 
+/* A slow, smooth ease used across the nav: quick to start, long to settle. */
+.top,
+.pages,
+.corner {
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .page {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 2.6rem;
   padding-inline: 0.85rem;
   border-radius: 0.75rem;
   background: var(--pill);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(220, 217, 210, 0.55);
   transition:
-    background-color 200ms ease,
-    color 200ms ease;
+    background-color 500ms var(--nav-ease),
+    color 500ms var(--nav-ease),
+    scale 300ms var(--nav-ease);
+}
+
+/* The highlight behind the current page; it glides from pill to pill as you move between pages. */
+.pageCurrent {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--pill-current);
+}
+
+.pageNumber,
+.pageLabel {
+  position: relative;
 }
 
 /* The name opens out beside the number: always for the current page, and under the pointer. */
@@ -72,21 +99,23 @@
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
+  filter: blur(4px);
   transition:
-    max-width 400ms cubic-bezier(0.16, 1, 0.3, 1),
-    margin 400ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 250ms ease;
+    max-width 900ms var(--nav-ease),
+    margin 900ms var(--nav-ease),
+    opacity 700ms var(--nav-ease),
+    filter 700ms var(--nav-ease);
 }
 
-.page[aria-current="location"] {
-  background: var(--pill-current);
+.page[aria-current="page"] {
   color: var(--pill-fg);
 }
 
-.page[aria-current="location"] .pageLabel {
+.page[aria-current="page"] .pageLabel {
   max-width: 6rem;
   margin-left: 0.4rem;
   opacity: 1;
+  filter: none;
 }
 
 @media (hover: hover) {
@@ -98,6 +127,7 @@
     max-width: 6rem;
     margin-left: 0.4rem;
     opacity: 1;
+    filter: none;
   }
 }
 
@@ -125,14 +155,14 @@
   color: var(--pill-fg);
   cursor: pointer;
   transition:
-    background-color 200ms ease,
-    scale 100ms ease-out;
+    background-color 500ms var(--nav-ease),
+    scale 300ms var(--nav-ease);
 }
 
 .modeIcon {
   width: 1.3rem;
   height: 1.3rem;
-  transition: rotate 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: rotate 1100ms var(--nav-ease);
 }
 
 /* Turned over in dark mode, so the filled half sits on the other side. */
@@ -151,7 +181,7 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  transition: scale 100ms ease-out;
+  transition: scale 300ms var(--nav-ease);
 }
 
 .talkFace {
@@ -160,6 +190,7 @@
   border-radius: 0.75rem;
   object-fit: cover;
   object-position: 50% 20%;
+  transition: rotate 900ms var(--nav-ease), scale 900ms var(--nav-ease);
 }
 
 .talkText {
@@ -169,11 +200,61 @@
   padding-inline: 0.95rem;
   border-radius: 0.75rem;
   background: var(--pill-current);
+  transition: background-color 500ms var(--nav-ease);
+}
+
+@media (hover: hover) {
+  .talk:hover .talkFace {
+    rotate: -6deg;
+    scale: 1.06;
+  }
+}
+
+/* ---------- Arrival: the bars drift in slowly when the site first opens ---------- */
+@keyframes nav-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    filter: blur(6px);
+  }
+}
+
+@keyframes nav-fade {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: nav-fade 1200ms var(--nav-ease) 200ms backwards;
+  }
+
+  .pages {
+    animation: nav-rise 1400ms var(--nav-ease) 350ms backwards;
+  }
+
+  .corner {
+    animation: nav-rise 1400ms var(--nav-ease) 500ms backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .pageLabel,
+  .mode,
+  .modeIcon,
+  .talk,
+  .talkFace,
+  .talkText {
+    transition: none;
+  }
 }
 
 /* ---------- Footer: the dark closing strip of every page ---------- */
 .footer {
-  --fg: #e8e8e8;
+  --fg: var(--soft-white);
   --fg-2: #7a7a7a;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;

@@ -50,7 +50,7 @@
 .section {
   display: grid;
   gap: clamp(4rem, 9vw, 8rem);
-  padding: clamp(7rem, 14vw, 12rem) var(--gutter) 0;
+  padding: clamp(7rem, 14vw, 12rem) var(--gutter);
 }
 
 .sectionRow {
@@ -124,7 +124,7 @@
 
 /* ---------- Contact: always dark ---------- */
 .contact {
-  --fg: #e8e8e8;
+  --fg: var(--soft-white);
   --fg-2: #7a7a7a;
   display: grid;
   align-content: space-between;
@@ -214,3 +214,4 @@
     transition: none;
   }
 }
+

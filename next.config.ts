@@ -54,13 +54,10 @@ const nextConfig: NextConfig = {
   // Development only: lets a phone on the same Wi-Fi open the preview at this computer's address.
   // Without it the dev server blocks the page's scripts there, and nothing animates.
   allowedDevOrigins: localNetworkAddresses,
-  // The site is one page now: the old page addresses land on their sections.
   async redirects() {
     return [
-      { source: "/work", destination: "/#work", permanent: false },
-      { source: "/playground", destination: "/#play", permanent: false },
-      { source: "/about", destination: "/#about", permanent: false },
-      { source: "/contact", destination: "/#contact", permanent: false },
+      // Play used to be called Playground.
+      { source: "/playground", destination: "/play", permanent: false },
       // Tinto was redesigned and renamed OrangeColor.
       { source: "/work/tinto", destination: "/work/orange-color", permanent: true },
     ];

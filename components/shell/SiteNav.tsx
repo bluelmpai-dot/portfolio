@@ -1,52 +1,24 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { site } from "@/data/site";
+import { useSyncExternalStore } from "react";
+import { PAGES, site } from "@/data/site";
 import { chooseTheme, currentTheme, subscribeToTheme, type Theme } from "@/lib/theme";
 import styles from "./Shell.module.css";
 
-/** The sections of the one-page site, in the order they come down the page. */
-const SECTIONS = [
-  { id: "intro", label: "Intro" },
-  { id: "work", label: "Work" },
-  { id: "play", label: "Play" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
-];
-
-/** A section counts as the one you're in once it crosses the middle of the screen. */
-const MIDDLE_BAND = "-45% 0px -45% 0px";
+/** The page a path belongs to: a project page counts as Work; Privacy and 404 belong to none. */
+function currentPage(pathname: string): string | null {
+  if (pathname.startsWith("/work")) return "/work";
+  return PAGES.find((page) => page.href === pathname)?.href ?? null;
+}
 
 const serverTheme = (): Theme => "light";
 
-/**
- * Which section is in the middle of the screen. On a project page, that's Work; on any other
- * page (Privacy, 404) none is.
- */
-function useCurrentSection(pathname: string) {
-  const [inView, setInView] = useState("intro");
-
-  useEffect(() => {
-    if (pathname !== "/") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setInView(entry.target.id);
-      },
-      { rootMargin: MIDDLE_BAND },
-    );
-    SECTIONS.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  if (pathname === "/") return inView;
-  return pathname.startsWith("/work/") ? "work" : null;
-}
+/** The highlight's glide from pill to pill: slow and smooth, settling without a bounce. */
+const GLIDE = { type: "spring", duration: 1.1, bounce: 0 } as const;
 
 /**
  * Light and dark in one round button: a circle half filled. In light mode the dark half is on the
@@ -75,17 +47,18 @@ function ModeSwitch() {
 
 /**
  * The frame around every page. Along the top: the name, whether Lwin is taking work, and what he
- * does. At the foot: a frosted bar of numbered section pills that jump down the one-page site (the
- * section you're in opened to show its name, any other opening under the pointer), and on the
+ * does. At the foot: a frosted bar of numbered page pills (the page you're on opened to show its
+ * name, any other opening under the pointer), and on the
  * right the light/dark switch and a "Get in touch" pill with his portrait.
  */
 export function SiteNav() {
   const pathname = usePathname();
-  const current = useCurrentSection(pathname);
+  const current = currentPage(pathname);
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
-      <header className={`label ${styles.top}`}>
+      <header className={`label ${styles.top}`} data-on-dark={pathname === "/contact" || undefined}>
         <Link href="/" className={styles.topName}>
           {site.name}
         </Link>
@@ -93,17 +66,25 @@ export function SiteNav() {
       </header>
 
       <nav className={`label ${styles.pages}`} aria-label="Sections" style={{ viewTransitionName: "site-nav" }}>
-        {SECTIONS.map((section, index) => (
+        {PAGES.map((page, index) => (
           <Link
-            key={section.id}
-            href={`/#${section.id}`}
+            key={page.href}
+            href={page.href}
             className={styles.page}
-            aria-current={current === section.id ? "location" : undefined}
-            aria-label={section.label}
+            aria-current={current === page.href ? "page" : undefined}
+            aria-label={page.label}
           >
-            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            {current === page.href && (
+              <motion.span
+                layoutId="nav-current"
+                className={styles.pageCurrent}
+                transition={reduceMotion ? { duration: 0 } : GLIDE}
+                aria-hidden="true"
+              />
+            )}
+            <span className={styles.pageNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <span className={styles.pageLabel} aria-hidden="true">
-              {section.label}
+              {page.label}
             </span>
           </Link>
         ))}
@@ -111,7 +92,7 @@ export function SiteNav() {
 
       <div className={`label ${styles.corner}`} style={{ viewTransitionName: "site-talk" }}>
         <ModeSwitch />
-        <Link href="/#contact" className={styles.talk}>
+        <Link href="/contact" className={styles.talk}>
           <Image src="/lwin-portrait.jpg" alt="" width={80} height={80} className={styles.talkFace} />
           <span className={styles.talkText}>Get in touch</span>
         </Link>

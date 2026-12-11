@@ -21,7 +21,7 @@ function Card({ project, index }: { project: Project; index: number }) {
   return (
     <li className={styles.card} data-reveal style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as CSSProperties}>
       <Link href={`/work/${project.slug}`} className={styles.cardLink}>
-        <span className={styles.media}>
+        <span className={styles.media} data-reveal="picture" style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as CSSProperties}>
           <Cover
             project={tall ? { title: project.title, palette: tall.palette } : project}
             image={tall ? tall.image : project.image}
@@ -38,21 +38,40 @@ function Card({ project, index }: { project: Project; index: number }) {
 }
 
 /** "Selected Projects" with a note beside it, then every project as a card, three across. */
-export function WorkGrid({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
+export function WorkGrid({
+  headingLevel = 2,
+  limit,
+  showHead = true,
+}: {
+  headingLevel?: 1 | 2;
+  limit?: number;
+  /** Off on the Work page, whose opening line already names it. */
+  showHead?: boolean;
+}) {
+  const shown = limit ? projects.slice(0, limit) : projects;
   const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
-    <section className={styles.work} id="work" aria-labelledby="work-heading">
-      <header className={styles.head} data-reveal>
-        <Heading id="work-heading" className="heading">
-          Selected Projects
-        </Heading>
-        <p className={`heading ${styles.note}`}>Logos, brands and interfaces, {new Date().getFullYear()}</p>
-      </header>
+    <section className={styles.work} id="work" aria-labelledby={showHead ? "work-heading" : undefined} aria-label={showHead ? undefined : "Projects"}>
+      {showHead && (
+        <header className={styles.head} data-reveal>
+          <Heading id="work-heading" className="heading">
+            Selected Projects
+          </Heading>
+          <p className={`heading ${styles.note}`}>Logos, brands and interfaces, {new Date().getFullYear()}</p>
+        </header>
+      )}
       <ul className={styles.grid}>
-        {projects.map((project, index) => (
+        {shown.map((project, index) => (
           <Card key={project.slug} project={project} index={index} />
         ))}
       </ul>
+      {limit && limit < projects.length && (
+        <p className={styles.all} data-reveal>
+          <Link href="/work" className={styles.allLink}>
+            See all {projects.length} projects <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      )}
     </section>
   );
 }
