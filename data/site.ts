@@ -17,6 +17,13 @@ export const PAGES = [
 export type RecognitionItem = { label: string; detail: string };
 
 export const site = {
+  /** The live address. Search engines, the sitemap and link previews use it. */
+  url: "https://lwinminpaing.vercel.app",
+  /**
+   * The code Google Search Console gives for the "HTML tag" check (the content="…" part).
+   * Empty until the site is added there; then the tag appears on every page.
+   */
+  googleVerification: "",
   name: "Lwin Min Paing",
   shortName: "LMP",
   title: "Brand & UI Designer",

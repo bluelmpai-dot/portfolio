@@ -1,0 +1,5 @@
+# Found a security problem on this site? Please email, and I'll reply as soon as I can.
+Contact: mailto:bluelmpai@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://lwinminpaing.vercel.app/.well-known/security.txt

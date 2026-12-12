@@ -20,11 +20,23 @@ const grotesk = Geist({
   display: "swap",
 });
 
+const SITE_DESCRIPTION = `${site.name} — ${site.title} based in ${site.location}. ${site.intro}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lwinminpaing.vercel.app"),
+  metadataBase: new URL(site.url),
   title: site.name,
-  description: `${site.name} — ${site.title} based in ${site.location}. ${site.intro}`,
+  description: SITE_DESCRIPTION,
+  // How the site looks when its link is shared; the picture is app/opengraph-image.jpg.
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.name,
+    description: SITE_DESCRIPTION,
+    // No url here: every page inherits this block, and each would claim to be the home page.
+    locale: "en_US",
+  },
   twitter: { card: "summary_large_image" },
+  ...(site.googleVerification ? { verification: { google: site.googleVerification } } : {}),
 };
 
 export const viewport: Viewport = {
