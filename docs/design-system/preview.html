@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lwin Min Paing — design system preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<style>
+:root{--bg:#f8f8f8;--fg:#4f4f4f;--fg-strong:#1f1f1f;--fg-2:#a3a3a3;--fg-3:#c4c4c4;--line:rgba(0, 0, 0, 0.08);--surface:#e2e2d8;--card:#f5f5ef;--tint:rgba(0, 0, 0, 0.04);--closing:#171717;--soft-white:#dcd9d2;--pill-bar:rgba(92, 92, 92, 0.62);--pill:rgba(255, 255, 255, 0.1);--pill-current:rgba(255, 255, 255, 0.18);--pill-fg:var(--soft-white);--blue:#0b0b0c;--blue-text:#0b0b0c;--hover-tint:rgba(0, 0, 0, 0.05);--hover-tint-strong:rgba(0, 0, 0, 0.08);--glass:rgba(255, 255, 255, 0.72);--popover:rgba(255, 255, 255, 0.88);--pill-inset:0.3rem;--gutter:1.5rem;--card-gap:6rem;--section:12rem;--pill-height:2.6rem;--max:90rem;--card-radius:6px;--pill-radius:0.75rem;--bar-radius:1rem;--round:999px;--font-sans:Geist,system-ui,-apple-system,"Helvetica Neue",sans-serif;}
+@media (prefers-color-scheme:dark){:root{--bg:#131313;--fg:#cfccc5;--fg-strong:#e4e1da;--fg-2:#7d7d7d;--fg-3:#5a5a5a;--line:rgba(255, 255, 255, 0.14);--surface:#121212;--card:#1c1c1c;--tint:rgba(255, 255, 255, 0.06);--closing:#171717;--soft-white:#dcd9d2;--pill-bar:rgba(70, 70, 70, 0.7);--pill:rgba(255, 255, 255, 0.1);--pill-current:rgba(255, 255, 255, 0.18);--blue:#ecece4;--blue-text:#ecece4;--hover-tint:rgba(255, 255, 255, 0.08);--hover-tint-strong:rgba(255, 255, 255, 0.12);--glass:rgba(29, 29, 31, 0.72);--popover:rgba(29, 29, 31, 0.88);}}
+body { margin:0; padding:24px; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+.ds-h { margin:48px 0 12px; font-size:14px; font-weight:500; color:var(--fg-2); }
+.ds-card { max-width:960px; border:1px solid var(--line); border-radius:var(--card-radius); overflow:hidden; background:var(--bg); }
+</style>
+</head>
+<body>
+<style>
+#Cover{ margin:0; height:100%; }
+#Cover{ background:var(--bg); color:var(--fg-strong); font-family:var(--font-sans); overflow:hidden; }
+#Cover .cover{ position:relative; height:288px; overflow:hidden; }
+#Cover .art{ position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+#Cover .art svg{ display:block; width:480px; height:288px; }
+#Cover .slab{ fill:var(--fg-strong); }
+#Cover .grey{ fill:var(--fg-3); }
+#Cover .warm{ fill:var(--soft-white); }
+#Cover .cut{ fill:var(--bg); }
+#Cover .loose{ fill:var(--fg-3); }
+#Cover .words{ position:absolute; left:24px; bottom:24px; max-width:440px; }
+#Cover .name{ margin:0; font-size:88px; line-height:.95; font-weight:500; letter-spacing:-0.035em; color:var(--fg-strong); }
+#Cover .tag{ margin:12px 0 0 4px; font-size:14px; line-height:20px; color:var(--fg); }
+</style>
+<section id="Cover" class="ds-card"><div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      fg-strong slab 264x232 bleeding off the top and right (stands in for closing, which vanishes on the dark ground) · fg-3 168x152 · soft-white 72x96 — about a third of 960x288
+  arrangement one tall ink slab with two satellites, bottoms on one line gutter (24) above the edge, gutter gaps
+  pattern     pills, from the nav ("a frosted bar of numbered page pills"): five pills cut from the slab in bg like the PageNav bar, the third wider like the current page; a stepped run of pills on the grey block; two loose on the ground
+  scales      sides in gutter (24) multiples; pill height 32 with rx pill-radius (12); slab and blocks bar-radius (16) and card-radius (6); gaps pill-inset (5)
+-->
+<rect class="slab" x="216" y="-16" width="280" height="280" rx="16"/>
+<rect class="grey" x="24" y="112" width="168" height="152" rx="6"/>
+<rect class="warm" x="120" y="16" width="72" height="72" rx="6"/>
+<rect class="cut" x="240" y="208" width="36" height="32" rx="12"/>
+<rect class="cut" x="281" y="208" width="36" height="32" rx="12"/>
+<rect class="cut" x="322" y="208" width="72" height="32" rx="12"/>
+<rect class="cut" x="399" y="208" width="36" height="32" rx="12"/>
+<rect class="cut" x="440" y="208" width="36" height="32" rx="12"/>
+<rect class="cut" x="48" y="208" width="48" height="32" rx="12"/>
+<rect class="cut" x="101" y="208" width="72" height="32" rx="12"/>
+<rect class="cut" x="72" y="171" width="64" height="32" rx="12"/>
+<rect class="cut" x="48" y="134" width="40" height="32" rx="12"/>
+<rect class="loose" x="24" y="40" width="72" height="32" rx="12"/>
+<rect class="loose" x="48" y="77" width="36" height="24" rx="12"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Lwin Min<br>Paing</h1>
+<p class="tag">Calm, clear and made with care.</p>
+</div>
+</div></section>
+<style>
+#PageNav{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#PageNav .stage{ padding:24px; background:linear-gradient(135deg,#ff9a6b,#6b7cff); }
+#PageNav .bar{ display:inline-flex; gap:var(--pill-inset); padding:var(--pill-inset); border-radius:var(--bar-radius); background:var(--pill-bar); backdrop-filter:blur(18px) saturate(140%); font-size:14px; font-weight:500; }
+#PageNav .p{ display:inline-flex; align-items:center; height:var(--pill-height); padding:0 0.85rem; border-radius:var(--pill-radius); background:var(--pill); color:rgba(220,217,210,0.55); }
+#PageNav .p.cur{ background:var(--pill-current); color:var(--pill-fg); }
+#PageNav .p span{ margin-left:0.4rem; }
+</style>
+<h2 class="ds-h">PageNav</h2><section id="PageNav" class="ds-card"><div class="stage"><nav class="bar" aria-label="Pages">
+  <a class="p">01</a><a class="p">02</a><a class="p cur">03<span>Play</span></a><a class="p">04</a><a class="p">05</a>
+</nav></div></section>
+<style>
+#TalkPill{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#TalkPill .stage{ padding:24px; background:linear-gradient(135deg,#6bd3ff,#ffcf6b); }
+#TalkPill .bar{ display:inline-flex; align-items:center; gap:var(--pill-inset); padding:var(--pill-inset); border-radius:var(--bar-radius); background:var(--pill-bar); backdrop-filter:blur(18px); color:var(--pill-fg); font-size:14px; font-weight:500; }
+#TalkPill .mode{ display:inline-grid; place-items:center; width:var(--pill-height); height:var(--pill-height); border-radius:50%; background:var(--pill); }
+#TalkPill .face{ width:var(--pill-height); height:var(--pill-height); border-radius:var(--pill-radius); background:#8a857d; }
+#TalkPill .talk{ display:inline-flex; align-items:center; height:var(--pill-height); padding:0 0.95rem; border-radius:var(--pill-radius); background:var(--pill-current); }
+</style>
+<h2 class="ds-h">TalkPill</h2><section id="TalkPill" class="ds-card"><div class="stage"><div class="bar">
+  <span class="mode"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.75a8.25 8.25 0 0 0 0 16.5Z" fill="currentColor"/></svg></span>
+  <span class="face"></span><span class="talk">Get in touch</span>
+</div></div></section>
+<style>
+#Statement{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#Statement .s{ padding:56px var(--gutter) 32px; }
+#Statement .mega{ margin:0; max-width:21em; font-size:40px; font-weight:400; line-height:1.12; letter-spacing:-0.025em; color:var(--fg); }
+#Statement .q{ color:var(--fg-2); }
+</style>
+<h2 class="ds-h">Statement</h2><section id="Statement" class="ds-card"><section class="s"><h1 class="mega"><span class="q">Work.</span> Brands, logos, apps and illustrations — each one made to feel at home where it lives.</h1></section></section>
+<style>
+#ProjectCard{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#ProjectCard .g{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gutter); margin:0; padding:var(--gutter); list-style:none; }
+#ProjectCard .g li{ display:grid; gap:0.2rem; }
+#ProjectCard .m{ display:block; aspect-ratio:4/5; margin-bottom:1rem; border-radius:var(--card-radius); background:var(--fg-3); }
+#ProjectCard b{ font-size:20px; font-weight:500; letter-spacing:-0.015em; color:var(--fg-strong); }
+#ProjectCard i{ font-style:normal; font-size:14px; color:var(--fg-2); }
+</style>
+<h2 class="ds-h">ProjectCard</h2><section id="ProjectCard" class="ds-card"><ul class="g">
+  <li><span class="m" style="background:#ff9a6b"></span><b>Offwego</b><i>Travel — iOS app</i></li>
+  <li><span class="m" style="background:#d9d4cc"></span><b>OrangeColor</b><i>Colour tool — web app</i></li>
+  <li><span class="m" style="background:#6bc6ff"></span><b>Haaa</b><i>Habit tracker — iOS app</i></li>
+</ul></section>
+<style>
+#PillButton{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#PillButton .row{ display:flex; gap:12px; padding:var(--gutter); }
+#PillButton .b{ display:inline-flex; align-items:center; gap:0.5rem; height:2.75rem; padding:0 1.25rem; border-radius:var(--round); background:var(--blue); color:var(--bg); font-size:15px; font-weight:500; }
+</style>
+<h2 class="ds-h">PillButton</h2><section id="PillButton" class="ds-card"><div class="row"><a class="b">See all 7 projects <span>→</span></a><a class="b">More on Dribbble <span>↗</span></a></div></section>
+<style>
+#AboutList{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#AboutList .l{ display:grid; grid-template-columns:1fr 2fr; gap:1rem var(--gutter); padding:32px var(--gutter); font-size:28px; line-height:1.12; letter-spacing:-0.02em; }
+#AboutList h3{ margin:0; justify-self:end; font-size:inherit; font-weight:400; color:var(--fg); }
+#AboutList ul{ columns:2; column-gap:var(--gutter); margin:0; padding:0; list-style:none; color:var(--fg-2); }
+</style>
+<h2 class="ds-h">AboutList</h2><section id="AboutList" class="ds-card"><div class="l"><h3>Tools</h3><ul><li>Figma</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>After Effects</li></ul></div></section>
+<style>
+#ContactBlock{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#ContactBlock .c{ padding:40px var(--gutter); background:var(--closing); color:var(--soft-white); }
+#ContactBlock .row{ display:grid; grid-template-columns:1fr 2fr; gap:var(--gutter); }
+#ContactBlock h2{ margin:0; font-size:28px; font-weight:400; letter-spacing:-0.02em; }
+#ContactBlock .mega{ margin:0 0 24px; font-size:34px; line-height:1.12; letter-spacing:-0.025em; }
+#ContactBlock .q{ color:#7a7a7a; }
+#ContactBlock .e{ display:inline-block; border-bottom:1px solid currentColor; }
+</style>
+<h2 class="ds-h">ContactBlock</h2><section id="ContactBlock" class="ds-card"><section class="c"><div class="row"><h2>Contact</h2><div><p class="mega"><span class="q">Got a logo, a brand or a screen in mind?</span> Let's make it together.</p><a class="mega e">hello@example.com</a></div></div></section></section>
+<style>
+#FooterBar{ margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+#FooterBar .f{ display:grid; grid-template-columns:repeat(3,1fr) auto; gap:var(--gutter); padding:24px var(--gutter); background:var(--closing); color:var(--soft-white); border-top:1px solid rgba(255,255,255,0.08); font-size:14px; line-height:1.4; }
+#FooterBar .f div{ display:grid; grid-template-columns:6.5rem 1fr; }
+#FooterBar .f b{ font-weight:400; color:#7a7a7a; }
+#FooterBar .f p{ margin:0; color:#7a7a7a; }
+</style>
+<h2 class="ds-h">FooterBar</h2><section id="FooterBar" class="ds-card"><footer class="f"><div><b>Contact</b><span>hello@example.com<br>Myanmar</span></div><div><b>Elsewhere</b><span>Behance<br>Dribbble<br>Instagram</span></div><div><b>Settings</b><span>Dark mode<br>Sound on<br>Privacy</span></div><p>© 2026 Lwin Min Paing</p></footer></section>
+</body>
+</html>
