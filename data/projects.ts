@@ -105,7 +105,82 @@ function haaaIpad(page: string, alt: string): ShowcaseSlide {
   return { kind: "image", image: { src: `/work/haaa/ipad/${page}.jpg`, width: 1200, height: 1741, alt, fit: "cover" } };
 }
 
+/** CAMP captured from the live site at desktop size (1440×900 @2x, saved 2000px wide). */
+function campDesktop(page: string, alt: string): ShowcaseSlide {
+  return { kind: "image", image: { src: `/work/camp/desktop/${page}.jpg`, width: 2000, height: 1250, alt, fit: "cover" } };
+}
+
+/** The same site captured at iPhone size (390×844 @3x). */
+function campPhone(page: string, label: string, alt: string): AppScreen {
+  return { src: `/work/camp/phone/${page}.jpg`, label, alt };
+}
+
 export const projects: Project[] = [
+  {
+    slug: "camp",
+    title: "CAMP",
+    category: "Daily planner — web app",
+    year: 2026,
+    role: "Designer & builder",
+    client: "Personal project",
+    team: "Solo",
+    summary:
+      "One board for your day: plans, deadlines, money and rest, for anyone juggling work, study or everyday life.",
+    tools: ["React", "Vite"],
+    palette: ["#161616", "#f2f2f0"],
+    featured: true,
+    awards: [],
+    /** The thumbnail on the work cards and the project page's hero: CAMP on a MacBook mockup. */
+    portrait: {
+      image: {
+        src: "/work/camp/macbook.jpg",
+        width: 2000,
+        height: 1333,
+        alt: "CAMP open on a MacBook, seen from below against a grey wall: an all-clear Today board, nothing due and a free evening",
+        fit: "cover",
+      },
+      palette: ["#5a5a5a", "#9a9a9a"],
+    },
+    image: {
+      src: "/work/camp/desktop/today.jpg",
+      width: 2000,
+      height: 1250,
+      alt: "CAMP's Today board in dark mode: a briefing of 10 things that need you, the café shift up next, and the day's schedule and timetable",
+      fit: "cover",
+    },
+    showcase: [
+      campDesktop("today", "Today: the briefing lists what needs you first, beside what's up next and what's due in 48 hours"),
+      campDesktop("schedule", "Work and study: the day's schedule beside a weekly timetable of 11 classes"),
+      campDesktop("tasks", "Tasks and grades: open assignments with due dates, and each course's mark against its target"),
+      campDesktop("money", "Money: $42.06 left of a $150 weekly budget, spending by category and recent purchases"),
+      campDesktop("wellbeing", "Wellbeing: a ten-second daily check-in, a week of sleep and daily task streaks"),
+      campDesktop("today-light", "The Today board in light mode"),
+    ],
+    screens: [
+      campPhone("today", "Today", "Today's briefing on a phone: 10 things that need you, most urgent first"),
+      campPhone("study", "Work & study", "The day's schedule and the weekly timetable on a phone"),
+      campPhone("money", "Money", "The weekly budget with $42.06 left and spending by category"),
+      campPhone("wellbeing", "Wellbeing", "The daily check-in for sleep, water, exercise and mood, above the week's sleep"),
+      campPhone("today-light", "Light mode", "Today's briefing in light mode"),
+    ],
+    screensCaption: "Captured from the live site at iPhone size.",
+    flows: ["Briefing", "Schedule", "Timetable", "Tasks", "Grades", "Budget", "Spending", "Check-in", "Sleep", "Daily tasks"],
+    link: { label: "Visit the live site", href: "https://camp-orcin-six.vercel.app" },
+    challenge:
+      "Most people's days are spread across a calendar, a to-do list, a banking app and a sleep tracker. CAMP puts the parts that matter today on one board, whether you work, study, do both or just want your life in order.",
+    approach: [
+      "Opened the board with a briefing that ranks what needs you, from an overdue task to a goal slipping off track.",
+      "Grouped everything else into four areas, Today, Work & study, Money and Wellbeing, with numbered sections and a side menu to jump between them.",
+      "Asked in a short guided tour what you use it for, work, study, both or everyday life, and shaped the board around the answer.",
+      "Worked out an even daily pace for the weekly budget, kept check-ins to ten seconds and added streaks for daily tasks, with light and dark modes and search.",
+    ],
+    outcome: "A live web app that shows anyone's whole day on one screen, on a laptop or a phone.",
+    metrics: [
+      { value: "4", label: "areas of the day" },
+      { value: "11", label: "sections" },
+      { value: "2", label: "colour modes" },
+    ],
+  },
   {
     slug: "offwego",
     title: "Offwego",
@@ -231,6 +306,17 @@ export const projects: Project[] = [
     palette: ["#33ccb8", "#ff9938"],
     featured: true,
     awards: [],
+    /** The thumbnail on the work cards and the project page's hero: Haaa on an iPad in a stand. */
+    portrait: {
+      image: {
+        src: "/work/haaa/ipad-stand.jpg",
+        width: 2000,
+        height: 1333,
+        alt: "Haaa on an iPad held in a jointed stand: Read 20 Minutes done for today, with a 3D open book on blue",
+        fit: "cover",
+      },
+      palette: ["#ebe9e6", "#6faefb"],
+    },
     image: {
       src: "/work/haaa/cover.jpg",
       width: 2000,
@@ -238,8 +324,18 @@ export const projects: Project[] = [
       alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
       fit: "cover",
     },
-    // Below the hero: the website, then the iPhone Duo and iPad screens as large frames, and the iPhone screens in their grid.
+    // Below the hero: the three-iPhone cover, the website, then the iPhone Duo and iPad screens as large frames, and the iPhone screens in their grid.
     showcase: [
+      {
+        kind: "image",
+        image: {
+          src: "/work/haaa/cover.jpg",
+          width: 2000,
+          height: 1500,
+          alt: "Three iPhones showing Haaa: a 3D runner on orange, the welcome screen full of 3D objects, and a lighthouse on blue",
+          fit: "cover",
+        },
+      },
       {
         kind: "image",
         image: {

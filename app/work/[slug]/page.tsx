@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Params) {
           project={{ title: project.title, palette: hero.palette }}
           image={hero.image}
           className={styles.hero}
-          sizes="(max-width: 760px) 100vw, 65vw"
+          sizes="100vw"
           priority
         />
 
