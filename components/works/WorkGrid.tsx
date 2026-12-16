@@ -67,7 +67,7 @@ export function WorkGrid({
       </ul>
       {limit && limit < projects.length && (
         <p className={styles.all} data-reveal>
-          <Link href="/work" className={styles.allLink}>
+          <Link href="/work" className={`label ${styles.allLink}`}>
             See all {projects.length} projects <span aria-hidden="true">→</span>
           </Link>
         </p>

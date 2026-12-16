@@ -91,18 +91,23 @@
   margin: 0;
 }
 
+/* The nav's pill: a lighter 2.6rem pill inside 0.3rem of bar (the border) on each side,
+   on the footer's dark so the words stay readable in light mode too. */
 .allLink {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  background: var(--fg-strong, var(--fg));
-  color: var(--bg);
-  font-weight: 500;
+  height: 3.2rem;
+  padding: 0 0.95rem;
+  border: 0.3rem solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--pill-current), var(--pill-current)) padding-box,
+    linear-gradient(var(--pill-bar), var(--pill-bar)) border-box,
+    var(--closing);
+  color: var(--pill-fg);
   text-decoration: none;
-  transition: scale 200ms, opacity 200ms;
+  transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .allLink span {
@@ -114,5 +119,5 @@
 }
 
 .allLink:active {
-  scale: 0.97;
+  scale: 0.96;
 }

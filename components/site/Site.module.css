@@ -22,8 +22,46 @@
   background: var(--fg-3);
 }
 
+/* Tall photos keep their upper part in the wide frame: the face, not the waist. */
 .bandImage {
   object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+}
+
+/* The new picture fades in over the last one, which stays put until it's covered. */
+.bandImage[data-slide] {
+  opacity: 1;
+}
+
+.bandImage[data-slide="shown"] {
+  z-index: 1;
+  transition: opacity 450ms ease;
+}
+
+.bandPause {
+  position: absolute;
+  z-index: 2;
+  top: var(--gutter);
+  /* Left: the mode switch is fixed in the top right corner on phones. */
+  left: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+/* The pictures hold still there, so there's nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .bandPause {
+    display: none;
+  }
 }
 
 /* Settles from a slight zoom as it scrolls into view, where the browser can tie motion to scroll. */

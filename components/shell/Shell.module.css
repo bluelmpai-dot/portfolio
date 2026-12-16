@@ -33,6 +33,13 @@
   justify-self: start;
 }
 
+/* As tall as the nav's pills. */
+.topLogo {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
 .topRole {
   justify-self: end;
 }
@@ -314,7 +321,7 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  /* The bar is as tall as the mode switch and portrait, so the name lines up with their middle. */
+  /* The bar is as tall as the mode switch and portrait, so the logo lines up with their middle. */
   .top {
     grid-template-columns: 1fr auto;
     height: calc(2 * var(--gutter) + var(--pill-row));

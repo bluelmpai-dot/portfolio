@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import logo from "@/app/icon.png";
 import { PAGES, site } from "@/data/site";
 import { chooseTheme, currentTheme, subscribeToTheme, type Theme } from "@/lib/theme";
 import styles from "./Shell.module.css";
@@ -46,7 +47,7 @@ function ModeSwitch() {
 }
 
 /**
- * The frame around every page. Along the top: the name, whether Lwin is taking work, and what he
+ * The frame around every page. Along the top: the L logo, whether Lwin is taking work, and what he
  * does. At the foot: a frosted bar of numbered page pills (the page you're on opened to show its
  * name, any other opening under the pointer), and on the
  * right the light/dark switch and a "Get in touch" pill with his portrait.
@@ -60,7 +61,7 @@ export function SiteNav() {
     <>
       <header className={`label ${styles.top}`} data-on-dark={pathname === "/contact" || undefined}>
         <Link href="/" className={styles.topName}>
-          {site.name}
+          <Image src={logo} alt={`${site.name}, home`} width={84} height={84} loading="eager" className={styles.topLogo} />
         </Link>
         <p className={styles.topRole}>{site.title}</p>
       </header>
