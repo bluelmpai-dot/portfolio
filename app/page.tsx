@@ -19,7 +19,7 @@ export default function HomePage() {
   return (
     <PageTransition>
       <Statement lead={site.name}>
-        designs brand identities, logos and interfaces with a little of Myanmar&apos;s warmth — calm, clear and made with care.
+        designs brand identities, logos and interfaces that are clear, simple and made with care.
       </Statement>
       <ImageBand images={THUMBNAILS} />
       <WorkGrid limit={PREVIEW_COUNT} />

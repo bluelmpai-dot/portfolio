@@ -32,7 +32,7 @@ export const site = {
   email: "bluelmpai@gmail.com",
   availability: "Available for projects now",
   intro:
-    "I design brand identities and interfaces that carry a little of Myanmar's warmth — calm, clear and made with care.",
+    "I design brand identities, logos and interfaces that are clear, simple and made with care.",
   bio: [
     "I'm a design student from Myanmar, studying at Multimedia University, Cyberjaya.",
     "I love working on logos, branding and UI design.",
