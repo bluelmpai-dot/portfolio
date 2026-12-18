@@ -1,0 +1,1948 @@
+/* Lwin Min Paing's portfolio: every style on the site, in one file.
+   Sections follow the parts of the page they style; class names start with that part's name. */
+
+/* ---------- Font: Geist, regular and medium, served from this site ---------- */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+}
+
+/* Arial, resized to take up the same room as Geist, so nothing jumps when the font arrives. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local(Arial);
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+:root {
+  --font-grotesk: "Geist", "Geist Fallback";
+}
+
+
+/* ==================== shell: Shell.module.css ==================== */
+
+/* The frame around every page: the top bar, the page pills and the contact pill at the foot of the
+   screen, and the small-print footer at the end of each page. */
+
+/* One row of pills: a 2.6rem pill inside 0.3rem of bar on each side. */
+.shell-top,
+.shell-pages,
+.shell-corner {
+  --pill-row: 3.2rem;
+}
+
+/* ---------- Top bar: sits at the top of the page and scrolls away with it ---------- */
+.shell-top {
+  position: absolute;
+  z-index: 60;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: var(--gutter);
+  pointer-events: none;
+}
+
+/* On the Contact page, which opens on the dark closing colour. */
+.shell-top[data-on-dark] {
+  color: var(--soft-white);
+}
+
+.shell-top a {
+  pointer-events: auto;
+}
+.shell-topName {
+  justify-self: start;
+}
+
+/* As tall as the nav's pills. */
+.shell-topLogo {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.shell-topRole {
+  justify-self: end;
+}
+
+/* ---------- Page pills, bottom left; mode switch and contact, bottom right ---------- */
+.shell-pages,
+.shell-corner {
+  position: fixed;
+  z-index: 60;
+  bottom: var(--gutter);
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: var(--pill-bar);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: var(--pill-fg);
+}
+
+.shell-pages {
+  left: var(--gutter);
+}
+
+/* A slow, smooth ease used across the nav: quick to start, long to settle. */
+.shell-top,
+.shell-pages,
+.shell-corner {
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shell-page {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.6rem;
+  padding-inline: 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--pill);
+  color: rgba(220, 217, 210, 0.55);
+  transition:
+    background-color 500ms var(--nav-ease),
+    color 500ms var(--nav-ease),
+    scale 300ms var(--nav-ease);
+}
+
+/* The highlight behind the current page; it glides from pill to pill as you move between pages. */
+.shell-pageCurrent {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--pill-current);
+}
+
+.shell-pageNumber,
+.shell-pageLabel {
+  position: relative;
+}
+
+/* The name opens out beside the number: always for the current page, and under the pointer. */
+.shell-pageLabel {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    max-width 900ms var(--nav-ease),
+    margin 900ms var(--nav-ease),
+    opacity 700ms var(--nav-ease),
+    filter 700ms var(--nav-ease);
+}
+
+.shell-page[aria-current="page"] {
+  color: var(--pill-fg);
+}
+
+.shell-page[aria-current="page"] .shell-pageLabel {
+  max-width: 6rem;
+  margin-left: 0.4rem;
+  opacity: 1;
+  filter: none;
+}
+
+@media (hover: hover) {
+  .shell-page:hover {
+    color: var(--pill-fg);
+  }
+
+  .shell-page:hover .shell-pageLabel {
+    max-width: 6rem;
+    margin-left: 0.4rem;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.shell-page:active,
+.shell-mode:active,
+.shell-talk:active {
+  scale: 0.96;
+}
+
+.shell-corner {
+  right: var(--gutter);
+  align-items: center;
+}
+
+/* ---------- Light / dark: a round button with a half-filled circle ---------- */
+.shell-mode {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pill);
+  color: var(--pill-fg);
+  cursor: pointer;
+  transition:
+    background-color 500ms var(--nav-ease),
+    scale 300ms var(--nav-ease);
+}
+
+.shell-modeIcon {
+  width: 1.3rem;
+  height: 1.3rem;
+  transition: rotate 1100ms var(--nav-ease);
+}
+
+/* Turned over in dark mode, so the filled half sits on the other side. */
+.shell-mode[data-theme-now="dark"] .shell-modeIcon {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .shell-mode:hover {
+    background: var(--pill-current);
+  }
+}
+
+/* ---------- Get in touch ---------- */
+.shell-talk {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: scale 300ms var(--nav-ease);
+}
+
+.shell-talkFace {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: rotate 900ms var(--nav-ease), scale 900ms var(--nav-ease);
+}
+
+.shell-talkText {
+  display: inline-flex;
+  align-items: center;
+  height: 2.6rem;
+  padding-inline: 0.95rem;
+  border-radius: 0.75rem;
+  background: var(--pill-current);
+  transition: background-color 500ms var(--nav-ease);
+}
+
+@media (hover: hover) {
+  .shell-talk:hover .shell-talkFace {
+    rotate: -6deg;
+    scale: 1.06;
+  }
+}
+
+/* ---------- Arrival: the bars drift in slowly when the site first opens ---------- */
+@keyframes nav-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    filter: blur(6px);
+  }
+}
+
+@keyframes nav-fade {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-top {
+    animation: nav-fade 1200ms var(--nav-ease) 200ms backwards;
+  }
+
+  .shell-pages {
+    animation: nav-rise 1400ms var(--nav-ease) 350ms backwards;
+  }
+
+  .shell-corner {
+    animation: nav-rise 1400ms var(--nav-ease) 500ms backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-page,
+  .shell-pageLabel,
+  .shell-mode,
+  .shell-modeIcon,
+  .shell-talk,
+  .shell-talkFace,
+  .shell-talkText {
+    transition: none;
+  }
+}
+
+/* ---------- Footer: the dark closing strip of every page ---------- */
+.shell-footer {
+  --fg: var(--soft-white);
+  --fg-2: #7a7a7a;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 2rem var(--gutter);
+  align-items: start;
+  /* Room at the foot for the floating pills. */
+  padding: 2rem var(--gutter) calc(var(--gutter) + 4.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 400;
+  color: var(--fg);
+  background: var(--closing);
+}
+
+.shell-footerGroup {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.shell-footerLabel {
+  color: var(--fg-2);
+}
+
+.shell-footer ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shell-footerCopy {
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* A line draws in under a footer link from the left on hover, and out to the right after. */
+.shell-footer a,
+.shell-footer button {
+  padding: 0 0 0.12em;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .shell-footer a:hover,
+  .shell-footer button:hover {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  /* The bar is as tall as the mode switch and portrait, so the logo lines up with their middle. */
+  .shell-top {
+    grid-template-columns: 1fr auto;
+    height: calc(2 * var(--gutter) + var(--pill-row));
+    padding-block: 0;
+  }
+
+  /* Mode switch and portrait move up to the top right and stay there, which leaves the whole
+     bottom edge to the section pills. */
+  .shell-corner {
+    top: var(--gutter);
+    bottom: auto;
+  }
+
+  .shell-topRole {
+    display: none;
+  }
+
+  /* The section pills span the whole bottom edge, sharing out the width between them. */
+  .shell-pages {
+    right: var(--gutter);
+  }
+
+  .shell-page {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 0.7rem;
+  }
+
+  .shell-talkText {
+    display: none;
+  }
+
+  .shell-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* On touch screens the frosting is redrawn on every scrolled frame, so it's lighter there. */
+@media (hover: none) and (pointer: coarse) {
+  .shell-pages,
+  .shell-corner {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-page,
+  .shell-pageLabel,
+  .shell-mode,
+  .shell-modeIcon,
+  .shell-talk,
+  .shell-footer a,
+  .shell-footer button {
+    transition: none;
+  }
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light;
+  /* Paper and ink (dark mode below): a warm off-white page, black text, and one yellow for the current thing. */
+  --black: #000000;
+  --graphite: #1d1d1f;
+  --white: #f5f5f7;
+  /* Filled buttons (#0071e3), and links on white (#0066cc). */
+  --blue: #0b0b0c;
+  --blue-hover: #2b2b2e;
+  --blue-text: #0b0b0c;
+  --paper: #f8f8f8;
+  --ink: #000000;
+  --yellow: #fff27a;
+  /* Accent marks (printer's marks, the current page, the email line): bright yellow on black,
+     a deeper gold on paper so they still read. */
+  --mark: var(--accent-text);
+  /* Older names, kept so pieces read as "the light colour" and "the dark colour". */
+  --quiet-light: var(--white);
+  --quiet-dark: var(--graphite);
+
+  --bg: var(--paper);
+  /* Soft charcoal type on off-white, with a light grey for the quieter words. */
+  --fg: #4f4f4f;
+  --fg-strong: #1f1f1f;
+  --fg-2: #a3a3a3;
+  --fg-3: #c4c4c4;
+  --line: rgba(0, 0, 0, 0.08);
+  /* The floating pills at the foot of the screen: frosted grey, a lighter pill for where you are. */
+  --pill-bar: rgba(92, 92, 92, 0.62);
+  --pill: rgba(255, 255, 255, 0.1);
+  --pill-current: rgba(255, 255, 255, 0.18);
+  /* A calm, warm off-white for light text, instead of pure white. */
+  --soft-white: #dcd9d2;
+  --pill-fg: var(--soft-white);
+  --card-radius: 6px;
+  --accent-text: var(--fg-2);
+  /* Light grey panels (the footer, the form card), and cards that sit on them. */
+  --surface: #e2e2d8;
+  --card: #f5f5ef;
+  /* Faint surfaces: image placeholders and the huge background numerals. */
+  --tint: rgba(0, 0, 0, 0.04);
+  --accent: var(--fg);
+  --accent-contrast: var(--bg);
+  /* Frosted light glass, like Apple's nav: content blurs underneath. */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.14);
+  /* Small fills that follow the theme: hovers, a control's track, a menu, the faint background words and glows. */
+  --hover-tint: rgba(0, 0, 0, 0.05);
+  --hover-tint-strong: rgba(0, 0, 0, 0.08);
+  --track: rgba(0, 0, 0, 0.06);
+  --popover: rgba(255, 255, 255, 0.88);
+  --pattern: rgba(0, 0, 0, 0.09);
+  --wash: rgba(0, 113, 227, 0.1);
+  --tile-edge: rgba(0, 0, 0, 0.08);
+
+  --font-sans: var(--font-grotesk), system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* One family everywhere: the old serif spots fall back to the same sans. */
+  --font-serif: var(--font-sans);
+
+  /* The dark closing panels (Contact and the footer), the same in both themes. */
+  --closing: #171717;
+
+  --gutter: clamp(1rem, 2.3vw, 1.5rem);
+  --max: 90rem;
+  --radius: 1.75rem;
+}
+
+/* ---------- Dark mode: Apple's dark palette, chosen with the switch in the top bar ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mark: var(--accent-text);
+  --fg-strong: #e4e1da;
+  --pill-bar: rgba(70, 70, 70, 0.7);
+  --blue: #ecece4;
+  --blue-hover: #ffffff;
+  --blue-text: #ecece4;
+  --bg: #131313;
+  --fg: #cfccc5;
+  --fg-2: #7d7d7d;
+  --fg-3: #5a5a5a;
+  --line: rgba(255, 255, 255, 0.14);
+  --surface: #121212;
+  --card: #1c1c1c;
+  --tint: rgba(255, 255, 255, 0.06);
+  --glass: rgba(29, 29, 31, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --hover-tint: rgba(255, 255, 255, 0.08);
+  --hover-tint-strong: rgba(255, 255, 255, 0.12);
+  --track: rgba(255, 255, 255, 0.1);
+  --popover: rgba(29, 29, 31, 0.88);
+  --pattern: rgba(255, 255, 255, 0.1);
+  --wash: rgba(0, 113, 227, 0.22);
+  --tile-edge: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-2: var(--fg);
+    --line: currentColor;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The canvas behind the page shows when a phone over-scrolls and under its see-through browser bars:
+   the page colour, then the closing panels' dark once the footer is on screen (FooterBar sets it). */
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+}
+
+html[data-at-foot] {
+  background-color: var(--closing);
+}
+
+/* Mouse and trackpad users get the slim scroll handle (ScrollHandle) instead of the native one. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Off-white page, soft charcoal type, one neutral grotesk in regular and medium. */
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font: 400 0.875rem/1.4 var(--font-sans);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  /* Clip, not hidden: hidden can turn the body into its own scroller on phones, which loses the
+     browser's momentum scrolling and keeps its bars from tucking away. */
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--accent-contrast);
+}
+
+/* ---------- Layout & type utilities ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* Apple-style eyebrow: a short semibold line in the accent above a big headline. */
+.eyebrow {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.h2 {
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* The italic word in each heading is loud. */
+:is(h1, h2) .serif {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--fg-2);
+}
+
+/* ---------- Apple's pair of pills (solid blue, and blue outline) and the text link ---------- */
+.button,
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, scale 100ms ease-out;
+}
+
+.button {
+  color: var(--bg);
+  background: var(--blue);
+}
+
+.button-outline {
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+  background: transparent;
+}
+
+/* Like Apple's "Learn more ›": the accent colour, underlined only on hover. */
+.text-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease, scale 100ms ease-out;
+}
+
+/* Hover only where there's a pointer, so a tap on a phone doesn't leave it stuck on. */
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--blue-hover);
+    background: var(--blue-hover);
+  }
+
+  .button-outline:hover {
+    color: var(--bg);
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.text-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* All three answer the moment they're pressed. */
+.button:active,
+.button-outline:active,
+.text-link:active {
+  scale: 0.97;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Native horizontal scroller: trackpad, touch, shift+wheel and keyboard all work.
+   The inset lines the first item up with .container; items bleed off the right edge. */
+.scroller {
+  --inset: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding-inline: var(--inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--inset);
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Set by useDragScroll while a mouse drag is tracking 1:1. */
+.scroller[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+/* ---------- Pages that scroll sideways: a row of full-screen panels, the footer last ---------- */
+:root:has([data-scroll-axis="x"]) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* A swipe past either end stops there, instead of triggering the browser's back gesture. */
+  overscroll-behavior-x: none;
+}
+
+:root:has([data-scroll-axis="x"]) body {
+  display: flex;
+  width: max-content;
+  height: 100svh;
+  overflow: visible;
+  /* A fine, faint dot grid behind the panels, so the open space isn't bare. */
+  background-image: radial-gradient(circle, var(--pattern) 1px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+[data-scroll-axis="x"] {
+  display: flex;
+  height: 100svh;
+}
+
+/* A panel wider than the screen sets --panel-width. */
+[data-scroll-axis="x"] > * {
+  flex: none;
+  width: var(--panel-width, 100vw);
+  max-width: none;
+  height: 100svh;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+/* ---------- Shared type ---------- */
+/* Small print: the top bar, captions, list labels. */
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+/* Large statements: the same face, regular weight, big and calm. */
+.mega {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+/* Section headings and project names: a step down from the statements. */
+.heading {
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.quiet {
+  color: var(--fg-2);
+}
+
+/* ---------- Coming in on scroll ---------- */
+/* Headlines (and anything marked data-reveal) drift up and sharpen the first time they scroll into
+   view; TextReveal adds data-in to start it. Lines of a multi-line headline follow one another.
+   Only while data-text-motion is on: never with reduced motion, and never if scripts don't run. */
+@keyframes text-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 1.75rem;
+  }
+}
+
+:root[data-text-motion="on"] :is(.mega:not([data-no-reveal], [data-in]):not(:has(> span)), .mega:not([data-no-reveal], [data-in]) > span, [data-reveal]:not([data-in], [data-reveal="words"], [data-reveal="picture"])) {
+  opacity: 0;
+}
+
+/* "backwards" holds the start until the delay is up, then hands back to the element's own styles
+   (so hover moves and dimming still work once it has arrived). */
+:root[data-text-motion="on"] :is(.mega[data-in]:not(:has(> span)), .mega[data-in] > span, [data-reveal][data-in]:not([data-reveal="words"], [data-reveal="picture"])) {
+  animation: text-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+:root[data-text-motion="on"] .mega[data-in] > span:nth-child(2) {
+  animation-delay: 90ms;
+}
+:root[data-text-motion="on"] .mega[data-in] > span:nth-child(3) {
+  animation-delay: 180ms;
+}
+:root[data-text-motion="on"] .mega[data-in] > span:nth-child(4) {
+  animation-delay: 270ms;
+}
+:root[data-text-motion="on"] .mega[data-in] > span:nth-child(n + 5) {
+  animation-delay: 360ms;
+}
+
+main {
+  min-height: 100svh;
+}
+
+/* The intro only plays on a visitor's first page of a session; after that it never paints. */
+:root[data-intro="seen"] [data-intro-loader] {
+  display: none;
+}
+
+/* ---------- Page transitions (the browser's own, between pages of this site) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+/* The page itself fades out and the new one rises in; the nav pills stay put (see below). */
+.page {
+  min-height: 100svh;
+  background: var(--bg);
+  view-transition-name: page;
+  view-transition-class: page-in page-out;
+}
+
+::view-transition-group(nav-current) {
+  z-index: 11;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A calm crossfade: the old page fades out quickly, then the new one fades in, drifting up a few
+   pixels. No wipes or zooms, so moving around the site feels quiet. */
+::view-transition {
+  /* Clicks during the animation reach the live page instead of being swallowed. */
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out 260ms ease-in both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+::view-transition-group(.page-in) {
+  z-index: 2;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* The pills and contact corner hold still: the page moves, not the frame around it. */
+::view-transition-group(site-nav),
+::view-transition-group(site-talk) {
+  z-index: 10;
+  animation: none;
+}
+
+::view-transition-old(site-nav),
+::view-transition-old(site-talk) {
+  display: none;
+}
+
+::view-transition-new(site-nav),
+::view-transition-new(site-talk) {
+  animation: none;
+}
+
+/* The rest of the frame (body colour) does not crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Words rising one after another (page openings) ---------- */
+[data-w] {
+  display: inline-block;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(6px);
+  }
+}
+
+:root[data-text-motion="on"] [data-reveal="words"]:not([data-in]) [data-w] {
+  opacity: 0;
+}
+
+:root[data-text-motion="on"] [data-reveal="words"][data-in] [data-w] {
+  animation: word-in 1000ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--w, 0) * 45ms + 120ms);
+}
+
+/* ---------- Pictures uncovered from the bottom up as they arrive ---------- */
+@keyframes picture-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes picture-settle {
+  from {
+    scale: 1.15;
+  }
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"]:not([data-in]) {
+  clip-path: inset(100% 0 0 0);
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"][data-in] {
+  animation: picture-in 1100ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+:root[data-text-motion="on"] [data-reveal="picture"][data-in] img {
+  animation: picture-settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+
+/* ==================== viewer: ShotViewer.module.css ==================== */
+
+/* Above the top bar and scrollbar: the desk blurs away behind one piece. */
+.viewer-overlay {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(4rem, 8svh, 5rem) clamp(1rem, 7vw, 6rem);
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+.viewer-figure {
+  display: grid;
+  grid-template-columns: auto minmax(13rem, 18rem);
+  align-items: end;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  max-width: 100%;
+  margin: 0;
+}
+
+.viewer-image {
+  width: auto;
+  max-width: min(62vw, 100%);
+  height: auto;
+  max-height: calc(100svh - 10rem);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55);
+}
+
+.viewer-caption {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  color: var(--quiet-light);
+}
+
+.viewer-count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+.viewer-title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.viewer-category {
+  font-size: 0.9375rem;
+  opacity: 0.72;
+}
+
+/* The blue pill, as everywhere. */
+.viewer-visit.viewer-visit {
+  margin-top: 1rem;
+}
+
+/* ---------- Round glass buttons ---------- */
+.viewer-close,
+.viewer-step {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--quiet-light);
+  background: rgba(244, 242, 238, 0.14);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, scale 100ms ease-out;
+}
+
+.viewer-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.viewer-step {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.viewer-prev {
+  left: 1rem;
+}
+
+.viewer-next {
+  right: 1rem;
+}
+
+@media (hover: hover) {
+  .viewer-close:hover,
+  .viewer-step:hover {
+    background: rgba(244, 242, 238, 0.26);
+  }
+}
+
+.viewer-close:active,
+.viewer-step:active {
+  scale: 0.92;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .viewer-overlay {
+    background: rgba(0, 0, 0, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Phones: caption under the piece, buttons along the foot ---------- */
+@media (max-width: 760px) {
+  .viewer-figure {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .viewer-image {
+    max-width: 100%;
+    max-height: 58svh;
+  }
+
+  .viewer-caption {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .viewer-step {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+}
+
+
+/* ==================== works: WorkGrid.module.css ==================== */
+
+/* Selected projects: a heading row, then rounded upright cards three across, names beneath. */
+.works-work {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  /* Room above, and a calm gap before the footer. */
+  padding: clamp(6rem, 12vw, 10rem) var(--gutter) clamp(7rem, 14vw, 12rem);
+}
+
+.works-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem var(--gutter);
+  align-items: baseline;
+}
+
+.works-note {
+  color: var(--fg-2);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3.5rem, 7vw, 6rem) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.works-cardLink {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.works-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--fg-3);
+}
+
+/* Doubled class so these beat Cover's own corners, whichever stylesheet loads last. */
+.works-cover.works-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.works-name {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.works-what {
+  color: var(--fg-2);
+}
+
+@media (hover: hover) {
+  .works-cardLink:hover .works-cover {
+    scale: 1.04;
+  }
+}
+
+@media (max-width: 1000px) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .works-head,
+  .works-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-cover.works-cover {
+    transition: none;
+  }
+}
+
+/* "See all projects" under a preview grid. */
+.works-all {
+  margin: 0;
+}
+
+/* The nav's pill: a lighter 2.6rem pill inside 0.3rem of bar (the border) on each side,
+   on the footer's dark so the words stay readable in light mode too. */
+.works-allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.2rem;
+  padding: 0 0.95rem;
+  border: 0.3rem solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--pill-current), var(--pill-current)) padding-box,
+    linear-gradient(var(--pill-bar), var(--pill-bar)) border-box,
+    var(--closing);
+  color: var(--pill-fg);
+  text-decoration: none;
+  transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.works-allLink span {
+  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.works-allLink:hover span {
+  translate: 0.2rem 0;
+}
+
+.works-allLink:active {
+  scale: 0.96;
+}
+
+
+/* ==================== project: page.module.css ==================== */
+
+/*
+ * A project page as a quiet case study: one centred column of rounded pictures, with short
+ * passages in a narrower reading column between them, and plenty of air around each.
+ */
+.project-page {
+  --column: min(100% - 2 * var(--gutter), max(60rem, 65vw));
+  --reading: min(100% - 2 * var(--gutter), 34rem);
+  --frame-radius: clamp(0.75rem, 1.4vw, 1.25rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(6rem, 11vw, 10rem);
+  padding: 0 0 clamp(7rem, 12vw, 10rem);
+}
+
+/* ---------- Hero: the project's thumbnail, full bleed and a screen tall (like the home page's band) ---------- */
+/* Doubled class so these beat Cover's own corners, whichever stylesheet loads last. */
+.project-hero.project-hero {
+  width: 100%;
+  height: 100svh;
+  border-radius: 0;
+}
+
+/* Tall photos (the Mya Thida portrait) keep their upper part in the wide frame: the face, not the waist. */
+.project-hero.project-hero img {
+  object-position: 50% 30%;
+}
+
+/* ---------- Passages: small text in a narrow column ---------- */
+.project-text {
+  display: grid;
+  gap: 1.1em;
+  width: var(--reading);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.project-text p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.project-label {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.project-text > h1.project-label {
+  color: var(--fg-strong);
+  font-weight: 500;
+}
+
+.project-facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.6em 0 0;
+  font-size: 0.8125rem;
+}
+
+.project-facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.project-facts dt {
+  color: var(--fg-2);
+}
+
+.project-facts dd {
+  margin: 0;
+}
+
+/* Outcome numbers lead; what they count follows in grey. */
+.project-metrics dt {
+  color: var(--fg-strong);
+}
+
+.project-metrics dd {
+  color: var(--fg-2);
+}
+
+.project-out {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+}
+
+/* ---------- Stills: wide ones across the column, tall ones narrower or in pairs ---------- */
+.project-still,
+.project-pair,
+.project-tall {
+  width: var(--column);
+}
+
+.project-tall {
+  width: min(var(--column), 36rem);
+}
+
+.project-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.project-still img,
+.project-pair img,
+.project-tall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--frame-radius);
+  background: var(--fg-3);
+}
+
+/* ---------- Previous and next: two links side by side, picture over name ---------- */
+.project-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  width: min(var(--column), 48rem);
+}
+
+.project-nextLink {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  transition: scale 100ms ease-out;
+}
+
+.project-nextText {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  font-size: 0.9375rem;
+}
+
+/* The next one reads from the right edge, so the pair points both ways. */
+.project-nextLink[data-direction="next"] .project-nextText {
+  justify-items: end;
+  text-align: right;
+}
+
+.project-nextTitle {
+  color: var(--fg-strong);
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Doubled class so these beat Cover's own corners, whichever stylesheet loads last. */
+.project-nextCover.project-nextCover {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--frame-radius);
+}
+
+.project-nextCover img {
+  object-position: 50% 30%;
+  transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .project-nextLink:hover .project-nextTitle {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+
+  .project-nextLink:hover .project-nextCover img {
+    scale: 1.03;
+  }
+}
+
+.project-nextLink:active {
+  scale: 0.99;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-nextLink,
+  .project-nextTitle,
+  .project-nextCover img {
+    transition: none;
+  }
+}
+
+
+/* ==================== play: PlayGrid.module.css ==================== */
+
+/* The Play grid borrows the project grid's layout (WorkGrid.module.css); these are its own touches. */
+
+/* The cards are buttons that open the piece large, styled like the project links. */
+.play-card {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+/* A soft mat behind each piece, so posters and icons of any shape sit evenly. */
+.play-media {
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.play-image {
+  object-fit: cover;
+  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .play-card:hover .play-image {
+    scale: 1.04;
+  }
+}
+
+.play-more {
+  color: var(--fg);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-image {
+    transition: none;
+  }
+}
+
+
+/* ==================== site: Site.module.css ==================== */
+
+/* The building blocks of every page: the opening statement, the image band, labelled sections,
+   the grey lists, and the dark contact block. */
+
+/* ---------- Opening statement: low on the first screen ---------- */
+.site-statement {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 62svh, 40rem);
+  padding: 6rem var(--gutter) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.site-statementText {
+  max-width: 21em;
+}
+
+/* ---------- Image band: full bleed, a screen tall ---------- */
+.site-band {
+  position: relative;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--fg-3);
+}
+
+/* Tall photos keep their upper part in the wide frame: the face, not the waist. */
+.site-bandImage {
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+}
+
+/* The new picture fades in over the last one, which stays put until it's covered. */
+.site-bandImage[data-slide] {
+  opacity: 1;
+}
+
+.site-bandImage[data-slide="shown"] {
+  z-index: 1;
+  transition: opacity 450ms ease;
+}
+
+.site-bandPause {
+  position: absolute;
+  z-index: 2;
+  top: var(--gutter);
+  /* Left: the mode switch is fixed in the top right corner on phones. */
+  left: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+/* The pictures hold still there, so there's nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .site-bandPause {
+    display: none;
+  }
+}
+
+/* Settles from a slight zoom as it scrolls into view, where the browser can tie motion to scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-bandImage {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* ---------- Labelled sections: a label in the first column, content across the other two ---------- */
+.site-section {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+  padding: clamp(7rem, 14vw, 12rem) var(--gutter);
+}
+
+.site-sectionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem var(--gutter);
+  align-items: start;
+}
+
+.site-sectionRow > .site-mega {
+  max-width: 20em;
+}
+
+.site-sectionNote {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.site-bio {
+  display: grid;
+  gap: 1em;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.site-portrait {
+  width: min(100%, 26rem);
+  height: auto;
+  border-radius: var(--card-radius);
+}
+
+/* ---------- Grey lists: label, then the items in two columns ---------- */
+.site-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem var(--gutter);
+}
+
+.site-listLabel {
+  grid-column: 1;
+  justify-self: end;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.site-listItems {
+  columns: 2;
+  column-gap: var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-2);
+}
+
+.site-listItems li {
+  break-inside: avoid;
+}
+
+.site-listLink {
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) {
+  .site-listLink:hover {
+    color: var(--fg);
+  }
+}
+
+/* ---------- Contact: always dark ---------- */
+.site-contact {
+  --fg: var(--soft-white);
+  --fg-2: #7a7a7a;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(5rem, 10vw, 9rem);
+  margin-top: clamp(7rem, 14vw, 12rem);
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) var(--gutter);
+  color: var(--fg);
+  background: var(--closing);
+}
+
+.site-contact[data-tall="true"] {
+  min-height: 100svh;
+  margin-top: 0;
+  padding-top: 7rem;
+}
+
+.site-contactBody {
+  display: grid;
+  gap: 2rem;
+}
+
+.site-contactBody .site-mega {
+  max-width: 20em;
+}
+
+.site-contactQuiet {
+  color: var(--fg-2);
+}
+
+.site-email {
+  justify-self: start;
+  padding-bottom: 0.08em;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  transition: background-size 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .site-email:hover {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+}
+
+.site-contactFacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+  margin: 0;
+  padding-bottom: 1rem;
+  font-weight: 400;
+}
+
+.site-contactFacts dt {
+  margin-bottom: 0.35rem;
+  color: var(--fg-2);
+}
+
+.site-contactFacts dd {
+  margin: 0;
+}
+
+.site-contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .site-sectionRow,
+  .site-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-listLabel {
+    justify-self: start;
+  }
+
+  .site-contactFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-email,
+  .site-listLink {
+    transition: none;
+  }
+}
+
+
+
+/* ==================== cover: Cover.module.css ==================== */
+
+.cover-cover {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 20% 10%, var(--c2) 0%, transparent 55%),
+    radial-gradient(90% 80% at 90% 100%, color-mix(in srgb, var(--c1) 70%, #000) 0%, transparent 60%),
+    var(--c1);
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.cover-imageCover {
+  object-fit: cover;
+}
+
+.cover-imageContain {
+  object-fit: contain;
+  padding: 9%;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.18));
+}
+
+/* Fallback when there's no artwork yet: the name, set large in the project's palette. */
+.cover-wordmark {
+  width: 100%;
+  padding-inline: 8%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 9cqi, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--c2);
+  text-wrap: balance;
+}
+
+.cover-label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--quiet-dark);
+  background: rgba(244, 242, 238, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cover-label {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(244, 242, 238, 0.9);
+  }
+}
+
+
+/* ==================== screens: ScreenGrid.module.css ==================== */
+
+/* App screens: side by side in the page's column, each lifted off the page by a soft shadow. */
+.screens-screens {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  width: var(--column);
+}
+
+/* Wrapping flex rather than a grid, so a short last row sits centred under the others. */
+.screens-grid {
+  --per-row: 4;
+  --gap-x: clamp(1.25rem, 3.5vw, 3.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3.5rem) var(--gap-x);
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(0rem, 3vw, 3rem);
+  list-style: none;
+}
+
+.screens-grid li {
+  width: calc((100% - (var(--per-row) - 1) * var(--gap-x)) / var(--per-row));
+}
+
+.screens-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13% / 6%;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.75rem 3rem -1.25rem color-mix(in srgb, #000 35%, transparent);
+}
+
+.screens-caption {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .screens-grid {
+    --per-row: 2;
+  }
+}
+
+
+/* ==================== privacy: page.module.css ==================== */
+
+/* A quiet reading page: one narrow column, headings in the site's type, generous space. */
+.privacy-page {
+  max-width: 46rem;
+  padding-top: clamp(7rem, 14vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.privacy-head {
+  display: grid;
+  gap: 0.9rem;
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.privacy-lede {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.privacy-updated {
+  font-size: 0.8125rem;
+  color: var(--fg-2);
+}
+
+.privacy-block {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.privacy-block h2 {
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+
+.privacy-block strong {
+  font-weight: 500;
+  color: var(--fg-strong);
+}
+
+.privacy-block code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background: var(--tint);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+
+/* ==================== page transitions: the nav highlight ==================== */
+
+/* The highlight behind the current page's pill glides to the new one. */
+.shell-pageCurrent {
+  view-transition-name: nav-current;
+}

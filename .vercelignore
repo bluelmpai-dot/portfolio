@@ -1,7 +1,16 @@
+# Only the site itself goes to Vercel: these are notes, tools and drafts, not pages.
 node_modules
 .next
 out
 .netlify
+.impeccable
+.agents
+.claude
+.taste-skill
+docs
+cv
+*.md
+skills-lock.json
 .env*
 *.tsbuildinfo
 .DS_Store

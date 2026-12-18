@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lwinminpaing.vercel.app/</loc><changefreq>monthly</changefreq><priority>1</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/play</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/privacy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/camp</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/offwego</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/orange-color</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/haaa</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/mya-thida</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/red-tsunami</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/elements-of-burma</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lwinminpaing.vercel.app/work/late-set</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+</urlset>
