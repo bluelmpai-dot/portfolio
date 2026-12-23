@@ -14,6 +14,12 @@
 // never runs, the failsafe takes the hiding off after 4 seconds so no text stays invisible.
 (function () {
   var root = document.documentElement;
+  // Coming from another page of this site: the pages crossfade, so the nav and the opening words
+  // don't make their entrance again. site.js turns the motion on for what's further down.
+  if (document.referrer.indexOf(location.origin + "/") === 0) {
+    root.dataset.inside = "true";
+    return;
+  }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.dataset.textMotion = "on";
   setTimeout(function () { if (!root.dataset.textReady) delete root.dataset.textMotion; }, 4000);

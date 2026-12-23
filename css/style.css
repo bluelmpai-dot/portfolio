@@ -108,7 +108,7 @@
   padding-inline: 0.85rem;
   border-radius: 0.75rem;
   background: var(--pill);
-  color: rgba(220, 217, 210, 0.55);
+  color: rgba(220, 217, 210, 0.85);
   transition:
     background-color 500ms var(--nav-ease),
     color 500ms var(--nav-ease),
@@ -128,42 +128,19 @@
   position: relative;
 }
 
-/* The name opens out beside the number: always for the current page, and under the pointer. */
+/* Every page shows its name, so nobody has to guess what 03 is. */
 .shell-pageLabel {
-  display: inline-block;
-  max-width: 0;
-  overflow: hidden;
+  margin-left: 0.4rem;
   white-space: nowrap;
-  opacity: 0;
-  filter: blur(4px);
-  transition:
-    max-width 900ms var(--nav-ease),
-    margin 900ms var(--nav-ease),
-    opacity 700ms var(--nav-ease),
-    filter 700ms var(--nav-ease);
 }
 
 .shell-page[aria-current="page"] {
   color: var(--pill-fg);
 }
 
-.shell-page[aria-current="page"] .shell-pageLabel {
-  max-width: 6rem;
-  margin-left: 0.4rem;
-  opacity: 1;
-  filter: none;
-}
-
 @media (hover: hover) {
   .shell-page:hover {
     color: var(--pill-fg);
-  }
-
-  .shell-page:hover .shell-pageLabel {
-    max-width: 6rem;
-    margin-left: 0.4rem;
-    opacity: 1;
-    filter: none;
   }
 }
 
@@ -263,22 +240,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shell-top {
+  :root:not([data-inside]) .shell-top {
     animation: nav-fade 1200ms var(--nav-ease) 200ms backwards;
   }
 
-  .shell-pages {
+  :root:not([data-inside]) .shell-pages {
     animation: nav-rise 1400ms var(--nav-ease) 350ms backwards;
   }
 
-  .shell-corner {
+  :root:not([data-inside]) .shell-corner {
     animation: nav-rise 1400ms var(--nav-ease) 500ms backwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .shell-page,
-  .shell-pageLabel,
   .shell-mode,
   .shell-modeIcon,
   .shell-talk,
@@ -291,7 +267,7 @@
 /* ---------- Footer: the dark closing strip of every page ---------- */
 .shell-footer {
   --fg: var(--soft-white);
-  --fg-2: #7a7a7a;
+  --fg-2: #949494;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 2rem var(--gutter);
@@ -316,7 +292,7 @@
 
 .shell-footer ul {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -376,7 +352,16 @@
   .shell-page {
     flex: 1 1 auto;
     justify-content: center;
-    padding-inline: 0.7rem;
+    padding-inline: 0.4rem;
+  }
+
+  /* The five names fill the width, so the numbers give way. */
+  .shell-pageNumber {
+    display: none;
+  }
+
+  .shell-pageLabel {
+    margin-left: 0;
   }
 
   .shell-talkText {
@@ -400,7 +385,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shell-page,
-  .shell-pageLabel,
   .shell-mode,
   .shell-modeIcon,
   .shell-talk,
@@ -433,15 +417,15 @@
 
   --bg: var(--paper);
   /* Soft charcoal type on off-white, with a light grey for the quieter words. */
-  --fg: #4f4f4f;
+  --fg: #3a3a3a;
   --fg-strong: #1f1f1f;
-  --fg-2: #a3a3a3;
+  --fg-2: #6e6e6e;
   --fg-3: #c4c4c4;
   --line: rgba(0, 0, 0, 0.08);
   /* The floating pills at the foot of the screen: frosted grey, a lighter pill for where you are. */
-  --pill-bar: rgba(92, 92, 92, 0.62);
+  --pill-bar: rgba(28, 28, 28, 0.86);
   --pill: rgba(255, 255, 255, 0.1);
-  --pill-current: rgba(255, 255, 255, 0.18);
+  --pill-current: rgba(255, 255, 255, 0.12);
   /* A calm, warm off-white for light text, instead of pure white. */
   --soft-white: #dcd9d2;
   --pill-fg: var(--soft-white);
@@ -486,7 +470,7 @@
   color-scheme: dark;
   --mark: var(--accent-text);
   --fg-strong: #e4e1da;
-  --pill-bar: rgba(70, 70, 70, 0.7);
+  --pill-bar: rgba(50, 50, 50, 0.86);
   --blue: #ecece4;
   --blue-hover: #ffffff;
   --blue-text: #ecece4;
@@ -875,48 +859,39 @@ main {
   navigation: auto;
 }
 
-/* The page itself fades out and the new one rises in; the nav pills stay put (see below). */
 .page {
   min-height: 100svh;
   background: var(--bg);
-  view-transition-name: page;
-  view-transition-class: page-in page-out;
 }
 
+/* The highlight glides from the old page's pill to the new one's. */
 ::view-transition-group(nav-current) {
   z-index: 11;
-  animation-duration: 900ms;
+  animation-duration: 500ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* A calm crossfade: the old page fades out quickly, then the new one fades in, drifting up a few
-   pixels. No wipes or zooms, so moving around the site feels quiet. */
+
 ::view-transition {
   /* Clicks during the animation reach the live page instead of being swallowed. */
   pointer-events: none;
 }
 
-::view-transition-old(.page-out) {
-  animation: page-out 260ms ease-in both;
+/* One crossfade: the new page fades in over the old one, which stays solid underneath, so there's
+   never an empty screen in between. The whole screen is one picture, so a page left halfway down
+   doesn't slide or stretch on its way out. */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-::view-transition-new(.page-in) {
-  animation: page-in 620ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
-}
-
-::view-transition-group(.page-in) {
-  z-index: 2;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
+::view-transition-new(root) {
+  animation: page-in 380ms ease-out both;
+  mix-blend-mode: normal;
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
 }
 
@@ -934,12 +909,6 @@ main {
 
 ::view-transition-new(site-nav),
 ::view-transition-new(site-talk) {
-  animation: none;
-}
-
-/* The rest of the frame (body colour) does not crossfade. */
-::view-transition-old(root),
-::view-transition-new(root) {
   animation: none;
 }
 
@@ -974,33 +943,21 @@ main {
   animation-delay: calc(var(--w, 0) * 45ms + 120ms);
 }
 
-/* ---------- Pictures uncovered from the bottom up as they arrive ---------- */
+/* ---------- Pictures fade in and drift up a little as they arrive ---------- */
+/* Only opacity and position move, which the browser can animate without redrawing the picture. */
 @keyframes picture-in {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes picture-settle {
-  from {
-    scale: 1.15;
+    opacity: 0;
+    translate: 0 1.5rem;
   }
 }
 
 :root[data-text-motion="on"] [data-reveal="picture"]:not([data-in]) {
-  clip-path: inset(100% 0 0 0);
+  opacity: 0;
 }
 
 :root[data-text-motion="on"] [data-reveal="picture"][data-in] {
-  animation: picture-in 1100ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-
-:root[data-text-motion="on"] [data-reveal="picture"][data-in] img {
-  animation: picture-settle 1600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: picture-in 1000ms cubic-bezier(0.25, 0.6, 0.3, 1) backwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 
@@ -1202,7 +1159,7 @@ main {
   width: 100%;
   height: 100%;
   border-radius: 0;
-  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: scale 800ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .works-name {
@@ -1217,7 +1174,7 @@ main {
 
 @media (hover: hover) {
   .works-cardLink:hover .works-cover {
-    scale: 1.04;
+    scale: 1.025;
   }
 }
 
@@ -1240,57 +1197,84 @@ main {
   }
 }
 
-/* "See all projects" under a preview grid. */
+/* "See all projects" under a preview grid: a ruled row as wide as the grid, the words at heading
+   size and a round arrow at the end. The whole row is the link. */
 .works-all {
   margin: 0;
 }
 
-/* The nav's pill: a lighter 2.6rem pill inside 0.3rem of bar (the border) on each side,
-   on the footer's dark so the words stay readable in light mode too. */
 .works-allLink {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line);
+  color: var(--fg-strong);
+}
+
+.works-allArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
   height: 3.2rem;
-  padding: 0 0.95rem;
-  border: 0.3rem solid transparent;
-  border-radius: 1rem;
-  background:
-    linear-gradient(var(--pill-current), var(--pill-current)) padding-box,
-    linear-gradient(var(--pill-bar), var(--pill-bar)) border-box,
-    var(--closing);
-  color: var(--pill-fg);
-  text-decoration: none;
-  transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.works-allLink span {
-  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+.works-allArrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
-.works-allLink:hover span {
-  translate: 0.2rem 0;
+.works-allText,
+.works-allArrow svg {
+  transition: translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.works-allLink:active {
-  scale: 0.96;
+@media (hover: hover) {
+  .works-allLink:hover .works-allText {
+    translate: 0.5rem 0;
+  }
+
+  .works-allLink:hover .works-allArrow {
+    border-color: var(--fg-strong);
+    background: var(--fg-strong);
+    color: var(--bg);
+  }
+
+  .works-allLink:hover .works-allArrow svg {
+    translate: 0.15rem 0;
+  }
+}
+
+.works-allLink:active .works-allArrow {
+  scale: 0.94;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-allText,
+  .works-allArrow,
+  .works-allArrow svg {
+    transition: none;
+  }
 }
 
 
 /* ==================== project: page.module.css ==================== */
 
 /*
- * A project page as a quiet case study: one centred column of rounded pictures, with short
- * passages in a narrower reading column between them, and plenty of air around each.
+ * A project page: the full-screen cover, one screen that says what it is and how it went, then the
+ * pictures edge to edge in one tight grid, and a single link on to the next project.
  */
 .project-page {
-  --column: min(100% - 2 * var(--gutter), max(60rem, 65vw));
-  --reading: min(100% - 2 * var(--gutter), 34rem);
-  --frame-radius: clamp(0.75rem, 1.4vw, 1.25rem);
   display: grid;
-  justify-items: center;
-  gap: clamp(6rem, 11vw, 10rem);
-  padding: 0 0 clamp(7rem, 12vw, 10rem);
+  gap: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(7rem, 12vw, 10rem);
 }
 
 /* ---------- Hero: the project's thumbnail, full bleed and a screen tall (like the home page's band) ---------- */
@@ -1306,16 +1290,29 @@ main {
   object-position: 50% 30%;
 }
 
-/* ---------- Passages: small text in a narrow column ---------- */
-.project-text {
-  display: grid;
-  gap: 1.1em;
-  width: var(--reading);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+.project-intro,
+.project-story,
+.project-gallery,
+.project-next {
+  margin-inline: var(--gutter);
 }
 
-.project-text p {
+/* ---------- The name on the left, what it is and the facts on the right ---------- */
+.project-intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gutter);
+  color: var(--fg-strong);
+}
+
+.project-about {
+  grid-column: span 2;
+  display: grid;
+  gap: 2rem;
+}
+
+.project-about p {
+  max-width: 26em;
   margin: 0;
   text-wrap: pretty;
 }
@@ -1327,22 +1324,13 @@ main {
   font-weight: 400;
 }
 
-.project-text > h1.project-label {
-  color: var(--fg-strong);
-  font-weight: 500;
-}
-
 .project-facts {
   display: grid;
-  gap: 0.35rem;
-  margin: 0.6em 0 0;
-  font-size: 0.8125rem;
-}
-
-.project-facts div {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem var(--gutter);
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .project-facts dt {
@@ -1353,116 +1341,88 @@ main {
   margin: 0;
 }
 
-/* Outcome numbers lead; what they count follows in grey. */
-.project-metrics dt {
-  color: var(--fg-strong);
-}
-
-.project-metrics dd {
-  color: var(--fg-2);
-}
-
 .project-out {
+  padding-block: 0.3rem;
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
 }
 
-/* ---------- Stills: wide ones across the column, tall ones narrower or in pairs ---------- */
-.project-still,
-.project-pair,
-.project-tall {
-  width: var(--column);
+/* ---------- Challenge, solution and outcome side by side ---------- */
+.project-story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--gutter);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.project-tall {
-  width: min(var(--column), 36rem);
+.project-story section {
+  display: grid;
+  align-content: start;
+  gap: 0.75em;
 }
 
-.project-pair {
+.project-story p {
+  max-width: 34em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ---------- Pictures: wide ones across, the rest in pairs, phones four in a row ---------- */
+.project-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gutter);
-  align-items: start;
 }
 
-.project-still img,
-.project-pair img,
-.project-tall img {
+.project-wide,
+.project-phones {
+  grid-column: 1 / -1;
+}
+
+.project-gallery img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--frame-radius);
+  border-radius: var(--card-radius);
   background: var(--fg-3);
 }
 
-/* ---------- Previous and next: two links side by side, picture over name ---------- */
-.project-next {
+.project-square img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.project-phones {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
-  width: min(var(--column), 48rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.5vw, 3.25rem);
+  margin: 0;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(0rem, 5vw, 5rem);
+  list-style: none;
 }
 
-.project-nextLink {
-  display: grid;
-  gap: 0.9rem;
-  align-content: start;
-  transition: scale 100ms ease-out;
+.project-phones img {
+  border-radius: 13% / 6%;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.75rem 3rem -1.25rem color-mix(in srgb, #000 35%, transparent);
 }
 
-.project-nextText {
-  display: grid;
-  gap: 0.25rem;
-  justify-items: start;
-  font-size: 0.9375rem;
-}
-
-/* The next one reads from the right edge, so the pair points both ways. */
-.project-nextLink[data-direction="next"] .project-nextText {
-  justify-items: end;
-  text-align: right;
-}
-
-.project-nextTitle {
-  color: var(--fg-strong);
-  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
-  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Doubled class so these beat Cover's own corners, whichever stylesheet loads last. */
-.project-nextCover.project-nextCover {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--frame-radius);
-}
-
-.project-nextCover img {
-  object-position: 50% 30%;
-  transition: scale 600ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (hover: hover) {
-  .project-nextLink:hover .project-nextTitle {
-    background-position: 0 100%;
-    background-size: 100% 1px;
+@media (max-width: 760px) {
+  .project-intro,
+  .project-story {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-nextLink:hover .project-nextCover img {
-    scale: 1.03;
+  .project-about {
+    grid-column: auto;
   }
-}
 
-.project-nextLink:active {
-  scale: 0.99;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-nextLink,
-  .project-nextTitle,
-  .project-nextCover img {
-    transition: none;
+  .project-facts,
+  .project-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1490,12 +1450,12 @@ main {
 
 .play-image {
   object-fit: cover;
-  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: scale 800ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (hover: hover) {
   .play-card:hover .play-image {
-    scale: 1.04;
+    scale: 1.025;
   }
 }
 
@@ -1617,17 +1577,35 @@ main {
   max-width: 20em;
 }
 
-.site-sectionNote {
-  font-size: 0.875rem;
-  font-weight: 500;
+.site-intro {
+  display: grid;
+  gap: 2rem;
+}
+
+.site-intro .mega {
+  max-width: 20em;
 }
 
 .site-bio {
-  display: grid;
-  gap: 1em;
   max-width: 34rem;
+  margin: 0;
   font-size: 1.0625rem;
   line-height: 1.5;
+}
+
+/* Two short lists beside the portrait. */
+.site-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem var(--gutter);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.site-skills ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-portrait {
@@ -1636,49 +1614,10 @@ main {
   border-radius: var(--card-radius);
 }
 
-/* ---------- Grey lists: label, then the items in two columns ---------- */
-.site-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 1rem var(--gutter);
-}
-
-.site-listLabel {
-  grid-column: 1;
-  justify-self: end;
-  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.site-listItems {
-  columns: 2;
-  column-gap: var(--gutter);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--fg-2);
-}
-
-.site-listItems li {
-  break-inside: avoid;
-}
-
-.site-listLink {
-  transition: color 200ms ease;
-}
-
-@media (hover: hover) {
-  .site-listLink:hover {
-    color: var(--fg);
-  }
-}
-
 /* ---------- Contact: always dark ---------- */
 .site-contact {
   --fg: var(--soft-white);
-  --fg-2: #7a7a7a;
+  --fg-2: #949494;
   display: grid;
   align-content: space-between;
   gap: clamp(5rem, 10vw, 9rem);
@@ -1726,7 +1665,8 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem var(--gutter);
   margin: 0;
-  padding-bottom: 1rem;
+  /* Clear of the floating pills at the foot of the screen. */
+  padding-bottom: 5rem;
   font-weight: 400;
 }
 
@@ -1742,18 +1682,13 @@ main {
 .site-contactLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1rem;
+  gap: 0.5rem 1rem;
 }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 760px) {
-  .site-sectionRow,
-  .site-list {
+  .site-sectionRow {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .site-listLabel {
-    justify-self: start;
   }
 
   .site-contactFacts {
@@ -1762,8 +1697,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-email,
-  .site-listLink {
+  .site-email {
     transition: none;
   }
 }
@@ -1829,58 +1763,6 @@ main {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: rgba(244, 242, 238, 0.9);
-  }
-}
-
-
-/* ==================== screens: ScreenGrid.module.css ==================== */
-
-/* App screens: side by side in the page's column, each lifted off the page by a soft shadow. */
-.screens-screens {
-  display: grid;
-  justify-items: center;
-  gap: 2.5rem;
-  width: var(--column);
-}
-
-/* Wrapping flex rather than a grid, so a short last row sits centred under the others. */
-.screens-grid {
-  --per-row: 4;
-  --gap-x: clamp(1.25rem, 3.5vw, 3.25rem);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(2rem, 4vw, 3.5rem) var(--gap-x);
-  width: 100%;
-  margin: 0;
-  padding: 0 clamp(0rem, 3vw, 3rem);
-  list-style: none;
-}
-
-.screens-grid li {
-  width: calc((100% - (var(--per-row) - 1) * var(--gap-x)) / var(--per-row));
-}
-
-.screens-grid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 13% / 6%;
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 1.75rem 3rem -1.25rem color-mix(in srgb, #000 35%, transparent);
-}
-
-.screens-caption {
-  margin: 0;
-  color: var(--fg-2);
-  font-size: 0.8125rem;
-  text-align: center;
-}
-
-@media (max-width: 760px) {
-  .screens-grid {
-    --per-row: 2;
   }
 }
 

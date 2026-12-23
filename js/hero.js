@@ -30,6 +30,7 @@
       img.src = deck[index].src;
       img.alt = deck[index].alt;
       img.removeAttribute("data-slide");
+      img.removeAttribute("fetchpriority"); // only the first picture is urgent
       img.setAttribute("aria-hidden", "true");
       template.parentNode.insertBefore(img, band.querySelector("button"));
       pictures[index] = img;

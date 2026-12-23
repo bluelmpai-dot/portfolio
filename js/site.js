@@ -143,8 +143,31 @@
     });
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".mega:not([data-no-reveal]), [data-reveal]").forEach(function (element) {
+    // Already on screen after a page change: it arrives with the page.
+    if (root.dataset.inside && element.getBoundingClientRect().top < innerHeight) {
+      element.removeAttribute("data-reveal");
+      element.dataset.noReveal = "true";
+      return;
+    }
     reveal.observe(element);
   });
+  if (root.dataset.inside && !matchMedia("(prefers-reduced-motion: reduce)").matches) root.dataset.textMotion = "on";
+
+  /* ---------- Page changes ---------- */
+
+  // Fetches a page as soon as a link to it is pointed at or pressed, so it's ready on the click.
+  var fetched = {};
+  function prefetch(event) {
+    var link = event.target.closest && event.target.closest("a[href^='/']");
+    if (!link || link.pathname === location.pathname || fetched[link.pathname]) return;
+    fetched[link.pathname] = true;
+    var hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.href = link.pathname;
+    document.head.append(hint);
+  }
+  document.addEventListener("pointerover", prefetch, { passive: true });
+  document.addEventListener("pointerdown", prefetch, { passive: true });
 
   /* ---------- Live clock (Contact) ---------- */
 
