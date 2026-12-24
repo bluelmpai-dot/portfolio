@@ -25,10 +25,10 @@ You'll need each picture's width and height in pixels. In Finder, right-click th
 
 1. Copy a simple project's page, like `work/late-set/index.html`, into `work/my-project/`.
 2. In the copy, change the `<title>`, the `description` and `og:` lines at the top, then the
-   words, the `src`, `alt`, `width` and `height` of each picture, and the facts (Year, Services,
-   Role…).
-3. At the bottom, point the **Previous project** and **Next project** links at its neighbours, and
-   update those neighbours' links to point at the new page.
+   words, the `src`, `alt`, `width` and `height` of each picture, and the facts (Year, Role,
+   Tools…).
+3. At the bottom, point the **Next project** link at the project after it, and point the
+   project before it at the new page.
 
 ## 3. Add its card
 
