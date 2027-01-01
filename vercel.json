@@ -7,7 +7,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/playground", "destination": "/play", "permanent": false },
-    { "source": "/work/tinto", "destination": "/work/orange-color", "permanent": true }
+    { "source": "/work/tinto", "destination": "/work/orange-color", "permanent": true },
+    { "source": "/work/offwego", "destination": "/work", "permanent": false }
   ],
   "headers": [
     {

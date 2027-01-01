@@ -34,7 +34,7 @@ You'll need each picture's width and height in pixels. In Finder, right-click th
 
 In `work/index.html`, copy one `<li>` card in the grid, paste it where the project should appear,
 and change the link, picture and the two lines of text. To show it on the home page too, do the
-same in `index.html` (the home page shows three). Change "See all 8 projects" in `index.html` to
+same in `index.html` (the home page shows three). Change "See all 7 projects" in `index.html` to
 the new count.
 
 Add the page to `sitemap.xml` so Google finds it.
