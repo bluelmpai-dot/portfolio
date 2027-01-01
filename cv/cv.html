@@ -3,204 +3,179 @@
 <head>
 <meta charset="utf-8">
 <title>Lwin Min Paing — CV</title>
-<!-- One A4 page in the portfolio's style: the source of public/lwin-min-paing-cv.pdf. After editing,
-     from the project folder run:
-     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=public/lwin-min-paing-cv.pdf "file://$PWD/cv/cv.html" -->
+<!-- One A4 page in the site's light look: the source of lwin-min-paing-cv.pdf. The colours and type
+     follow css/style.css. After editing, from the project folder run:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=lwin-min-paing-cv.pdf "file://$PWD/cv/cv.html" -->
 <style>
+  @font-face {
+    font-family: "Geist";
+    font-weight: 400 500;
+    src: url("../fonts/geist-latin.woff2") format("woff2");
+  }
   @page { size: A4; margin: 0; }
   :root {
-    --ink: #1d1d1f;
-    --ink-2: #6e6e73;
-    --ink-3: #86868b;
+    --bg: #f8f8f8;
+    --fg: #3a3a3a;
+    --fg-strong: #1f1f1f;
+    --fg-2: #6e6e6e;
     --line: rgba(0, 0, 0, 0.12);
-    --blue: #0066cc;
-    --surface: #f5f5f7;
-    --sans: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --serif: "Iowan Old Style", "New York", Georgia, serif;
+    --gap: 5mm;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; }
+  html, body { background: var(--bg); }
   body {
-    width: 210mm;
-    height: 297mm;
-    padding: 15mm 15mm 13mm;
-    font: 400 9pt/1.45 var(--sans);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
     display: flex;
     flex-direction: column;
+    width: 210mm;
+    height: 297mm;
+    padding: 11mm;
+    font: 400 8.5pt/1.4 "Geist", Arial, sans-serif;
+    color: var(--fg);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  img { display: block; object-fit: cover; }
 
-  /* ---------- Header ---------- */
-  .head { display: flex; align-items: center; gap: 7mm; }
-  .avatar {
-    flex: none; width: 24mm; height: 24mm; border-radius: 50%; overflow: hidden;
-    border: 1.5px solid var(--ink); background: #fff; rotate: -6deg;
+  .top { display: flex; align-items: center; justify-content: space-between; font-weight: 500; }
+  .top img { width: 10mm; height: 10mm; }
+
+  h1 {
+    max-width: 166mm;
+    margin-top: 12mm;
+    font-size: 25pt;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--fg-strong);
   }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; scale: 1.18; mix-blend-mode: multiply; }
-  h1 { font-size: 28pt; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
-  .role { margin-top: 2mm; font-size: 12pt; font-weight: 500; letter-spacing: -0.015em; }
-  .role em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blue); }
-  .contact { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; margin-top: 3mm; font-size: 8.5pt; color: var(--ink-2); }
-  .contact a { color: var(--blue); }
+  h1 span { color: var(--fg-2); }
 
-  .intro {
-    margin-top: 7mm; padding: 4.5mm 5mm; border-radius: 3mm; background: var(--surface);
-    font-size: 10.5pt; line-height: 1.45; letter-spacing: -0.01em;
+  .columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .columns h2, dt { font-size: inherit; font-weight: 400; color: var(--fg-2); }
+  .contact { margin-top: 9mm; }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10mm;
+    padding-bottom: 3mm;
+    font-size: 14pt;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--fg-strong);
   }
+  .head h2 { font-size: inherit; font-weight: 400; }
+  .head p { color: var(--fg-2); }
 
-  /* ---------- Body: work on the left, the rest on the right ---------- */
-  .cols { flex: 1; display: grid; grid-template-columns: 1fr 52mm; gap: 9mm; margin-top: 7mm; }
-  h2 {
-    padding-bottom: 1.6mm; margin-bottom: 3mm; border-bottom: 1px solid var(--line);
-    font-size: 8pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+  .project {
+    display: grid;
+    grid-template-columns: 24mm 42mm 1fr 43.25mm;
+    gap: var(--gap);
+    align-items: center;
+    padding-block: 2.1mm;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
   }
-  .side section + section { margin-top: 6.5mm; }
+  .project:last-child { border-bottom: 1px solid var(--line); }
+  .project img { width: 24mm; height: 14.5mm; border-radius: 1mm; }
+  .project h3 { font-size: 11pt; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; color: var(--fg-strong); }
+  .quiet { color: var(--fg-2); }
 
-  .project { display: grid; gap: 0.6mm; padding-bottom: 3.4mm; margin-bottom: 3.4mm; border-bottom: 1px solid var(--line); }
-  .project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-  .project .top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-  .project h3 { font-size: 11pt; font-weight: 600; letter-spacing: -0.015em; }
-  .project .meta { font-size: 8pt; color: var(--ink-3); white-space: nowrap; }
-  .project .kind { font-size: 8.5pt; color: var(--ink-2); }
-  .project p { color: var(--ink); }
-  .project .tools { font-size: 8pt; color: var(--ink-3); }
+  .more { margin-top: 8mm; }
+  .more h2 { margin-bottom: 1mm; }
 
-  .list { list-style: none; display: grid; gap: 1.2mm; }
-  .side p { color: var(--ink); }
-  .side .muted { color: var(--ink-2); font-size: 8.5pt; }
-  .side .strong { font-weight: 600; }
-
-  .foot {
-    display: flex; justify-content: space-between; margin-top: 6mm; padding-top: 3mm;
-    border-top: 1px solid var(--line); font-size: 7.5pt; color: var(--ink-3);
+  /* The site's "Get in touch" pill. */
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    padding: 1mm 4mm 1mm 1mm;
+    border-radius: 3.5mm;
+    background: #323232;
+    color: #dcd9d2;
+    font-weight: 500;
   }
+  .pill img { width: 8.5mm; height: 8.5mm; border-radius: 2.6mm; object-position: 50% 18%; }
 </style>
 </head>
 <body>
-  <header class="head">
-    <div class="avatar"><img src="../public/avatar.png" alt=""></div>
-    <div>
-      <h1>Lwin Min Paing</h1>
-      <p class="role">Brand &amp; UI <em>Designer</em></p>
-      <p class="contact">
-        <a href="mailto:bluelmpai@gmail.com">bluelmpai@gmail.com</a>
-        <a href="https://lwinminpaing.vercel.app">lwinminpaing.vercel.app</a>
-        <span>Myanmar</span>
-      </p>
-    </div>
+  <header>
+    <div class="top"><img src="../icon.png" alt=""><p>Brand &amp; UI Designer</p></div>
+    <h1><span>Lwin Min Paing</span> designs brand identities, logos and interfaces that are clear, simple and made with care.</h1>
+    <dl class="columns contact">
+      <div><dt>Email</dt><dd><a href="mailto:bluelmpai@gmail.com">bluelmpai@gmail.com</a></dd></div>
+      <div><dt>Portfolio</dt><dd><a href="https://lwinminpaing.vercel.app">lwinminpaing.vercel.app</a></dd></div>
+      <div><dt>From</dt><dd>Myanmar</dd></div>
+      <div><dt>Education</dt><dd>Design student, Multimedia University, Cyberjaya</dd></div>
+    </dl>
   </header>
 
-  <p class="intro">
-    Design student at Multimedia University, Cyberjaya. I design brand identities and interfaces that carry a
-    little of Myanmar's warmth — calm, clear and made with care. I love working on logos, branding and UI design.
-  </p>
+  <main>
+    <div class="head"><h2>Selected Projects</h2><p>2026</p></div>
 
-  <div class="cols">
-    <main>
-      <h2>Selected work</h2>
+    <article class="project">
+      <img src="thumbs/camp.jpg" alt="">
+      <div><h3>CAMP</h3><p class="quiet">Daily planner — web app</p></div>
+      <p>One board for your day: plans, deadlines, money and rest.</p>
+      <div><p>Designer &amp; builder</p><p class="quiet">React, Vite</p><p class="quiet"><a href="https://camp-orcin-six.vercel.app">camp-orcin-six.vercel.app</a></p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Offwego</h3><span class="meta">2026 · Personal project</span></div>
-        <p class="kind">Travel iOS app · UI designer</p>
-        <p>A group-trip planner where friends collect stays, food, activities and photos in one shared place.</p>
-        <p class="tools">Figma, SwiftUI</p>
-      </article>
+    <article class="project">
+      <img src="thumbs/orange-color.jpg" alt="">
+      <div><h3>OrangeColor</h3><p class="quiet">Colour tool — web app</p></div>
+      <p>Finds what goes with your colours and turns them into gradients.</p>
+      <div><p>Designer &amp; builder</p><p class="quiet">Figma, HTML, CSS, JavaScript</p><p class="quiet"><a href="https://orange-color.vercel.app">orange-color.vercel.app</a></p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Tinto</h3><span class="meta">2026 · Personal project · Live</span></div>
-        <p class="kind">Colour tool web app · Designer &amp; builder</p>
-        <p>Pulls the palette out of any photo and tests the colours on real designs.</p>
-        <p class="tools">Figma, HTML, CSS, JavaScript · tintocolors.netlify.app</p>
-      </article>
+    <article class="project">
+      <img src="thumbs/haaa.jpg" alt="">
+      <div><h3>Haaa</h3><p class="quiet">Habit tracker — iOS app</p></div>
+      <p>Every habit is a chunky 3D object, and sixty good days build a tower.</p>
+      <div><p>Designer &amp; builder</p><p class="quiet">SwiftUI, SceneKit, WidgetKit</p><p class="quiet"><a href="https://haaa-umber.vercel.app">haaa-umber.vercel.app</a></p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Mya Thida</h3><span class="meta">2026 · Concept project</span></div>
-        <p class="kind">Brand identity for a creative institute · Brand designer</p>
-        <p>A corporate identity written in hand-crafted Myanmar script.</p>
-        <p class="tools">Adobe Illustrator, Adobe Photoshop</p>
-      </article>
+    <article class="project">
+      <img src="thumbs/mya-thida.jpg" alt="" style="object-position: 50% 22%">
+      <div><h3>Mya Thida</h3><p class="quiet">Brand identity — education</p></div>
+      <p>A corporate identity for a creative institute, written in hand-crafted Myanmar script.</p>
+      <div><p>Brand designer, concept</p><p class="quiet">Adobe Illustrator, Photoshop</p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Red Tsunami</h3><span class="meta">2026 · Concept project</span></div>
-        <p class="kind">Logo for a film production company · Logo designer</p>
-        <p>A lowercase r and t built on a grid, beside a colon of two squares.</p>
-        <p class="tools">Adobe Illustrator</p>
-      </article>
+    <article class="project">
+      <img src="thumbs/red-tsunami.jpg" alt="">
+      <div><h3>Red Tsunami</h3><p class="quiet">Logo design — film production</p></div>
+      <p>A lowercase r and t built on a grid, beside a colon of two squares.</p>
+      <div><p>Logo designer, concept</p><p class="quiet">Adobe Illustrator</p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Elements of Burma</h3><span class="meta">2026 · Personal project</span></div>
-        <p class="kind">Illustration series · Illustrator</p>
-        <p>Four flat illustrations celebrating the quiet beauty of everyday Myanmar.</p>
-        <p class="tools">Adobe Illustrator</p>
-      </article>
+    <article class="project">
+      <img src="thumbs/elements-of-burma.jpg" alt="">
+      <div><h3>Elements of Burma</h3><p class="quiet">Illustration — series</p></div>
+      <p>Four flat illustrations celebrating the quiet beauty of everyday Myanmar.</p>
+      <div><p>Illustrator</p><p class="quiet">Adobe Illustrator</p></div>
+    </article>
 
-      <article class="project">
-        <div class="top"><h3>Late Set</h3><span class="meta">2026 · Personal project</span></div>
-        <p class="kind">Music illustration · Illustrator</p>
-        <p>A guitarist mid-song in a blue room, with a cold drink waiting on the side.</p>
-        <p class="tools">Adobe Illustrator</p>
-      </article>
-    </main>
+    <article class="project">
+      <img src="thumbs/late-set.jpg" alt="">
+      <div><h3>Late Set</h3><p class="quiet">Illustration — music</p></div>
+      <p>A guitarist mid-song in a blue room, with a cold drink waiting on the side.</p>
+      <div><p>Illustrator</p><p class="quiet">Adobe Illustrator</p></div>
+    </article>
+  </main>
 
-    <aside class="side">
-      <section>
-        <h2>Education</h2>
-        <p class="strong">Multimedia University</p>
-        <p class="muted">Cyberjaya, Malaysia</p>
-        <p style="margin-top: 1mm">Design student, currently studying</p>
-      </section>
-
-      <section>
-        <h2>What I do</h2>
-        <ul class="list">
-          <li>Brand identity</li>
-          <li>Logo design</li>
-          <li>UI design</li>
-          <li>Illustration</li>
-          <li>Interactive prototypes</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Tools</h2>
-        <ul class="list">
-          <li>Figma</li>
-          <li>Adobe Illustrator</li>
-          <li>Adobe Photoshop</li>
-          <li>Adobe After Effects</li>
-          <li>HTML, CSS, JavaScript</li>
-          <li>SwiftUI</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Also</h2>
-        <ul class="list">
-          <li>Atonement, movie poster</li>
-          <li>Old &amp; New, Formula 1 concept</li>
-          <li>MacBook Pro M5 brochure</li>
-          <li>Vintage Macintosh icon</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Online</h2>
-        <ul class="list">
-          <li><a href="https://www.behance.net/lwinminpaing1">behance.net/lwinminpaing1</a></li>
-          <li><a href="https://dribbble.com/bluelmpai">dribbble.com/bluelmpai</a></li>
-          <li><a href="https://www.instagram.com/bluelmpai/">instagram.com/bluelmpai</a></li>
-        </ul>
-      </section>
-    </aside>
+  <div class="columns more">
+    <section><h2>Services</h2><ul><li>Brand identity</li><li>Logo design</li><li>UI design</li><li>Illustration</li><li>Interactive prototypes</li></ul></section>
+    <section><h2>Tools</h2><ul><li>Figma</li><li>Adobe Illustrator, Photoshop</li><li>Adobe After Effects</li><li>HTML, CSS, JavaScript</li><li>SwiftUI</li></ul></section>
+    <section><h2>Also</h2><ul><li>Atonement, movie poster</li><li>Old &amp; New, Formula 1 concept</li><li>MacBook Pro M5 brochure</li><li>Vintage Macintosh icon</li></ul></section>
+    <section><h2>Elsewhere</h2><ul><li><a href="https://www.behance.net/lwinminpaing1">behance.net/lwinminpaing1</a></li><li><a href="https://dribbble.com/bluelmpai">dribbble.com/bluelmpai</a></li><li><a href="https://www.instagram.com/bluelmpai/">instagram.com/bluelmpai</a></li></ul></section>
   </div>
 
   <footer class="foot">
-    <span>Full case studies at lwinminpaing.vercel.app</span>
-    <span>Available for projects now</span>
+    <p>Available for projects now</p>
+    <a class="pill" href="mailto:bluelmpai@gmail.com"><img src="thumbs/portrait.jpg" alt="">Get in touch</a>
   </footer>
 </body>
 </html>
