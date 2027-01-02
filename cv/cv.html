@@ -42,9 +42,8 @@
   .top img { width: 10mm; height: 10mm; }
 
   h1 {
-    max-width: 166mm;
-    margin-top: 12mm;
-    font-size: 25pt;
+    margin-top: 8mm;
+    font-size: 21pt;
     font-weight: 400;
     line-height: 1.12;
     letter-spacing: -0.025em;
@@ -54,13 +53,13 @@
 
   .columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
   .columns h2, dt { font-size: inherit; font-weight: 400; color: var(--fg-2); }
-  .contact { margin-top: 9mm; }
+  .contact { margin-top: 6mm; }
 
   .head {
     display: flex;
     justify-content: space-between;
-    margin-top: 10mm;
-    padding-bottom: 3mm;
+    margin-top: 6.5mm;
+    padding-bottom: 2mm;
     font-size: 14pt;
     letter-spacing: -0.02em;
     line-height: 1.12;
@@ -71,19 +70,20 @@
 
   .project {
     display: grid;
-    grid-template-columns: 24mm 42mm 1fr 43.25mm;
+    grid-template-columns: 20mm 46mm 1fr 43.25mm;
     gap: var(--gap);
     align-items: center;
-    padding-block: 2.1mm;
+    padding-block: 1.4mm;
     border-top: 1px solid var(--line);
     break-inside: avoid;
   }
-  .project:last-child { border-bottom: 1px solid var(--line); }
-  .project img { width: 24mm; height: 14.5mm; border-radius: 1mm; }
+  .entry { grid-template-columns: 71mm 1fr 43.25mm; align-items: start; }
+  .entry, .project:last-child { border-bottom: 1px solid var(--line); }
+  .project img { width: 20mm; height: 12.1mm; border-radius: 1mm; }
   .project h3 { font-size: 11pt; font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; color: var(--fg-strong); }
   .quiet { color: var(--fg-2); }
 
-  .more { margin-top: 8mm; }
+  .more { margin-top: 6mm; }
   .more h2 { margin-bottom: 1mm; }
 
   /* The site's "Get in touch" pill. */
@@ -109,11 +109,24 @@
       <div><dt>Email</dt><dd><a href="mailto:bluelmpai@gmail.com">bluelmpai@gmail.com</a></dd></div>
       <div><dt>Portfolio</dt><dd><a href="https://lwinminpaing.vercel.app">lwinminpaing.vercel.app</a></dd></div>
       <div><dt>From</dt><dd>Myanmar</dd></div>
-      <div><dt>Education</dt><dd>Design student, Multimedia University, Cyberjaya</dd></div>
     </dl>
   </header>
 
   <main>
+    <div class="head"><h2>Experience</h2></div>
+    <article class="project entry">
+      <div><h3>Pocket Pixel</h3><p class="quiet">Digital agency, Kuala Lumpur</p></div>
+      <p>Web game screens, home page reworks, badges and proposal visuals for client projects, designed in Figma.</p>
+      <div><p>UI/UX Intern</p><p class="quiet">13 July – 2 October 2026</p></div>
+    </article>
+
+    <div class="head"><h2>Education</h2></div>
+    <article class="project entry">
+      <div><h3>Multimedia University</h3><p class="quiet">Cyberjaya, Malaysia</p></div>
+      <p>Visual design, interactive media and digital art, focused on UI/UX and branding.</p>
+      <div><p>Diploma in Creative Multimedia</p><p class="quiet">Current student</p></div>
+    </article>
+
     <div class="head"><h2>Selected Projects</h2><p>2026</p></div>
 
     <article class="project">
